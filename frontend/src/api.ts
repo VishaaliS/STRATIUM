@@ -3,6 +3,7 @@ import type {
   CoverageReport,
   ExperimentConfig,
   FlagshipDecisionReport,
+  MembershipSensitivityReport,
   PairedComparisonReport,
   DailyScoreExplanation,
   DataExposureResponse,
@@ -267,6 +268,29 @@ export function fetchFlagshipReport(
   const params = new URLSearchParams({ start, end });
   return requestJson<FlagshipDecisionReport>(
     `/api/v1/lab/flagship?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchMembershipFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<MembershipSensitivityReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<MembershipSensitivityReport>(
+    `/api/v1/membership/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchMembershipCompare(
+  start = "2019-03-29",
+  end = "2022-12-30",
+  signal?: AbortSignal
+): Promise<MembershipSensitivityReport> {
+  const params = new URLSearchParams({ start, end });
+  return requestJson<MembershipSensitivityReport>(
+    `/api/v1/membership/compare?${params.toString()}`,
     signal
   );
 }

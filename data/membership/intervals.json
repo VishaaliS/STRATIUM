@@ -1,0 +1,232 @@
+{
+  "aliases": [
+    {
+      "current_symbol": "TMPV",
+      "effective_date": "2025-10-16",
+      "legacy_symbol": "TATAMOTORS",
+      "note": "NSE circular CML70875 symbol rename from TATAMOTORS to TMPV (post-dev).",
+      "stable_id": "SID-TATAMOTORS"
+    },
+    {
+      "current_symbol": "INDUSTOWER",
+      "effective_date": "2020-12-10",
+      "legacy_symbol": "INFRATEL",
+      "note": "Bharti Infratel merger & rename to Indus Towers after Sep 2020 removal.",
+      "stable_id": "SID-INFRATEL"
+    },
+    {
+      "current_symbol": "SAMMAANCAP",
+      "effective_date": "2024-07-23",
+      "legacy_symbol": "IBULHSGFIN",
+      "note": "Indiabulls Housing Finance renamed to Sammaan Capital (post-dev).",
+      "stable_id": "SID-IBULHSGFIN"
+    }
+  ],
+  "intervals": [
+    {
+      "aliases": [],
+      "announcement_date": "2022-09-01",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-ADANIENT",
+      "start_date": "2022-09-30",
+      "symbol": "ADANIENT",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2022-02-24",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-APOLLOHOSP",
+      "start_date": "2022-03-31",
+      "symbol": "APOLLOHOSP",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2019-02-25",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-BRITANNIA",
+      "start_date": "2019-03-29",
+      "symbol": "BRITANNIA",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-08-20",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-DIVISLAB",
+      "start_date": "2020-09-25",
+      "symbol": "DIVISLAB",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2021-02-23",
+      "end_date": "2021-03-31",
+      "removal_reason": "Removed per ind_prs23022021",
+      "stable_id": "SID-GAIL",
+      "start_date": "2019-01-01",
+      "symbol": "GAIL",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-07-02",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-HDFCLIFE",
+      "start_date": "2020-07-31",
+      "symbol": "HDFCLIFE",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2019-02-25",
+      "end_date": "2019-03-29",
+      "removal_reason": "Removed per ind_prs25022019",
+      "stable_id": "SID-HINDPETRO",
+      "start_date": "2019-01-01",
+      "symbol": "HINDPETRO",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [
+        "SAMMAANCAP"
+      ],
+      "announcement_date": "2019-08-28",
+      "end_date": "2019-09-27",
+      "removal_reason": "Removed per ind_prs28082019",
+      "stable_id": "SID-IBULHSGFIN",
+      "start_date": "2019-01-01",
+      "symbol": "IBULHSGFIN",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [
+        "INDUSTOWER"
+      ],
+      "announcement_date": "2020-08-20",
+      "end_date": "2020-09-25",
+      "removal_reason": "Removed per ind_prs20082020",
+      "stable_id": "SID-INFRATEL",
+      "start_date": "2019-01-01",
+      "symbol": "INFRATEL",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2022-02-24",
+      "end_date": "2022-03-31",
+      "removal_reason": "Removed per ind_prs24022022_1",
+      "stable_id": "SID-IOC",
+      "start_date": "2019-01-01",
+      "symbol": "IOC",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2019-08-28",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-NESTLEIND",
+      "start_date": "2019-09-27",
+      "symbol": "NESTLEIND",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-08-20",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-SBILIFE",
+      "start_date": "2020-09-25",
+      "symbol": "SBILIFE",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-03-16",
+      "end_date": "2022-09-30",
+      "removal_reason": "Removed per ind_prs01092022",
+      "stable_id": "SID-SHREECEM",
+      "start_date": "2020-03-19",
+      "symbol": "SHREECEM",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2021-02-23",
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-TATACONSUM",
+      "start_date": "2021-03-31",
+      "symbol": "TATACONSUM",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [
+        "TMPV"
+      ],
+      "announcement_date": null,
+      "end_date": null,
+      "removal_reason": null,
+      "stable_id": "SID-TATAMOTORS",
+      "start_date": "2019-01-01",
+      "symbol": "TATAMOTORS",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-07-02",
+      "end_date": "2020-07-31",
+      "removal_reason": "Removed per ind_prs02072020_1",
+      "stable_id": "SID-VEDL",
+      "start_date": "2019-01-01",
+      "symbol": "VEDL",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-03-16",
+      "end_date": "2020-03-19",
+      "removal_reason": "Removed per ind_prs16032020",
+      "stable_id": "SID-YESBANK",
+      "start_date": "2019-01-01",
+      "symbol": "YESBANK",
+      "unsupported_note": null,
+      "verified": true
+    },
+    {
+      "aliases": [],
+      "announcement_date": "2020-08-20",
+      "end_date": "2020-09-25",
+      "removal_reason": "Removed per ind_prs20082020",
+      "stable_id": "SID-ZEEL",
+      "start_date": "2019-01-01",
+      "symbol": "ZEEL",
+      "unsupported_note": null,
+      "verified": true
+    }
+  ],
+  "schema_version": "1.0.0"
+}

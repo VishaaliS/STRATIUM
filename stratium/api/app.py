@@ -26,9 +26,16 @@ from stratium.data import (
 from stratium.data.reconcile import ReconciliationReport, build_reconciliation_demo
 from stratium.factors import DailyScoreExplanation, compute_s3_daily_score
 from stratium.portfolio import (
+    MembershipSensitivityReport,
     PortfolioReplayResult,
     SessionScanResult,
     build_competing_buys_fixture,
+    build_membership_failure_fixture,
+    build_membership_intervals,
+    build_membership_success_fixture,
+    compare_membership_sensitivity,
+    get_symbol_aliases,
+    get_verified_dev_events,
     load_fixed_universe_bars,
     replay_fixed_universe,
     scan_session,
@@ -421,6 +428,35 @@ def create_app(
             return report
         except RunNotFoundError as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from None
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/membership/intervals")
+    def get_membership_intervals() -> dict[str, object]:
+        events = get_verified_dev_events()
+        syms = sorted({s for ev in events for s in (*ev.removed_symbols, *ev.added_symbols)} | {"TATAMOTORS"})
+        intervals = build_membership_intervals(syms, events)
+        return {
+            "events": [ev.model_dump(mode="json") for ev in events],
+            "intervals": [iv.model_dump(mode="json") for iv in intervals],
+            "aliases": [a.model_dump(mode="json") for a in get_symbol_aliases()],
+        }
+
+    @service.get("/api/v1/membership/fixture", response_model=MembershipSensitivityReport)
+    def get_membership_fixture(mode: str = "success") -> MembershipSensitivityReport:
+        if mode == "failure":
+            return build_membership_failure_fixture()
+        return build_membership_success_fixture()
+
+    @service.get("/api/v1/membership/compare", response_model=MembershipSensitivityReport)
+    def get_membership_compare(
+        start: str = "2019-03-29",
+        end: str = "2022-12-30",
+    ) -> MembershipSensitivityReport:
+        try:
+            return compare_membership_sensitivity(start_date=start, end_date=end)
         except InvalidConfigError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from None
         except PartitionDeniedError as exc:

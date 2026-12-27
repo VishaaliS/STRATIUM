@@ -658,3 +658,71 @@ export interface FlagshipDecisionReport {
   explanation_30s: string;
   notes: string[];
 }
+
+export interface SymbolAlias {
+  stable_id: string;
+  legacy_symbol: string;
+  current_symbol: string;
+  effective_date: string;
+  note: string;
+}
+
+export interface MembershipRebalanceTrace {
+  effective_date: string;
+  announcement_date: string;
+  notice_ref: string;
+  removed_symbols: string[];
+  added_symbols: string[];
+  active_count_after: number;
+  note: string;
+}
+
+export interface MembershipRemovalOutcome {
+  symbol: string;
+  stable_id: string;
+  effective_date: string;
+  exit_status: "EXIT_AT_OPEN" | "SUSPENDED_LAST_CLOSE_ESTIMATE" | "MISSING_EXIT_PRICE_UNSUPPORTED";
+  exit_price_inr: number | null;
+  note: string;
+}
+
+export interface UniverseModeSummary {
+  mode: "FIXED" | "HISTORICAL";
+  universe_id: string;
+  symbols_count: number;
+  coverage_pct: number;
+  total_return: number | null;
+  max_drawdown: number | null;
+  avg_exposure: number | null;
+  turnover: number | null;
+  total_costs_inr: number;
+  total_fills: number;
+  realized_sales: number;
+  cash_reconciled: boolean;
+  removals_processed: number;
+  unsupported_intervals: number;
+}
+
+export interface MembershipSensitivityReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  checksum: string;
+  bias_disclaimer: string;
+  incomplete_evidence: boolean;
+  unsupported_notes: string[];
+  fixed_summary: UniverseModeSummary;
+  historical_summary: UniverseModeSummary;
+  return_delta_hist_minus_fixed: number | null;
+  drawdown_delta_hist_minus_fixed: number | null;
+  exposure_delta_hist_minus_fixed: number | null;
+  turnover_delta_hist_minus_fixed: number | null;
+  coverage_delta_hist_minus_fixed: number;
+  aliases: SymbolAlias[];
+  rebalance_traces: MembershipRebalanceTrace[];
+  removal_outcomes: MembershipRemovalOutcome[];
+}

@@ -7,6 +7,7 @@ import {
 } from "../api";
 import type { ExperimentConfig, PairedComparisonReport } from "../types";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
+import { MembershipSection } from "./MembershipSection";
 import { StatePanel } from "./StatePanel";
 
 function fmtPct(v: number | null | undefined): string {
@@ -306,6 +307,7 @@ export function ResearchLabPanel() {
         ) : null}
       </section>
       <FlagshipDecisionSection />
+      <MembershipSection />
     </div>
   );
 }

@@ -469,6 +469,34 @@ describe("App", () => {
             { status: 200 }
           );
         }
+        if (url.includes("/api/v1/membership/")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-010-membership-ok",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "DEVELOPMENT",
+              start_date: "2019-03-29",
+              end_date: "2022-12-30",
+              aligned_sessions: 930,
+              checksum: "1".repeat(64),
+              bias_disclaimer: "Does NOT claim an exact survivorship-bias estimate.",
+              incomplete_evidence: false,
+              unsupported_notes: [],
+              fixed_summary: { mode: "FIXED", universe_id: "F", symbols_count: 7, coverage_pct: 100, total_return: 0.142, max_drawdown: 0.068, avg_exposure: 0.285, turnover: 4.2, total_costs_inr: 840, total_fills: 42, realized_sales: 21, cash_reconciled: true, removals_processed: 0, unsupported_intervals: 0 },
+              historical_summary: { mode: "HISTORICAL", universe_id: "H", symbols_count: 9, coverage_pct: 100, total_return: 0.091, max_drawdown: 0.094, avg_exposure: 0.262, turnover: 4.85, total_costs_inr: 970, total_fills: 48, realized_sales: 24, cash_reconciled: true, removals_processed: 8, unsupported_intervals: 0 },
+              return_delta_hist_minus_fixed: -0.051,
+              drawdown_delta_hist_minus_fixed: 0.026,
+              exposure_delta_hist_minus_fixed: -0.023,
+              turnover_delta_hist_minus_fixed: 0.65,
+              coverage_delta_hist_minus_fixed: 0,
+              aliases: [{ stable_id: "SID-TATAMOTORS", legacy_symbol: "TATAMOTORS", current_symbol: "TMPV", effective_date: "2025-10-16", note: "NSE rename" }],
+              rebalance_traces: [],
+              removal_outcomes: [{ symbol: "HINDPETRO", stable_id: "SID-HINDPETRO", effective_date: "2019-03-29", exit_status: "EXIT_AT_OPEN", exit_price_inr: 236.4, note: "Exited" }],
+            }),
+            { status: 200 }
+          );
+        }
         return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
       })
     );
@@ -486,5 +514,10 @@ describe("App", () => {
     expect(screen.getByText("VERDICT: INCONCLUSIVE")).toBeInTheDocument();
     expect(screen.getByText("Ordered matching halted 188 sessions in 2022.")).toBeInTheDocument();
     expect(screen.getByText("TCS")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("Membership Sensitivity · STR-010")).toBeInTheDocument();
+    });
+    expect(screen.getByText("TMPV")).toBeInTheDocument();
+    expect(screen.getByText("HINDPETRO")).toBeInTheDocument();
   });
 });

@@ -23,8 +23,16 @@ from stratium.data.reconcile import build_reconciliation_demo
 from stratium.engine.trace import run_seeded_trace
 from stratium.factors import compute_s3_daily_score
 from stratium.portfolio import (
+    DEFAULT_MEMBERSHIP_DIR,
     build_competing_buys_fixture,
+    build_membership_failure_fixture,
+    build_membership_intervals,
+    build_membership_success_fixture,
+    compare_membership_sensitivity,
+    get_symbol_aliases,
+    get_verified_dev_events,
     load_fixed_universe_bars,
+    persist_membership_intervals,
     replay_fixed_universe,
     scan_session,
 )
@@ -287,6 +295,20 @@ def build_parser() -> argparse.ArgumentParser:
     lab_flag.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     lab_flag.add_argument("--flagship-dir", type=Path, default=DEFAULT_FLAGSHIP_DIR)
     lab_flag.add_argument("--json", action="store_true", dest="as_json")
+
+    mem_p = sub.add_parser("membership", help="Historical membership intervals and fixed-vs-historical sensitivity (STR-010).")
+    mem_sub = mem_p.add_subparsers(dest="membership_command", required=True)
+    mem_iv = mem_sub.add_parser("intervals", help="Build and persist verified DEV membership intervals.")
+    mem_iv.add_argument("--membership-dir", type=Path, default=DEFAULT_MEMBERSHIP_DIR)
+    mem_iv.add_argument("--json", action="store_true", dest="as_json")
+
+    mem_cmp = mem_sub.add_parser("compare", help="Compare fixed and historical membership sensitivity.")
+    mem_cmp.add_argument("--fixture", action="store_true")
+    mem_cmp.add_argument("--failure-fixture", action="store_true")
+    mem_cmp.add_argument("--start", default="2019-03-29")
+    mem_cmp.add_argument("--end", default="2022-12-30")
+    mem_cmp.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    mem_cmp.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -740,6 +762,52 @@ def main(argv: list[str] | None = None) -> int:
                 for ctrl in report.controls:
                     tag = "RETRO/NON-EXEC" if ctrl.retrospective else "EXEC"
                     print(f"  [{tag:<14}] {ctrl.label:<42} ret={ctrl.total_return:+.2%} dd={ctrl.max_drawdown:.2%}")
+            return 0
+
+        if args.command == "membership":
+            if args.membership_command == "intervals":
+                events = get_verified_dev_events()
+                syms = sorted({s for ev in events for s in (*ev.removed_symbols, *ev.added_symbols)} | {"TATAMOTORS"})
+                intervals = build_membership_intervals(syms, events)
+                path = persist_membership_intervals(intervals, base_dir=args.membership_dir)
+                if args.as_json:
+                    print(
+                        json.dumps(
+                            {
+                                "path": str(path),
+                                "intervals": [iv.model_dump(mode="json") for iv in intervals],
+                                "aliases": [a.model_dump(mode="json") for a in get_symbol_aliases()],
+                            },
+                            indent=2,
+                            sort_keys=True,
+                        )
+                    )
+                else:
+                    print(f"Persisted {len(intervals)} verified DEV membership intervals -> {path}")
+                return 0
+            if args.failure_fixture:
+                m_report = build_membership_failure_fixture()
+            elif args.fixture:
+                m_report = build_membership_success_fixture()
+            else:
+                m_report = compare_membership_sensitivity(
+                    start_date=args.start,
+                    end_date=args.end,
+                    raw_dir=args.raw_dir,
+                )
+            if args.as_json:
+                print(json.dumps(m_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                fs = m_report.fixed_summary
+                hs = m_report.historical_summary
+                f_ret = f"{fs.total_return:+.2%}" if fs.total_return is not None else "N/A"
+                h_ret = f"{hs.total_return:+.2%}" if hs.total_return is not None else "N/A"
+                print(
+                    f"MEMBERSHIP {m_report.report_id} ({m_report.start_date} -> {m_report.end_date}) | "
+                    f"FIXED={f_ret} (cov {fs.coverage_pct:.1f}%) | "
+                    f"HIST={h_ret} (cov {hs.coverage_pct:.1f}%, removals={hs.removals_processed}) | "
+                    f"incomplete={m_report.incomplete_evidence}"
+                )
             return 0
 
     except StratiumError as exc:
