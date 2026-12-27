@@ -22,6 +22,12 @@ from stratium.data import (
 from stratium.data.reconcile import build_reconciliation_demo
 from stratium.engine.trace import run_seeded_trace
 from stratium.factors import compute_s3_daily_score
+from stratium.portfolio import (
+    build_competing_buys_fixture,
+    load_fixed_universe_bars,
+    replay_fixed_universe,
+    scan_session,
+)
 from stratium.simulation import (
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
@@ -168,6 +174,23 @@ def build_parser() -> argparse.ArgumentParser:
     sim_rep.add_argument("--end", default="2022-12-30")
     sim_rep.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     sim_rep.add_argument("--json", action="store_true", dest="as_json")
+
+    pf_p = sub.add_parser("portfolio", help="Scan and replay the fixed NIFTY50 portfolio.")
+    pf_sub = pf_p.add_subparsers(dest="portfolio_command", required=True)
+    pf_fx = pf_sub.add_parser("fixture", help="Show the STR-005 competing-BUYs allocation fixture.")
+    pf_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    pf_scan = pf_sub.add_parser("scan", help="Scan and rank fixed-universe stocks on a permitted date.")
+    pf_scan.add_argument("--date", default="2022-12-30", dest="as_of_date")
+    pf_scan.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    pf_scan.add_argument("--json", action="store_true", dest="as_json")
+
+    pf_rep = pf_sub.add_parser("replay", help="Replay the fixed universe with shared cash.")
+    pf_rep.add_argument("--start", default="2022-01-03")
+    pf_rep.add_argument("--end", default="2022-12-30")
+    pf_rep.add_argument("--symbols", default="", help="Comma-separated subset of symbols (optional).")
+    pf_rep.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    pf_rep.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -377,6 +400,68 @@ def main(argv: list[str] | None = None) -> int:
                     print(
                         f"{tl.name} | fills={len(tl.fills)} | net=INR {tl.net_pnl_inr:,.2f} | "
                         f"costs=INR {tl.total_costs_inr:,.2f} | max_dd={tl.max_drawdown:.2%} | halted={tl.halted}"
+                    )
+                return 0
+
+        if args.command == "portfolio":
+            if args.portfolio_command == "fixture":
+                fx = build_competing_buys_fixture()
+                if args.as_json:
+                    print(json.dumps(fx, indent=2, sort_keys=True))
+                else:
+                    print(
+                        f"{fx['name']} | cash=INR {fx['starting_cash_inr']:,.2f} -> "
+                        f"remaining=INR {fx['remaining_cash_inr']:,.2f}"
+                    )
+                    for a in fx["allocations"]:  # type: ignore[union-attr]
+                        print(f"  #{a['rank']} {a['symbol']:<10} {a['status']:<26} qty={a['planned_qty']}")
+                return 0
+
+            if args.portfolio_command == "scan":
+                snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                    WARMUP_START, args.as_of_date, raw_dir=args.raw_dir
+                )
+                result = scan_session(
+                    args.as_of_date,
+                    uni_bars,
+                    bench_bars,
+                    universe_id=snapshot.universe_id,
+                    missing_symbols=snapshot.missing_symbols,
+                )
+                if args.as_json:
+                    print(json.dumps(result.model_dump(mode="json"), indent=2, sort_keys=True))
+                else:
+                    print(
+                        f"SCAN {result.universe_id} @ {result.as_of_date} | "
+                        f"total={result.total_symbols} eligible={result.eligible_count} "
+                        f"buys={result.buy_candidate_count} skipped={result.skipped_count}"
+                    )
+                    for c in result.candidates[:10]:
+                        sc = f"{c.composite_score:+.4f}" if c.composite_score is not None else "   N/A"
+                        print(f"  #{c.rank:<2} {c.symbol:<12} {c.signal:<11} score={sc} votes={c.positive_votes}/{c.total_votes}")
+                return 0
+
+            if args.portfolio_command == "replay":
+                sym_list = [s.strip().upper() for s in args.symbols.split(",") if s.strip()] or None
+                snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                    WARMUP_START, args.end, raw_dir=args.raw_dir, symbols=sym_list
+                )
+                res = replay_fixed_universe(
+                    uni_bars,
+                    bench_bars,
+                    start_date=args.start,
+                    end_date=args.end,
+                    universe_id=snapshot.universe_id,
+                    missing_symbols=snapshot.missing_symbols,
+                )
+                if args.as_json:
+                    print(json.dumps(res.model_dump(mode="json"), indent=2, sort_keys=True))
+                else:
+                    print(
+                        f"PORTFOLIO {res.universe_id} ({res.start_date} -> {res.end_date}) | "
+                        f"syms={res.symbols_evaluated} fills={len(res.fills)} "
+                        f"net=INR {res.net_pnl_inr:,.2f} costs=INR {res.total_costs_inr:,.2f} "
+                        f"max_dd={res.max_drawdown:.2%} reconciled={res.cash_reconciled}"
                     )
                 return 0
 

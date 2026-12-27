@@ -70,3 +70,11 @@ def test_cli_data_commands_and_boundary_rejection(tmp_path: Path) -> None:
     )
     assert sealed_sim.returncode == 2
     assert "VALIDATION" in sealed_sim.stderr
+
+    pf_fx = _run_cli(tmp_path, "portfolio", "fixture", "--json")
+    assert pf_fx.returncode == 0
+    assert json.loads(pf_fx.stdout)["allocations"][0]["symbol"] == "ALPHA"
+
+    sealed_pf = _run_cli(tmp_path, "portfolio", "scan", "--date", "2023-01-05")
+    assert sealed_pf.returncode == 2
+    assert "VALIDATION" in sealed_pf.stderr

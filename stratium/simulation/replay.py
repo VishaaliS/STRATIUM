@@ -312,7 +312,7 @@ def replay_single_stock(
                 qty = exec_qty
                 entry_price = bar.open
                 stop_price = round(bar.open * (1.0 - cfg.stop_distance_pct), 4)
-                hold_sessions = 1
+                hold_sessions = 0
                 eq = cash + qty * bar.open
                 dd = max(0.0, (peak_equity - eq) / peak_equity) if peak_equity > 0 else 0.0
                 timeline.append(
@@ -442,7 +442,7 @@ def replay_single_stock(
         score = compute_s3_daily_score(symbol, ordered_stock, benchmark_bars, d)
         if qty > 0:
             hold_sessions += 1
-            if hold_sessions > cfg.max_hold_sessions:
+            if hold_sessions >= cfg.max_hold_sessions:
                 pending = PendingOrder(
                     order_id=f"exp-{d.isoformat()}",
                     side="SELL",

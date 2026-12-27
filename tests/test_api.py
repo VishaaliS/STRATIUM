@@ -113,3 +113,14 @@ def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> No
 
     sealed_rep = client.get("/api/v1/sim/replay?symbol=INFY&start=2017-01-01&end=2023-01-05")
     assert sealed_rep.status_code == 403
+
+    pf_fx = client.get("/api/v1/portfolio/fixture")
+    assert pf_fx.status_code == 200
+    assert pf_fx.json()["allocations"][0]["status"] == "FUNDED"
+
+    pf_scan = client.get("/api/v1/portfolio/scan?as_of_date=2022-12-30")
+    assert pf_scan.status_code == 200
+    assert pf_scan.json()["total_symbols"] >= 40
+
+    sealed_pf = client.get("/api/v1/portfolio/scan?as_of_date=2023-01-05")
+    assert sealed_pf.status_code == 403

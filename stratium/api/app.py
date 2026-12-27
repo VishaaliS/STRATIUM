@@ -24,6 +24,14 @@ from stratium.data import (
 )
 from stratium.data.reconcile import ReconciliationReport, build_reconciliation_demo
 from stratium.factors import DailyScoreExplanation, compute_s3_daily_score
+from stratium.portfolio import (
+    PortfolioReplayResult,
+    SessionScanResult,
+    build_competing_buys_fixture,
+    load_fixed_universe_bars,
+    replay_fixed_universe,
+    scan_session,
+)
 from stratium.simulation import (
     PositionTimeline,
     build_s5_gap_overshoot_timeline,
@@ -190,6 +198,52 @@ def create_app(
             start_date=start,
             end_date=end,
             name=f"{symbol.upper()} S3 Replay ({start} → {end})",
+        )
+
+    @service.get("/api/v1/portfolio/fixture")
+    def get_portfolio_fixture() -> dict[str, object]:
+        return build_competing_buys_fixture()
+
+    @service.get("/api/v1/portfolio/scan", response_model=SessionScanResult)
+    def get_portfolio_scan(as_of_date: str = "2022-12-30") -> SessionScanResult:
+        try:
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, as_of_date
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return scan_session(
+            as_of_date,
+            uni_bars,
+            bench_bars,
+            universe_id=snapshot.universe_id,
+            missing_symbols=snapshot.missing_symbols,
+        )
+
+    @service.get("/api/v1/portfolio/replay", response_model=PortfolioReplayResult)
+    def get_portfolio_replay(
+        start: str = "2022-01-03",
+        end: str = "2022-12-30",
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+    ) -> PortfolioReplayResult:
+        sym_list = [s.strip().upper() for s in symbols.split(",") if s.strip()] or None
+        try:
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, end, symbols=sym_list
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return replay_fixed_universe(
+            uni_bars,
+            bench_bars,
+            start_date=start,
+            end_date=end,
+            universe_id=snapshot.universe_id,
+            missing_symbols=snapshot.missing_symbols,
         )
 
     return service

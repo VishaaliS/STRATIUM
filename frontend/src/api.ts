@@ -3,9 +3,11 @@ import type {
   DailyScoreExplanation,
   DataExposureResponse,
   PermittedRangeResponse,
+  PortfolioFixtureResponse,
   PositionTimeline,
   ReconciliationReport,
   RunManifest,
+  SessionScanResult,
   TradeReceipt,
 } from "./types";
 
@@ -132,6 +134,26 @@ export function fetchSimReplay(
   const params = new URLSearchParams({ symbol, start, end });
   return requestJson<PositionTimeline>(
     `/api/v1/sim/replay?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchPortfolioScan(
+  asOfDate = "2022-12-30",
+  signal?: AbortSignal
+): Promise<SessionScanResult> {
+  const params = new URLSearchParams({ as_of_date: asOfDate });
+  return requestJson<SessionScanResult>(
+    `/api/v1/portfolio/scan?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchPortfolioFixture(
+  signal?: AbortSignal
+): Promise<PortfolioFixtureResponse> {
+  return requestJson<PortfolioFixtureResponse>(
+    "/api/v1/portfolio/fixture",
     signal
   );
 }

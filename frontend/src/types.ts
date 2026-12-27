@@ -275,3 +275,58 @@ export interface PositionTimeline {
   risk_events: RiskBreachEvent[];
   timeline: TimelineEvent[];
 }
+
+export interface ScanCandidate {
+  rank: number;
+  symbol: string;
+  decision_id: string;
+  as_of_date: string;
+  eligible: boolean;
+  signal: "BUY" | "STAY_OUT" | "UNAVAILABLE";
+  composite_score: number | null;
+  positive_votes: number;
+  total_votes: number;
+  close_inr: number | null;
+  existing_qty: number;
+  skipped_reason: string | null;
+  reason: string;
+}
+
+export interface SessionScanResult {
+  schema_version: string;
+  universe_id: string;
+  as_of_date: string;
+  survivorship_warning: string;
+  total_symbols: number;
+  eligible_count: number;
+  buy_candidate_count: number;
+  skipped_count: number;
+  missing_symbols: string[];
+  candidates: ScanCandidate[];
+}
+
+export interface AllocationDecision {
+  rank: number;
+  symbol: string;
+  decision_id: string;
+  signal_date: string;
+  composite_score: number | null;
+  target_budget_inr: number;
+  price_inr: number | null;
+  planned_qty: number;
+  estimated_cost_inr: number;
+  estimated_notional_inr: number;
+  remaining_cash_after_inr: number;
+  status: string;
+  reason: string;
+}
+
+export interface PortfolioFixtureResponse {
+  name: string;
+  as_of_date: string;
+  starting_cash_inr: number;
+  equity_inr: number;
+  remaining_cash_inr: number;
+  survivorship_warning: string;
+  allocations: AllocationDecision[];
+}

@@ -3,6 +3,7 @@ import { ApiError, fetchReceipt, fetchRuns } from "./api";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
 import { FactorLabPanel } from "./components/FactorLabPanel";
 import { ReceiptView } from "./components/ReceiptView";
+import { ScannerPanel } from "./components/ScannerPanel";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
 import { TimelinePanel } from "./components/TimelinePanel";
@@ -149,6 +150,8 @@ export function App() {
           <FactorLabPanel />
         ) : activeTab === "timeline" ? (
           <TimelinePanel />
+        ) : activeTab === "scanner" ? (
+          <ScannerPanel />
         ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"
