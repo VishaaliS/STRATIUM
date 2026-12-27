@@ -1,0 +1,5 @@
+# Frozen comparison
+
+Reuse trajectory/plan.md, unchanged engines and the INNOVATIONS.md monthly three-leader F4 replacement. Rank alphabetically on ties as in E1. For the reverse placebo rank by opposite D with positive reverse correlation. All-peer control uses all available other stocks. Skip missing index return pairs in estimation and suppress entries without contemporary returns. Original controls remain unchanged. Use prior completed month-end data only, 126 valid adjacent pairs, no parameter search.
+
+Require positive pooled Sharpe improvement against both named controls and in at least two windows each, no worse drawdown, positive stress advantage and a paired 95% block interval above zero. Require added value versus reversed and broad peer signals. Compare new order sets on the same book against E1, requiring 30 changed dates and five per window. Diagnose equal-weight next-open gaps and open-to-close returns of network-only versus baseline-only BUY signals by date before portfolio constraints. No final partition.

@@ -1,0 +1,18 @@
+fixed
+sharpe actual 0.93187 median and 95th percentile [0.6483  0.99934] at least as good 20 of 199 plus-one tail 0.105
+return actual 0.43536 median and 95th percentile [0.257632  0.4756375] at least as good 12 of 199 plus-one tail 0.065
+baseline Sharpe difference 0.26197 95% interval [-0.53168788  0.97399339]
+change Sharpe difference 0.14329 95% interval [-0.56445129  0.90177243]
+historical
+sharpe actual 0.47083 median and 95th percentile [0.4682  0.83174] at least as good 99 of 199 plus-one tail 0.5
+return actual 0.1874 median and 95th percentile [0.170648  0.3477552] at least as good 81 of 199 plus-one tail 0.41
+baseline Sharpe difference 0.23413 95% interval [-0.50804649  0.93450337]
+change Sharpe difference 0.06191 95% interval [-0.75488178  0.83706104]
+fixed 63 raw 0.25 Bonferroni over four 1
+fixed 126 raw 0.105 Bonferroni over four 0.42
+fixed 189 raw 0.965 Bonferroni over four 1
+fixed 252 raw 0.125 Bonferroni over four 0.5
+historical 63 raw 0.03 Bonferroni over four 0.12
+historical 126 raw 0.5 Bonferroni over four 1
+historical 189 raw 0.78 Bonferroni over four 1
+historical 252 raw 0.34 Bonferroni over four 1

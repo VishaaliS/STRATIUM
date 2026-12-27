@@ -1,0 +1,5 @@
+# Reverse lead–lag stress protocol
+
+Keep the original reverse algorithm, 126 pairs primary, alternate 63, 189 and 252 valid pairs. No best-window substitution. Refit monthly with active names plus any incoming name scored from pre-month history only, exclude removed peers. Apply historical changes on effective dates, block incoming orders in deleted stocks and force remaining holdings out at the effective open. Keep prior study execution and fees, test 20 bp stress for actual portfolios. Use 2019–24 only. Compare both universes with original controls.
+
+Randomize the three peers uniformly without replacement among other members each month, preserving zero-link cases, with 199 seeds per universe at 126 and 10 bp. Compare Sharpe, secondary linked return. Require top 5% under both random controls, higher Sharpe than both benchmarks in both universes at primary and at least two alternate windows, and positive paired block interval against score change on historical members. Retain earlier cost and drawdown criteria. Exploratory given prior selection.

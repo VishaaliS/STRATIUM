@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Equity Lab · Design review</title>
+<style>body{background:#edece9;color:#202226;font:15px system-ui;margin:2vw}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:24px;letter-spacing:-1px;margin-right:auto}button,select{padding:9px;background:white;border:1px solid #ccc;border-radius:8px;font:inherit;cursor:pointer}main{display:grid;grid-template-columns:repeat(6,1fr);gap:1.3vw}article{grid-column:span 2}article:nth-child(4){grid-column:2/span 2}main.pair article{grid-column:span 3}img{width:100%;border-radius:7px;cursor:zoom-in;box-shadow:0 5px 16px #0002}h2{font-size:17px}small{font-weight:400;color:#565656} @media(max-width:780px){main{display:block}}</style>
+<header><h1>Equity Lab / Design review</h1><button onclick="draw()">All five</button><select aria-label="Left design"></select>vs<select aria-label="Right design"></select><button onclick="draw(true)">Compare pair</button></header>
+<p>Click an image for full resolution. All figures are illustrative.</p><main></main>
+<script>
+const names=['Obsidian','Meridian','Cortex','Eclipse','Atlas'],sel=[...document.querySelectorAll('select')],grid=document.querySelector('main')
+sel.forEach((s,i)=>{names.forEach(n=>s.add(new Option(n)));s.selectedIndex=i+1;s.onchange=()=>draw(true)})
+function draw(pair=false){grid.className=pair?'pair':'';grid.innerHTML=(pair?sel.map(s=>s.selectedIndex):[0,1,2,3,4]).map(i=>'<article><h2>0'+(i+1)+' · '+names[i]+' <small> / '+['Terminal','Portfolio','Factor analysis','Replay','Research'][i]+'</small></h2><a target="_blank" href="'+i+'.png"><img alt="'+names[i]+' dashboard" src="'+i+'.png"></a></article>').join('')}draw()
+</script>

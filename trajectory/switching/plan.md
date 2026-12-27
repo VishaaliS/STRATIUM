@@ -1,0 +1,7 @@
+# Opportunity-cost switching | Before results
+
+Reuse 2019–24 historical replay, initialized separately in 2019, 2021 and 2023. Primary policy uses E1 alphabetical ties. Also layer on score change. No voluntary replacement in the two benchmarks. Permit one replacement after ordinary orders reserve all six slots, only with no scheduled exit and no risk pause. Pair weakest existing HOLD with highest sector-feasible excluded BUY. Cancel on an opening gap through a held stop. Normal 9% or throttled 4.5% slot, cash recheck. Compare any positive score gap, fixed >=20 points and supplementary 10, 30, 40, 50, 60, 80 point gaps to diagnose turnover. Report closest switch count as retrospective.
+
+Use expanding completed shadow BUY examples from 2019 and their surviving HOLD states by age. Score bins floor(score / 20), 100 separate. Require 20 examples per state/bin and exit strictly before decision day. From execution open onward compare forecast liquidation proceeds per equal rupee including fees on both alternatives. Keep money idle after stop, score exit, removal or expiry. No minimum score improvement for the learned rule.
+
+Require >=30 switches and >=5 per window, better linked Sharpe than both benchmarks and simple controls and in >=2 windows, no higher drawdown, advantage at double fees and paired 95% block intervals above zero. Use 10 and 20 bp each side, plus zero for diagnosis. No tuning or 2025–26 data.

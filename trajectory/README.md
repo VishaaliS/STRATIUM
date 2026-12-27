@@ -1,0 +1,23 @@
+# Factor Trajectory Matching | Exploratory decision
+
+**Do not promote ordered matching.** It cleared the opportunity threshold (27, 29 and 37 changed dates) but lost to E1 on Sharpe in two windows and to the strongest simple control overall. Evidence does not establish that either advantage or harm will persist.
+
+| Policy | 2019–20 | 2021–22 | 2023–24 | Linked net | Sharpe | Linked max drawdown | Mean invested | Entries | Linked net at twice cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E1 proxy | 9.87% | 9.48% | 6.42% | 28.01% | 0.670 | 11.96% | 29.61% | 1,231 | 8.11% |
+| One-day score change | 10.06% | 12.80% | 9.52% | 35.98% | 0.789 | 12.31% | 30.29% | 1,228 | 11.51% |
+| Average votes | 9.72% | 10.78% | 6.51% | 29.46% | 0.669 | 12.60% | 30.65% | 1,229 | 5.41% |
+| Ordered votes | 10.78% | 7.63% | 3.40% | 23.29% | 0.571 | 12.62% | 28.31% | 1,110 | −1.70% |
+
+Window columns are cumulative net returns. Capital, holdings, peak and halts reset every two years. Linked columns compound daily returns across resets for comparison only. A linked drawdown can exceed the 10% window halt. Ordered matching hit that limit on 31 March 2022 and stayed halted through year end (188 flagged sessions including trigger). Baseline never halted at normal costs. Sharpe uses daily net returns, zero cash rate and √252. A paired moving-block bootstrap (2,000 samples of 20-session blocks from linked daily returns, seed 123) gives a 95% interval of −0.471 to +0.259 for the −0.099 Sharpe difference versus E1. This is descriptive uncertainty conditional on realized paths, without refitting or recomputing halts.
+
+**What changed?** Of 164 boundary ties on the ordered portfolio, 161 had sufficient examples and 93 changed the selected set. The count is relative to alphabetical choice on that same book, not differences between diverging portfolios. On those dates the added names beat displaced names 41 times and averaged 20.5 basis points less per switch date using equal amounts and identical standalone exits, ignoring later portfolio gates. Scaling all returns retrospectively to 28.31% mean exposure left E1 at 26.70% versus 23.29%. Neither diagnostic is an executable strategy. The one-day rule merits independent replication, but its drawdown was worse than E1 and the comparison was exploratory.
+
+## Reproduce
+
+From this directory run `python3 fetch.py` if the cache is absent, then `python3 study.py` and `python3 check.py`. Use Python 3.10+ with the standard library. Save hashes.json separately before refreshing to detect vendor revisions. [Protocol](plan.md) · [engine](study.py) · [checks](check.py) · [summary](summary.csv) · [bootstrap](bootstrap.csv) · [daily paths](daily.csv) · [ties](ties.csv) · [paired switches](switches.csv).
+
+- [Fixed list mirrored 15 January 2025](https://github.com/prayan2702/Industry_Data/blob/abec5940a0b411c9e8c1aa816235abba06d4d40d/ind_nifty50list.csv), all 50 symbols, Yahoo Finance chart data including ^NSEI. [NSE symbol notice](https://nsearchives.nseindia.com/corporate/vinodn_16102025185058_CML70875.pdf) supports TMPV for TATAMOTORS. The list selects survivors using future information. No historical membership reconstruction or independent NSE bar reconciliation. Vendor-adjusted prices approximate total returns and affect whole-share sizing. Costs are assumptions, not audited Indian fees.
+- 2016 warm-up, expanding examples from 2017. Only 2023–24 is SPEC validation. The earlier windows are development. No individual stock data after 2024 used. An initial index availability check retrieved a longer index series through 2026, excluded here. Earlier public results and a separate ETF probe overlap later dates. No untouched performance claim.
+- Use available stock bars and observed index sessions for rolling history. Missing index on 1 Jan 2019, 27 Oct 2019 and 14 Nov 2020 blocks signals and score exits, leaving stops and expiry active. Each morning decisions use prior close and slots before exits. No new orders on first session or without room for full holding period. Daily and weekly pauses use closing equity. Industry counts approximate sector caps at entry. No live fills, liquidity model, exact mark-to-market risk caps or full SPEC engine.
+- Break only the last funded vector's tie. Hold other selections fixed. Match four prior vectors by squared distance, or their component means for the average control. Use 20 non-overlapping examples ending before the query path, embargoing the full six sessions even on early exit. Average fractional net returns with uniform proportional costs. Equal estimates retain alphabetical order. The check script verifies chronology, non-overlap, identical current votes and aligned comparison dates for changed decisions.

@@ -1,0 +1,5 @@
+# Protocol before running portfolio results
+
+Use SPEC S3 votes, E1 score >= 0.60 (integer total >= 60 out of 100), sell at <=0, alphabetical ties. Query only identical vectors split by capacity. Five sessions including entry, expiry at sixth open, 5% gap-aware stop, 10 bp per side then 20 bp stress. ₹1m shared cash, six slots, 9% equity each (0.45% price risk plus costs), halve size at 6% drawdown, max three per industry. Daily/weekly pauses and 10% permanent window halt. Mark at close. Independent windows 2019–20, 2021–22, 2023–24, with expanding examples from 2017. First two development, third validation. No 2025–26 stock results. Use adjusted OHLC and reported volume. Skip invalid signals. 
+   
+Compare baseline, largest daily score increase, four-day average matching and ordered matching as defined in INNOVATIONS. Count changed dates against alphabetical selection on the same portfolio state. Apply the documented feasibility, Sharpe, stress, drawdown and paired bootstrap checks. No tuning on returns. This is an exploratory fixed-universe proxy for E1.
