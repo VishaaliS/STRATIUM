@@ -1,0 +1,42 @@
+"""Independently runnable integration tests for the STRATIUM CLI."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def _run_cli(runs_dir: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "stratium", "--runs-dir", str(runs_dir), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_cli_trace_list_show_and_invalid_config(tmp_path: Path) -> None:
+    trace = _run_cli(tmp_path, "trace", "--json")
+    assert trace.returncode == 0, trace.stderr
+    receipt = json.loads(trace.stdout)
+    assert receipt["net_pnl_inr"] == 634.92
+    assert receipt["manifest"]["synthetic"] is True
+
+    listing = _run_cli(tmp_path, "list", "--json")
+    assert listing.returncode == 0
+    runs = json.loads(listing.stdout)
+    assert [r["run_id"] for r in runs] == [receipt["run_id"]]
+
+    shown = _run_cli(tmp_path, "show", receipt["run_id"])
+    assert shown.returncode == 0
+    assert receipt["receipt_id"] in shown.stdout
+    assert "634.92" in shown.stdout
+    assert "SYNTHETIC" in shown.stdout
+
+    missing = _run_cli(tmp_path, "show", "does-not-exist-01")
+    assert missing.returncode == 2
+    assert "ERROR:" in missing.stderr
+
+    bad_cfg = _run_cli(tmp_path, "trace", "--scoring-mode", "not-registered")
+    assert bad_cfg.returncode == 2
+    assert "Unknown scoring_mode" in bad_cfg.stderr

@@ -1,0 +1,107 @@
+export type PartitionType =
+  | "SYNTHETIC"
+  | "DEVELOPMENT"
+  | "VALIDATION"
+  | "FINAL_SEALED";
+
+export type ActionType = "BUY" | "SELL" | "HOLD" | "STAY_OUT";
+
+export interface FactorVote {
+  index: number;
+  key: string;
+  label: string;
+  score: number;
+  vote: -1 | 0 | 1;
+  weight: number;
+  evidence: string;
+  available: boolean;
+}
+
+export interface FactorSnapshot {
+  schema_version: string;
+  run_id: string;
+  instrument: string;
+  cutoff: string;
+  votes: FactorVote[];
+  normalization: string;
+}
+
+export interface Decision {
+  schema_version: string;
+  decision_id: string;
+  run_id: string;
+  instrument: string;
+  as_of_date: string;
+  prior_position_qty: number;
+  composite_score: number;
+  buy_threshold: number;
+  raw_signal: ActionType;
+  risk_gate_passed: boolean;
+  risk_gate_note: string;
+  final_action: ActionType;
+  proposed_qty: number;
+  approved_qty: number;
+  reason: string;
+}
+
+export interface ExecutionFill {
+  fill_id: string;
+  decision_id: string;
+  side: "BUY" | "SELL";
+  instrument: string;
+  quantity: number;
+  trade_date: string;
+  execution_timing: string;
+  price_inr: number;
+  fee_rate: number;
+  gross_amount_inr: number;
+  cost_inr: number;
+  net_cash_flow_inr: number;
+  status: "FILLED";
+}
+
+export interface RunManifest {
+  schema_version: string;
+  run_id: string;
+  parent_run_id: string | null;
+  partition: PartitionType;
+  mode: string;
+  data_source: string;
+  synthetic: boolean;
+  universe: string;
+  start_date: string;
+  end_date: string;
+  as_of_date: string;
+  seed: number;
+  config_version: string;
+  scoring_mode: string;
+  allocation_mode: string;
+  risk_mode: string;
+  execution_mode: string;
+  source_revision: string;
+  checksum: string;
+  currency: "INR";
+  permitted_for_read: boolean;
+}
+
+export interface TradeReceipt {
+  schema_version: string;
+  receipt_id: string;
+  run_id: string;
+  checksum: string;
+  manifest: RunManifest;
+  factors: FactorSnapshot;
+  decision: Decision;
+  entry_fill: ExecutionFill;
+  exit_fill: ExecutionFill;
+  starting_cash_inr: number;
+  ending_cash_inr: number;
+  gross_pnl_inr: number;
+  total_costs_inr: number;
+  net_pnl_inr: number;
+  deployed_return: number;
+  portfolio_return: number;
+  summary: string;
+  provenance_note: string;
+  warnings: string[];
+}

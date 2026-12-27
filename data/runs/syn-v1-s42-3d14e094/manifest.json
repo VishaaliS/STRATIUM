@@ -1,0 +1,23 @@
+{
+  "allocation_mode": "single-position-fixed-v1",
+  "as_of_date": "2026-01-15",
+  "checksum": "6b84cc81f2b117b1c1e8c5e67db8be307fcf351a77481f451878461a8105e9dd",
+  "config_version": "1.0.0",
+  "currency": "INR",
+  "data_source": "synthetic://stratium/str-001/five-vote-fixture-v1",
+  "end_date": "2026-01-23",
+  "execution_mode": "next-open-cost-aware-v1",
+  "mode": "SYNTHETIC_FIXTURE",
+  "parent_run_id": null,
+  "partition": "SYNTHETIC",
+  "permitted_for_read": true,
+  "risk_mode": "fixed-cash-cap-v1",
+  "run_id": "syn-v1-s42-3d14e094",
+  "schema_version": "1.0.0",
+  "scoring_mode": "fixed-five-vote-v1",
+  "seed": 42,
+  "source_revision": "d0fb5c1",
+  "start_date": "2026-01-15",
+  "synthetic": true,
+  "universe": "SYNTHETIC-NSE-1"
+}
