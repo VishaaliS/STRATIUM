@@ -16,6 +16,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from stratium import SCHEMA_VERSION
 
 
+RUN_ID_PATTERN_STR = r"^[a-z0-9][a-z0-9._-]{2,80}$"
+
+
 class PartitionType(str, Enum):
     SYNTHETIC = "SYNTHETIC"
     DEVELOPMENT = "DEVELOPMENT"
@@ -70,6 +73,9 @@ class FactorSnapshot(BaseModel):
         indices = [v.index for v in self.votes]
         if indices != [1, 2, 3, 4, 5]:
             raise ValueError("votes must be ordered indices [1, 2, 3, 4, 5]")
+        keys = [v.key for v in self.votes]
+        if len(set(keys)) != len(keys):
+            raise ValueError("factor vote keys must be unique")
         total_weight = sum(v.weight for v in self.votes)
         if not math.isclose(total_weight, 1.0, rel_tol=1e-6, abs_tol=1e-6):
             raise ValueError(f"factor weights must sum to 1.0, got {total_weight}")
@@ -138,7 +144,7 @@ class RunManifest(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     schema_version: str = SCHEMA_VERSION
-    run_id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{2,80}$")
+    run_id: str = Field(pattern=RUN_ID_PATTERN_STR)
     parent_run_id: str | None = None
     partition: PartitionType
     mode: RunMode
@@ -170,8 +176,8 @@ class TradeReceipt(BaseModel):
     manifest: RunManifest
     factors: FactorSnapshot
     decision: Decision
-    entry_fill: ExecutionFill
-    exit_fill: ExecutionFill
+    entry_fill: ExecutionFill | None = None
+    exit_fill: ExecutionFill | None = None
     starting_cash_inr: float = Field(gt=0.0)
     ending_cash_inr: float = Field(ge=0.0)
     gross_pnl_inr: float
@@ -182,6 +188,21 @@ class TradeReceipt(BaseModel):
     summary: str = Field(min_length=1)
     provenance_note: str = Field(min_length=1)
     warnings: tuple[str, ...] = ()
+
+    @field_validator(
+        "starting_cash_inr",
+        "ending_cash_inr",
+        "gross_pnl_inr",
+        "total_costs_inr",
+        "net_pnl_inr",
+        "deployed_return",
+        "portfolio_return",
+    )
+    @classmethod
+    def _finite(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("value must be finite")
+        return value
 
     @model_validator(mode="after")
     def _consistent_ids(self) -> "TradeReceipt":

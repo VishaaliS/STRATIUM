@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from stratium.core.contracts import PartitionType, RunMode
 from stratium.core.errors import InvalidConfigError
@@ -37,8 +38,25 @@ class StratiumConfig(BaseModel):
     risk_mode: str = "fixed-cash-cap-v1"
     execution_mode: str = "next-open-cost-aware-v1"
 
+    @field_validator(
+        "starting_cash_inr",
+        "fee_rate",
+        "buy_threshold",
+        "max_position_weight",
+    )
+    @classmethod
+    def _finite(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("value must be finite")
+        return value
+
     def canonical_digest(self) -> str:
-        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+        payload = json.dumps(
+            self.model_dump(mode="json"),
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 

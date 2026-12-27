@@ -12,11 +12,20 @@ import re
 import tempfile
 from pathlib import Path
 
-from stratium.core.contracts import PartitionType, RunManifest, TradeReceipt
+from stratium.core.contracts import (
+    RUN_ID_PATTERN_STR,
+    PartitionType,
+    RunManifest,
+    TradeReceipt,
+)
 from stratium.core.errors import InvalidConfigError, PartitionDeniedError, RunNotFoundError
 
 DEFAULT_RUNS_DIR = Path("data/runs")
-RUN_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{2,80}$")
+RUN_ID_PATTERN = re.compile(RUN_ID_PATTERN_STR)
+
+
+def _is_readable(manifest: RunManifest) -> bool:
+    return manifest.permitted_for_read and manifest.partition != PartitionType.FINAL_SEALED
 
 
 def validate_run_id(run_id: str) -> str:
@@ -29,7 +38,7 @@ def validate_run_id(run_id: str) -> str:
 
 def _atomic_write_json(target: Path, data: dict) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(data, indent=2, sort_keys=True) + "\n"
+    payload = json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n"
     fd, tmp_name = tempfile.mkstemp(dir=target.parent, prefix=".tmp-", suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -72,10 +81,7 @@ class RunStore:
             if not manifest_path.is_file():
                 continue
             manifest = RunManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
-            if not include_unpermitted and (
-                not manifest.permitted_for_read
-                or manifest.partition == PartitionType.FINAL_SEALED
-            ):
+            if not include_unpermitted and not _is_readable(manifest):
                 continue
             manifests.append(manifest)
         return manifests
@@ -86,7 +92,7 @@ class RunStore:
         if not manifest_path.is_file():
             raise RunNotFoundError(f"Run '{run_id}' was not found.")
         manifest = RunManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
-        if not manifest.permitted_for_read or manifest.partition == PartitionType.FINAL_SEALED:
+        if not _is_readable(manifest):
             raise PartitionDeniedError(f"Run '{run_id}' is not permitted for read access.")
         return manifest
 

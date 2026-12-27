@@ -71,9 +71,11 @@ export function FloatingNav({
           {TABS.map((tab) => (
             <button
               key={tab.id}
+              id={`tab-${tab.id}`}
               type="button"
               role="tab"
               aria-selected={activeTab === tab.id}
+              aria-controls="receipt-panel"
               className={`nav-tab ${activeTab === tab.id ? "is-active" : ""}`}
               onClick={() => onSelectTab(tab.id)}
             >

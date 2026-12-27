@@ -40,7 +40,9 @@ def _source_revision() -> str:
 
 
 def _compute_checksum(payload: dict[str, Any]) -> str:
-    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    canonical = json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), allow_nan=False
+    )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
@@ -132,55 +134,76 @@ def run_seeded_trace(
     )
 
     # Exact unrounded arithmetic; end-only rounding for reported INR totals.
-    exec_qty = fixture.quantity
-    buy_gross = exec_qty * fixture.entry_price_inr
-    buy_cost = buy_gross * cfg.fee_rate
-    buy_outflow = buy_gross + buy_cost
+    # A rejected / STAY_OUT decision must never emit filled trades or P&L.
+    if final_action == ActionType.BUY and approved_qty > 0:
+        exec_qty = approved_qty
+        buy_gross = exec_qty * fixture.entry_price_inr
+        buy_cost = buy_gross * cfg.fee_rate
+        buy_outflow = buy_gross + buy_cost
 
-    sell_gross = exec_qty * fixture.exit_price_inr
-    sell_cost = sell_gross * cfg.fee_rate
-    sell_inflow = sell_gross - sell_cost
+        sell_gross = exec_qty * fixture.exit_price_inr
+        sell_cost = sell_gross * cfg.fee_rate
+        sell_inflow = sell_gross - sell_cost
 
-    gross_pnl_exact = sell_gross - buy_gross
-    total_costs_exact = buy_cost + sell_cost
-    net_pnl_exact = sell_inflow - buy_outflow
+        gross_pnl_exact = sell_gross - buy_gross
+        total_costs_exact = buy_cost + sell_cost
+        net_pnl_exact = sell_inflow - buy_outflow
 
-    gross_pnl_inr = round(gross_pnl_exact, 2)
-    total_costs_inr = round(total_costs_exact, 2)
-    net_pnl_inr = round(net_pnl_exact, 2)
-    ending_cash_inr = round(cfg.starting_cash_inr + net_pnl_exact, 2)
-    deployed_return = round(net_pnl_exact / buy_outflow, 6)
-    portfolio_return = round(net_pnl_exact / cfg.starting_cash_inr, 6)
+        gross_pnl_inr = round(gross_pnl_exact, 2)
+        total_costs_inr = round(total_costs_exact, 2)
+        net_pnl_inr = round(net_pnl_exact, 2)
+        ending_cash_inr = round(cfg.starting_cash_inr + net_pnl_exact, 2)
+        deployed_return = round(net_pnl_exact / buy_outflow, 6)
+        portfolio_return = round(net_pnl_exact / cfg.starting_cash_inr, 6)
 
-    entry_fill = ExecutionFill(
-        fill_id=entry_fill_id,
-        decision_id=decision_id,
-        side="BUY",
-        instrument=fixture.instrument,
-        quantity=exec_qty,
-        trade_date=fixture.entry_date,
-        execution_timing="NEXT_OPEN",
-        price_inr=fixture.entry_price_inr,
-        fee_rate=cfg.fee_rate,
-        gross_amount_inr=round(buy_gross, 2),
-        cost_inr=round(buy_cost, 2),
-        net_cash_flow_inr=round(-buy_outflow, 2),
-    )
+        entry_fill: ExecutionFill | None = ExecutionFill(
+            fill_id=entry_fill_id,
+            decision_id=decision_id,
+            side="BUY",
+            instrument=fixture.instrument,
+            quantity=exec_qty,
+            trade_date=fixture.entry_date,
+            execution_timing="NEXT_OPEN",
+            price_inr=fixture.entry_price_inr,
+            fee_rate=cfg.fee_rate,
+            gross_amount_inr=round(buy_gross, 2),
+            cost_inr=round(buy_cost, 2),
+            net_cash_flow_inr=round(-buy_outflow, 2),
+        )
 
-    exit_fill = ExecutionFill(
-        fill_id=exit_fill_id,
-        decision_id=decision_id,
-        side="SELL",
-        instrument=fixture.instrument,
-        quantity=exec_qty,
-        trade_date=fixture.exit_date,
-        execution_timing="NEXT_OPEN",
-        price_inr=fixture.exit_price_inr,
-        fee_rate=cfg.fee_rate,
-        gross_amount_inr=round(sell_gross, 2),
-        cost_inr=round(sell_cost, 2),
-        net_cash_flow_inr=round(sell_inflow, 2),
-    )
+        exit_fill: ExecutionFill | None = ExecutionFill(
+            fill_id=exit_fill_id,
+            decision_id=decision_id,
+            side="SELL",
+            instrument=fixture.instrument,
+            quantity=exec_qty,
+            trade_date=fixture.exit_date,
+            execution_timing="NEXT_OPEN",
+            price_inr=fixture.exit_price_inr,
+            fee_rate=cfg.fee_rate,
+            gross_amount_inr=round(sell_gross, 2),
+            cost_inr=round(sell_cost, 2),
+            net_cash_flow_inr=round(sell_inflow, 2),
+        )
+        summary = (
+            f"SYNTHETIC TRACE · {fixture.instrument} · {final_action.value} {exec_qty} @ "
+            f"INR {fixture.entry_price_inr:.2f} -> exit INR {fixture.exit_price_inr:.2f} · "
+            f"net INR {net_pnl_inr:,.2f} after INR {total_costs_inr:,.2f} costs."
+        )
+    else:
+        entry_fill = None
+        exit_fill = None
+        gross_pnl_inr = 0.0
+        total_costs_inr = 0.0
+        net_pnl_inr = 0.0
+        ending_cash_inr = round(cfg.starting_cash_inr, 2)
+        deployed_return = 0.0
+        portfolio_return = 0.0
+        summary = (
+            f"SYNTHETIC TRACE · {fixture.instrument} · {final_action.value} · "
+            f"no order executed (raw signal {raw_signal.value}); cash unchanged at "
+            f"INR {ending_cash_inr:,.2f}."
+        )
 
     rev = source_revision or _source_revision()
     checksum_payload = {
@@ -193,8 +216,8 @@ def run_seeded_trace(
         "fixture_version": fixture.fixture_version,
         "factors": factors.model_dump(mode="json"),
         "decision": decision.model_dump(mode="json"),
-        "entry_fill": entry_fill.model_dump(mode="json"),
-        "exit_fill": exit_fill.model_dump(mode="json"),
+        "entry_fill": entry_fill.model_dump(mode="json") if entry_fill else None,
+        "exit_fill": exit_fill.model_dump(mode="json") if exit_fill else None,
         "net_pnl_inr": net_pnl_inr,
         "ending_cash_inr": ending_cash_inr,
     }
@@ -222,12 +245,6 @@ def run_seeded_trace(
         checksum=checksum,
         currency="INR",
         permitted_for_read=True,
-    )
-
-    summary = (
-        f"SYNTHETIC TRACE · {fixture.instrument} · {final_action.value} {exec_qty} @ "
-        f"INR {fixture.entry_price_inr:.2f} -> exit INR {fixture.exit_price_inr:.2f} · "
-        f"net INR {net_pnl_inr:,.2f} after INR {total_costs_inr:,.2f} costs."
     )
     provenance_note = (
         "Synthetic seeded fixture (STR-001). Not real NSE market data. "

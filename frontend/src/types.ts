@@ -92,8 +92,8 @@ export interface TradeReceipt {
   manifest: RunManifest;
   factors: FactorSnapshot;
   decision: Decision;
-  entry_fill: ExecutionFill;
-  exit_fill: ExecutionFill;
+  entry_fill: ExecutionFill | null;
+  exit_fill: ExecutionFill | null;
   starting_cash_inr: number;
   ending_cash_inr: number;
   gross_pnl_inr: number;

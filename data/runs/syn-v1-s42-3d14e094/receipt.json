@@ -127,7 +127,7 @@
     "schema_version": "1.0.0",
     "scoring_mode": "fixed-five-vote-v1",
     "seed": 42,
-    "source_revision": "d0fb5c1",
+    "source_revision": "a0bc4d8",
     "start_date": "2026-01-15",
     "synthetic": true,
     "universe": "SYNTHETIC-NSE-1"

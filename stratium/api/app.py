@@ -46,10 +46,9 @@ def create_app(runs_dir: Path | str | None = None) -> FastAPI:
     def list_runs() -> list[RunManifest]:
         return store.list_runs()
 
-    @service.get("/api/v1/runs/{run_id}", response_model=RunManifest)
-    def get_run(run_id: str) -> RunManifest:
+    def _call_store(fn):
         try:
-            return store.load_manifest(run_id)
+            return fn()
         except InvalidConfigError:
             raise HTTPException(status_code=400, detail="Invalid run identifier format.") from None
         except RunNotFoundError:
@@ -57,16 +56,13 @@ def create_app(runs_dir: Path | str | None = None) -> FastAPI:
         except PartitionDeniedError:
             raise HTTPException(status_code=403, detail="Requested run is not permitted.") from None
 
+    @service.get("/api/v1/runs/{run_id}", response_model=RunManifest)
+    def get_run(run_id: str) -> RunManifest:
+        return _call_store(lambda: store.load_manifest(run_id))
+
     @service.get("/api/v1/runs/{run_id}/receipt", response_model=TradeReceipt)
     def get_receipt(run_id: str) -> TradeReceipt:
-        try:
-            return store.load_receipt(run_id)
-        except InvalidConfigError:
-            raise HTTPException(status_code=400, detail="Invalid run identifier format.") from None
-        except RunNotFoundError:
-            raise HTTPException(status_code=404, detail="Requested run receipt was not found.") from None
-        except PartitionDeniedError:
-            raise HTTPException(status_code=403, detail="Requested run is not permitted.") from None
+        return _call_store(lambda: store.load_receipt(run_id))
 
     return service
 

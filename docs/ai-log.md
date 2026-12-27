@@ -12,8 +12,9 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
   - Built the React + TypeScript + Vite floating-navigation overview shell following `SPEC.md` §S9 visual tokens (ivory, charcoal, muted gold, sage, slate, lavender, coral).
   - Initialized S12 logs (`engineering-guide.md`, `progress-register.md`, `ai-log.md`, `architecture.md`, `docs/handoffs/STR-001.md`).
 - **Errors & Corrections**:
+  - **Code review catch (Spec + Standards)**: Initial `stratium/engine/trace.py` computed `approved_qty` for `STAY_OUT`/risk-vetoed runs but still set `exec_qty = fixture.quantity`, emitting filled trades and +₹634.92 P&L even when rejected. Fixed so rejected/`STAY_OUT` runs emit `entry_fill = None`, `exit_fill = None`, and `0.0` P&L.
+  - **Standards review catch**: Added `math.isfinite` validators to `TradeReceipt` and `StratiumConfig`, unique-key validation on `FactorSnapshot.votes`, `allow_nan=False` on `json.dumps`, and deduplicated `RUN_ID_PATTERN_STR`, `_is_readable`, and `_call_store`. Also added `aria-controls` / `role="tabpanel"` wiring and vetoed signal display (`raw_signal → final_action`) in the React UI.
   - `pytest` emitted a `StarletteDeprecationWarning` regarding `httpx` vs `httpx2` in Starlette's `TestClient` (non-blocking upstream warning; all tests pass).
-  - No fabricated errors recorded.
 - **Verification**:
   - See `docs/handoffs/STR-001.md` for exact test commands and outputs.
 - **Rejected Alternatives**:

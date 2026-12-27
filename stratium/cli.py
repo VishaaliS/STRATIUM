@@ -45,16 +45,27 @@ def format_receipt(receipt: TradeReceipt) -> str:
             f"Reason       : {d.reason}",
             "-" * 68,
             "EXECUTION & LEDGER (INR, end-only rounding)",
-            (
-                f"  Entry ({receipt.entry_fill.fill_id}): BUY {receipt.entry_fill.quantity} "
-                f"{receipt.entry_fill.instrument} on {receipt.entry_fill.trade_date} "
-                f"@ {receipt.entry_fill.price_inr:,.2f} (cost {receipt.entry_fill.cost_inr:,.2f})"
-            ),
-            (
-                f"  Exit  ({receipt.exit_fill.fill_id}): SELL {receipt.exit_fill.quantity} "
-                f"{receipt.exit_fill.instrument} on {receipt.exit_fill.trade_date} "
-                f"@ {receipt.exit_fill.price_inr:,.2f} (cost {receipt.exit_fill.cost_inr:,.2f})"
-            ),
+        ]
+    )
+    if receipt.entry_fill and receipt.exit_fill:
+        lines.extend(
+            [
+                (
+                    f"  Entry ({receipt.entry_fill.fill_id}): BUY {receipt.entry_fill.quantity} "
+                    f"{receipt.entry_fill.instrument} on {receipt.entry_fill.trade_date} "
+                    f"@ {receipt.entry_fill.price_inr:,.2f} (cost {receipt.entry_fill.cost_inr:,.2f})"
+                ),
+                (
+                    f"  Exit  ({receipt.exit_fill.fill_id}): SELL {receipt.exit_fill.quantity} "
+                    f"{receipt.exit_fill.instrument} on {receipt.exit_fill.trade_date} "
+                    f"@ {receipt.exit_fill.price_inr:,.2f} (cost {receipt.exit_fill.cost_inr:,.2f})"
+                ),
+            ]
+        )
+    else:
+        lines.append("  No trade executed (signal stayed out or was blocked by risk gate).")
+    lines.extend(
+        [
             f"  Starting Cash : INR {receipt.starting_cash_inr:,.2f}",
             f"  Gross P&L     : INR {receipt.gross_pnl_inr:,.2f}",
             f"  Total Costs   : INR {receipt.total_costs_inr:,.2f}",

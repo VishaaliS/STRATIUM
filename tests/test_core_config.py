@@ -34,3 +34,10 @@ def test_rejects_mismatched_mode_and_partition() -> None:
 def test_rejects_unknown_extra_field() -> None:
     with pytest.raises(InvalidConfigError, match="Invalid configuration"):
         validate_config({"live_broker_api_key": "nope"})
+
+
+def test_rejects_non_finite_numeric_config() -> None:
+    with pytest.raises(InvalidConfigError, match="finite"):
+        validate_config({"starting_cash_inr": float("inf")})
+    with pytest.raises(InvalidConfigError, match="Invalid configuration"):
+        validate_config({"buy_threshold": float("nan")})

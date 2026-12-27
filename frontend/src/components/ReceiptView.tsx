@@ -33,8 +33,17 @@ function voteTone(vote: -1 | 0 | 1): string {
 export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
   const { manifest, factors, decision, entry_fill, exit_fill } = receipt;
 
+  const fills = [entry_fill, exit_fill].filter(
+    (f): f is NonNullable<typeof f> => f !== null
+  );
+
   return (
-    <div className="receipt-grid">
+    <div
+      id="receipt-panel"
+      role="tabpanel"
+      aria-labelledby={`tab-${activeTab}`}
+      className="receipt-grid"
+    >
       <section className="panel context-banner" aria-label="Run provenance">
         <div className="context-primary">
           <span
@@ -93,7 +102,9 @@ export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
             {inr.format(receipt.total_costs_inr)}
           </p>
           <p className="kpi-sub tabular">
-            {(entry_fill.fee_rate * 100).toFixed(2)}% per side
+            {entry_fill
+              ? `${(entry_fill.fee_rate * 100).toFixed(2)}% per side`
+              : "No order executed"}
           </p>
         </article>
       </section>
@@ -104,7 +115,10 @@ export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
             <div>
               <p className="eyebrow">Decision Inspector</p>
               <h2 id="decision-heading">
-                {decision.instrument} · {decision.final_action}
+                {decision.instrument} ·{" "}
+                {decision.raw_signal !== decision.final_action
+                  ? `${decision.raw_signal} → ${decision.final_action}`
+                  : decision.final_action}
               </h2>
             </div>
             <span
@@ -201,44 +215,51 @@ export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
             <span className="meta-pill">End-only rounding</span>
           </div>
 
-          <div className="table-scroll">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">Fill ID</th>
-                  <th scope="col">Side</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Timing</th>
-                  <th scope="col">Qty</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Cost</th>
-                  <th scope="col">Net Cash Flow</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[entry_fill, exit_fill].map((fill) => (
-                  <tr key={fill.fill_id}>
-                    <td className="mono">{fill.fill_id}</td>
-                    <td>
-                      <span
-                        className={`vote-chip ${fill.side === "BUY" ? "tone-sage" : "tone-lavender"}`}
-                      >
-                        {fill.side}
-                      </span>
-                    </td>
-                    <td className="tabular">{fill.trade_date}</td>
-                    <td>{fill.execution_timing}</td>
-                    <td className="tabular">{fill.quantity}</td>
-                    <td className="tabular">{inr.format(fill.price_inr)}</td>
-                    <td className="tabular">{inr.format(fill.cost_inr)}</td>
-                    <td className="tabular">
-                      {inr.format(fill.net_cash_flow_inr)}
-                    </td>
+          {fills.length === 0 ? (
+            <p className="gate-note">
+              No trade executed — the decision stayed out or was blocked by the
+              risk gate, leaving cash unchanged.
+            </p>
+          ) : (
+            <div className="table-scroll">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fill ID</th>
+                    <th scope="col">Side</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Timing</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Cost</th>
+                    <th scope="col">Net Cash Flow</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {fills.map((fill) => (
+                    <tr key={fill.fill_id}>
+                      <td className="mono">{fill.fill_id}</td>
+                      <td>
+                        <span
+                          className={`vote-chip ${fill.side === "BUY" ? "tone-sage" : "tone-lavender"}`}
+                        >
+                          {fill.side}
+                        </span>
+                      </td>
+                      <td className="tabular">{fill.trade_date}</td>
+                      <td>{fill.execution_timing}</td>
+                      <td className="tabular">{fill.quantity}</td>
+                      <td className="tabular">{inr.format(fill.price_inr)}</td>
+                      <td className="tabular">{inr.format(fill.cost_inr)}</td>
+                      <td className="tabular">
+                        {inr.format(fill.net_cash_flow_inr)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <footer className="provenance-foot">
             <p>{receipt.provenance_note}</p>

@@ -51,6 +51,12 @@ def test_higher_threshold_blocks_signal_cleanly() -> None:
     assert receipt.decision.raw_signal == ActionType.STAY_OUT
     assert receipt.decision.final_action == ActionType.STAY_OUT
     assert receipt.decision.approved_qty == 0
+    assert receipt.entry_fill is None
+    assert receipt.exit_fill is None
+    assert receipt.gross_pnl_inr == 0.0
+    assert receipt.total_costs_inr == 0.0
+    assert receipt.net_pnl_inr == 0.0
+    assert receipt.ending_cash_inr == receipt.starting_cash_inr
 
 
 def test_tighter_position_cap_triggers_risk_veto() -> None:
@@ -59,3 +65,7 @@ def test_tighter_position_cap_triggers_risk_veto() -> None:
     assert receipt.decision.risk_gate_passed is False
     assert receipt.decision.final_action == ActionType.STAY_OUT
     assert receipt.decision.approved_qty == 0
+    assert receipt.entry_fill is None
+    assert receipt.exit_fill is None
+    assert receipt.net_pnl_inr == 0.0
+    assert receipt.ending_cash_inr == receipt.starting_cash_inr
