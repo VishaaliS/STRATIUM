@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import { AdaptationReplaySection } from "./components/AdaptationReplaySection";
 import { ExecutionStressSection } from "./components/ExecutionStressSection";
 import { ExitsSizingSection } from "./components/ExitsSizingSection";
 import { ForecastAuditSection } from "./components/ForecastAuditSection";
@@ -1035,5 +1036,144 @@ describe("App", () => {
     });
     expect(screen.getByText("lin-log-h10-s42")).toBeInTheDocument();
     expect(screen.getByText("UNAVAILABLE")).toBeInTheDocument();
+  });
+
+  it("renders STR-016 adaptation toggles, drift controls, and protective exit badges", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/adaptation/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-016-adaptation",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              scenario_name: "Success",
+              checksum: "e".repeat(64),
+              seed: 42,
+              policy: {
+                drift_threshold: 0.35,
+                min_samples: 5,
+                cooldown_sessions: 4,
+                recovery_sessions: 3,
+                scheduled_interval_sessions: 6,
+                model_cutoff_prob: 0.55,
+                confidence_gate: 0.6,
+                buy_threshold: 0.6,
+                weight_tolerance: 1e-9,
+              },
+              weight_versions: [
+                {
+                  weight_version_id: "w-v01",
+                  effective_date: "2024-01-08",
+                  matured_cutoff_date: "2024-01-08",
+                  matured_sample_count: 7,
+                  weights: {
+                    direction: 0.21,
+                    strength: 0.2,
+                    participation: 0.19,
+                    relative_performance: 0.2,
+                    conditions: 0.2,
+                  },
+                  previous_weights: {
+                    direction: 0.2,
+                    strength: 0.2,
+                    participation: 0.2,
+                    relative_performance: 0.2,
+                    conditions: 0.2,
+                  },
+                  update_reason: "SCHEDULED_REFRESH",
+                  fallback_active: false,
+                  fallback_reason: null,
+                  evidence_note: "Updated from 7 matured rows.",
+                },
+              ],
+              treatments: [
+                {
+                  treatment_id: "E3_ADAPTIVE_WITH_GATE",
+                  uses_adaptive_weights: true,
+                  uses_model_gate: true,
+                  total_decisions: 36,
+                  buy_count: 4,
+                  hold_count: 3,
+                  stay_out_count: 28,
+                  sell_count: 1,
+                  protective_exits: 1,
+                  fallback_count: 6,
+                  avg_fused_score: 0.42,
+                  weight_changes: 4,
+                },
+              ],
+              drift_replays: [
+                {
+                  drift_mode: "SCHEDULED_PLUS_DRIFT",
+                  refresh_count: 4,
+                  alert_count: 1,
+                  cooldown_sessions_total: 5,
+                  recovery_count: 1,
+                  fallback_sessions: 6,
+                  protective_exits: 1,
+                  drift_threshold: 0.35,
+                  min_samples: 5,
+                  cooldown_sessions: 4,
+                  recovery_sessions: 3,
+                  verdict_note: "Alert, cooldown, and recovery verified.",
+                },
+              ],
+              decision_timeline: [
+                {
+                  decision_id: "d-20",
+                  session_date: "2024-01-22",
+                  symbol: "INFY",
+                  treatment_id: "E3_ADAPTIVE_WITH_GATE",
+                  drift_mode: "SCHEDULED_PLUS_DRIFT",
+                  weight_version_id: "w-v03",
+                  model_version_id: "m-v04",
+                  model_cutoff_prob: 0.55,
+                  confidence_gate: 0.6,
+                  fusion_rule: "0.7*factor + 0.3*(2*prob-1)",
+                  eligible: true,
+                  prior_position: "LONG",
+                  raw_factor_score: null,
+                  model_prob_positive: 0.32,
+                  model_confidence: 0.45,
+                  fused_score: null,
+                  final_action: "SELL",
+                  reason_codes: ["STOP_LOSS_BREACHED", "DRIFT_FALLBACK_ACTIVE"],
+                  update_reason: null,
+                  drift_score: 1.42,
+                  drift_state: "COOLDOWN",
+                  fallback_active: true,
+                  fallback_reason: "DRIFT_COOLDOWN_ACTIVE",
+                  protective_exit_override: true,
+                },
+              ],
+              causal_invariance_verified: true,
+              causal_invariance_note: "Mutating future returns left decisions identical.",
+              protective_exit_verified: true,
+              fallback_triggered_count: 6,
+              failure_flags: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<AdaptationReplaySection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Model Adaptation, E2/E3 Fusion & Drift Fallback")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("CAUSAL INVARIANCE PASS")).toBeInTheDocument();
+    expect(screen.getByText("PROTECTIVE EXIT PASS")).toBeInTheDocument();
+    expect(screen.getByText("E3_ADAPTIVE_WITH_GATE")).toBeInTheDocument();
+    expect(screen.getByText("SCHEDULED_PLUS_DRIFT")).toBeInTheDocument();
+    expect(screen.getByText("PROTECTIVE EXIT")).toBeInTheDocument();
   });
 });

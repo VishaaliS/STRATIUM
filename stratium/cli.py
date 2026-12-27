@@ -48,10 +48,13 @@ from stratium.reporting import (
     save_ablation_report,
 )
 from stratium.research import (
+    DEFAULT_ADAPTATION_DIR,
     DEFAULT_FLAGSHIP_DIR,
     DEFAULT_FORECASTS_DIR,
     DEFAULT_LAB_DIR,
     DEFAULT_LABELS_DIR,
+    build_adaptation_failure_fixture,
+    build_adaptation_success_fixture,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
     build_forecast_failure_fixture,
@@ -63,6 +66,7 @@ from stratium.research import (
     list_allowed_configs,
     list_cached_comparisons,
     run_controlled_comparison,
+    save_adaptation_report,
     save_comparison_report,
     save_flagship_report,
     save_forecast_report,
@@ -369,6 +373,14 @@ def build_parser() -> argparse.ArgumentParser:
     fc_fx.add_argument("--forecasts-dir", type=Path, default=DEFAULT_FORECASTS_DIR)
     fc_fx.add_argument("--save", action="store_true")
     fc_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    ad_p = sub.add_parser("adaptation", help="Replay model adaptation, E2/E3 fusion, drift & fallback (STR-016).")
+    ad_sub = ad_p.add_subparsers(dest="adaptation_command", required=True)
+    ad_fx = ad_sub.add_parser("fixture", help="Show and persist STR-016 adaptation replay fixture.")
+    ad_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    ad_fx.add_argument("--adaptation-dir", type=Path, default=DEFAULT_ADAPTATION_DIR)
+    ad_fx.add_argument("--save", action="store_true")
+    ad_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -979,6 +991,37 @@ def main(argv: list[str] | None = None) -> int:
                             f"  [{m.model_id:<20}] MAE={m.mae_pct:.4f} Brier={m.brier_score:.4f} "
                             f"rho={m.spearman_rank_corr:.3f} cov={m.interval_coverage_pct:.1%}"
                         )
+            return 0
+
+        if args.command == "adaptation" and args.adaptation_command == "fixture":
+            ad_report = (
+                build_adaptation_failure_fixture()
+                if args.mode == "failure"
+                else build_adaptation_success_fixture()
+            )
+            if args.save:
+                save_adaptation_report(ad_report, out_dir=args.adaptation_dir)
+            if args.as_json:
+                print(json.dumps(ad_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"ADAPTATION {ad_report.report_id} | "
+                    f"weight_updates={max(0, len(ad_report.weight_versions) - 1)} | "
+                    f"causal_ok={ad_report.causal_invariance_verified} | "
+                    f"protective_ok={ad_report.protective_exit_verified} | "
+                    f"fallbacks={ad_report.fallback_triggered_count}"
+                )
+                for t in ad_report.treatments:
+                    print(
+                        f"  [{t.treatment_id:<22}] BUY={t.buy_count:>2} HOLD={t.hold_count:>2} "
+                        f"OUT={t.stay_out_count:>2} SELL={t.sell_count:>2} "
+                        f"prot={t.protective_exits} fb={t.fallback_count}"
+                    )
+                for d in ad_report.drift_replays:
+                    print(
+                        f"  ({d.drift_mode:<20}) refresh={d.refresh_count} alerts={d.alert_count} "
+                        f"cooldown={d.cooldown_sessions_total} recover={d.recovery_count} fb={d.fallback_sessions}"
+                    )
             return 0
 
     except StratiumError as exc:

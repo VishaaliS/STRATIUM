@@ -6,6 +6,7 @@ import {
   fetchLabFixture,
 } from "../api";
 import type { ExperimentConfig, PairedComparisonReport } from "../types";
+import { AdaptationReplaySection } from "./AdaptationReplaySection";
 import { ExecutionStressSection } from "./ExecutionStressSection";
 import { ExitsSizingSection } from "./ExitsSizingSection";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
@@ -316,6 +317,7 @@ export function ResearchLabPanel() {
       <ExecutionStressSection />
       <LabelAuditSection />
       <ForecastAuditSection />
+      <AdaptationReplaySection />
     </div>
   );
 }

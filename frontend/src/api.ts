@@ -1,5 +1,6 @@
 import type {
   AblationReport,
+  AdaptationReplayReport,
   CoverageReport,
   ExecutionStressReport,
   ExitSizingComparisonReport,
@@ -361,6 +362,17 @@ export function fetchForecastsFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<ForecastComparisonReport>(
     `/api/v1/forecasts/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchAdaptationFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<AdaptationReplayReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<AdaptationReplayReport>(
+    `/api/v1/adaptation/fixture?${params.toString()}`,
     signal
   );
 }

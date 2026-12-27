@@ -75,11 +75,14 @@ from stratium.reporting.performance import E0E1ComparisonReport
 from stratium.research import (
     DEFAULT_FLAGSHIP_DIR,
     DEFAULT_LAB_DIR,
+    AdaptationReplayReport,
     ExperimentConfig,
     FlagshipDecisionReport,
     ForecastComparisonReport,
     LabelAuditReport,
     PairedComparisonReport,
+    build_adaptation_failure_fixture,
+    build_adaptation_success_fixture,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
     build_forecast_failure_fixture,
@@ -529,6 +532,12 @@ def create_app(
         if mode == "failure":
             return build_forecast_failure_fixture()
         return build_forecast_success_fixture()
+
+    @service.get("/api/v1/adaptation/fixture", response_model=AdaptationReplayReport)
+    def get_adaptation_fixture(mode: str = "success") -> AdaptationReplayReport:
+        if mode == "failure":
+            return build_adaptation_failure_fixture()
+        return build_adaptation_success_fixture()
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

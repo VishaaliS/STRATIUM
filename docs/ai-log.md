@@ -60,3 +60,16 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
   - None encountered during STR-004 verification; all 37 Python tests and 4 Vitest tests passed cleanly.
 - **Verification**:
   - See `docs/handoffs/STR-004.md`.
+
+## 2026-12-28 · STR-016 · Replay model adaptation and fallback
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/research/adaptation.py` (weight validation, strictly matured-evidence E2 updates, E1/E2/E3 fusion toggles, rolling vs scheduled vs scheduled+drift replay with cooldown/recovery, causal invariance check, and unconditional protective exits).
+  - Wired `stratium adaptation fixture` CLI, `GET /api/v1/adaptation/fixture` FastAPI endpoint, persisted `data/adaptation/*.json` fixtures, and built `AdaptationReplaySection.tsx` inside `ResearchLabPanel.tsx`.
+  - Added `tests/test_adaptation.py` (5 tests) and a Vitest case in `frontend/src/App.test.tsx`.
+- **Errors & Corrections**:
+  - Caught `ROLLING_BASELINE` latching into sparse fallback on `idx=4` (`len(matured_available)==5 < min_samples=6`); set `min_samples=5` for the success fixture while keeping `12` in the failure fixture.
+  - Restored `frontend/src/types.ts` after a non-unique `edit_file` target matched 4 interfaces, then re-applied cleanly with a unique anchor.
+- **Verification**:
+  - See `docs/handoffs/STR-016.md`.

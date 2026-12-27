@@ -1179,3 +1179,114 @@ export interface ForecastComparisonReport {
   failure_flags: string[];
   summary_notes: string[];
 }
+
+export interface DriftPolicyConfig {
+  drift_threshold: number;
+  min_samples: number;
+  cooldown_sessions: number;
+  recovery_sessions: number;
+  scheduled_interval_sessions: number;
+  model_cutoff_prob: number;
+  confidence_gate: number;
+  buy_threshold: number;
+  weight_tolerance: number;
+}
+
+export interface WeightVersionRecord {
+  weight_version_id: string;
+  effective_date: string;
+  matured_cutoff_date: string;
+  matured_sample_count: number;
+  weights: Record<string, number>;
+  previous_weights: Record<string, number>;
+  update_reason: string;
+  fallback_active: boolean;
+  fallback_reason: string | null;
+  evidence_note: string;
+}
+
+export interface DecisionTimelineRow {
+  decision_id: string;
+  session_date: string;
+  symbol: string;
+  treatment_id:
+    | "E1_FIXED_NO_GATE"
+    | "E2_ADAPTIVE_NO_GATE"
+    | "E3_FIXED_WITH_GATE"
+    | "E3_ADAPTIVE_WITH_GATE";
+  drift_mode: "ROLLING_BASELINE" | "SCHEDULED_ONLY" | "SCHEDULED_PLUS_DRIFT";
+  weight_version_id: string;
+  model_version_id: string;
+  model_cutoff_prob: number;
+  confidence_gate: number;
+  fusion_rule: string;
+  eligible: boolean;
+  prior_position: "FLAT" | "LONG";
+  raw_factor_score: number | null;
+  model_prob_positive: number | null;
+  model_confidence: number | null;
+  fused_score: number | null;
+  final_action: "BUY" | "HOLD" | "STAY_OUT" | "SELL";
+  reason_codes: string[];
+  update_reason: string | null;
+  drift_score: number | null;
+  drift_state: "NORMAL" | "ALERT" | "COOLDOWN" | "RECOVERED";
+  fallback_active: boolean;
+  fallback_reason: string | null;
+  protective_exit_override: boolean;
+}
+
+export interface TreatmentSummary {
+  treatment_id:
+    | "E1_FIXED_NO_GATE"
+    | "E2_ADAPTIVE_NO_GATE"
+    | "E3_FIXED_WITH_GATE"
+    | "E3_ADAPTIVE_WITH_GATE";
+  uses_adaptive_weights: boolean;
+  uses_model_gate: boolean;
+  total_decisions: number;
+  buy_count: number;
+  hold_count: number;
+  stay_out_count: number;
+  sell_count: number;
+  protective_exits: number;
+  fallback_count: number;
+  avg_fused_score: number | null;
+  weight_changes: number;
+}
+
+export interface DriftReplaySummary {
+  drift_mode: "ROLLING_BASELINE" | "SCHEDULED_ONLY" | "SCHEDULED_PLUS_DRIFT";
+  refresh_count: number;
+  alert_count: number;
+  cooldown_sessions_total: number;
+  recovery_count: number;
+  fallback_sessions: number;
+  protective_exits: number;
+  drift_threshold: number;
+  min_samples: number;
+  cooldown_sessions: number;
+  recovery_sessions: number;
+  verdict_note: string;
+}
+
+export interface AdaptationReplayReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  scenario_name: string;
+  checksum: string;
+  seed: number;
+  policy: DriftPolicyConfig;
+  weight_versions: WeightVersionRecord[];
+  treatments: TreatmentSummary[];
+  drift_replays: DriftReplaySummary[];
+  decision_timeline: DecisionTimelineRow[];
+  causal_invariance_verified: boolean;
+  causal_invariance_note: string;
+  protective_exit_verified: boolean;
+  fallback_triggered_count: number;
+  failure_flags: string[];
+  summary_notes: string[];
+}
