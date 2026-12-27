@@ -1,0 +1,166 @@
+{
+  "checksum": "d81ca7a027243d2dccb24f4f6994daf19f187519367551eefd6359afa1b91993",
+  "created_at_utc": "2026-12-27T23:31:37.466550+00:00",
+  "failure_flags": [
+    "AMBIGUOUS_DUAL_TOUCH_ADVERSE_FIRST",
+    "GAP_STOP_OVERSHOOT",
+    "CENSORED_IMMATURE_EXCLUDED",
+    "SEALED_DATE_BOUNDARY_ENFORCED"
+  ],
+  "folds": [
+    {
+      "boundary_spanning_purged": 1,
+      "censored_count": 1,
+      "embargo_count": 0,
+      "embargo_sessions": 1,
+      "eval_count": 0,
+      "eval_end": "2022-11-14",
+      "eval_start": "2022-11-09",
+      "fold_id": "fold-2022-edge",
+      "included_train_count": 1,
+      "purged_count": 1,
+      "sample_audits": [
+        {
+          "boundary_spanning": false,
+          "decision": "INCLUDED_TRAIN",
+          "entry_date": "2022-11-02",
+          "feature_cutoff_date": "2022-11-01",
+          "first_available_date": "2022-11-03",
+          "label_end_date": "2022-11-03",
+          "reason": "Outcome available 2022-11-03 <= train_end 2022-11-07.",
+          "sample_id": "INFY-AMBIG-BAR",
+          "symbol": "INFY"
+        },
+        {
+          "boundary_spanning": true,
+          "decision": "PURGED_OVERLAP_CUTOFF",
+          "entry_date": "2022-11-07",
+          "feature_cutoff_date": "2022-11-04",
+          "first_available_date": "2022-11-08",
+          "label_end_date": "2022-11-08",
+          "reason": "Label ends 2022-11-08 > train_end 2022-11-07; purged across ALL symbols to prevent leakage.",
+          "sample_id": "INFY-GAP-STOP",
+          "symbol": "INFY"
+        },
+        {
+          "boundary_spanning": false,
+          "decision": "CENSORED_IMMATURE",
+          "entry_date": "2022-11-10",
+          "feature_cutoff_date": "2022-11-09",
+          "first_available_date": "2022-11-14",
+          "label_end_date": "2022-11-14",
+          "reason": "Label outcome immature/censored; excluded from training & eval.",
+          "sample_id": "INFY-CENSORED",
+          "symbol": "INFY"
+        }
+      ],
+      "sealed_dates_blocked": true,
+      "train_end": "2022-11-07",
+      "train_start": "2022-11-01"
+    }
+  ],
+  "hybrid_labels": [
+    {
+      "adaptive_exit_net_pct": null,
+      "adaptive_exit_sessions": 3,
+      "entry_date": "2022-11-10",
+      "immature_horizons": [
+        5,
+        10,
+        20
+      ],
+      "mae_pct": -0.008997,
+      "mfe_pct": 0.015034,
+      "model_feedback_blocked": true,
+      "note": "Immature horizons censored: [5, 10, 20]. No model feedback permitted.",
+      "ret_10d_net_pct": null,
+      "ret_20d_net_pct": null,
+      "ret_5d_net_pct": null,
+      "sample_id": "INFY-CENSORED",
+      "symbol": "INFY",
+      "time_to_profit_sessions": 3
+    }
+  ],
+  "loss_barrier_pct": 0.03,
+  "max_hold_sessions": 15,
+  "partition": "SYNTHETIC",
+  "profit_barrier_pct": 0.05,
+  "report_id": "fx-str-014-edge-cases",
+  "round_trip_cost_pct": 0.002,
+  "scenario_name": "Failure \u00b7 Ambiguous Dual-Touch, Gap-Stop & Censored Horizons",
+  "schema_version": "1.0.0",
+  "sealed_cutoff_date": "2022-12-31",
+  "summary_notes": [
+    "INFY-AMBIG-BAR touches both +5% and -3% on the same bar -> resolved adverse-first as LOSS_HIT.",
+    "INFY-GAP-STOP gaps down at open -> recorded as GAP_STOP at open price.",
+    "INFY-CENSORED has < 15 sessions remaining -> outcome=CENSORED, excluded from training."
+  ],
+  "triple_barriers": [
+    {
+      "ambiguous_dual_touch": true,
+      "censored": false,
+      "cost_pct": 0.002,
+      "entry_date": "2022-11-02",
+      "entry_price_inr": 1501.5,
+      "exit_price_inr": 1456.455,
+      "feature_cutoff_date": "2022-11-01",
+      "first_available_date": "2022-11-03",
+      "gap_triggered": false,
+      "gross_return_pct": -0.03,
+      "hold_sessions": 2,
+      "label_end_date": "2022-11-03",
+      "loss_barrier_pct": 0.03,
+      "max_hold_sessions": 15,
+      "net_return_pct": -0.032,
+      "note": "Ambiguous bar 2022-11-03 touched both profit & loss barriers; resolved adverse-first (LOSS_HIT).",
+      "outcome": "LOSS_HIT",
+      "profit_barrier_pct": 0.05,
+      "sample_id": "INFY-AMBIG-BAR",
+      "symbol": "INFY"
+    },
+    {
+      "ambiguous_dual_touch": false,
+      "censored": false,
+      "cost_pct": 0.002,
+      "entry_date": "2022-11-07",
+      "entry_price_inr": 1506.0,
+      "exit_price_inr": 1385.52,
+      "feature_cutoff_date": "2022-11-04",
+      "first_available_date": "2022-11-08",
+      "gap_triggered": true,
+      "gross_return_pct": -0.08,
+      "hold_sessions": 2,
+      "label_end_date": "2022-11-08",
+      "loss_barrier_pct": 0.03,
+      "max_hold_sessions": 15,
+      "net_return_pct": -0.082,
+      "note": "Opening gap \u20b91385.52 below loss barrier \u20b91460.82.",
+      "outcome": "GAP_STOP",
+      "profit_barrier_pct": 0.05,
+      "sample_id": "INFY-GAP-STOP",
+      "symbol": "INFY"
+    },
+    {
+      "ambiguous_dual_touch": false,
+      "censored": true,
+      "cost_pct": 0.002,
+      "entry_date": "2022-11-10",
+      "entry_price_inr": 1510.53,
+      "exit_price_inr": null,
+      "feature_cutoff_date": "2022-11-09",
+      "first_available_date": "2022-11-14",
+      "gap_triggered": false,
+      "gross_return_pct": null,
+      "hold_sessions": 3,
+      "label_end_date": "2022-11-14",
+      "loss_barrier_pct": 0.03,
+      "max_hold_sessions": 15,
+      "net_return_pct": null,
+      "note": "Censored: only 3/15 sessions available before window end.",
+      "outcome": "CENSORED",
+      "profit_barrier_pct": 0.05,
+      "sample_id": "INFY-CENSORED",
+      "symbol": "INFY"
+    }
+  ]
+}

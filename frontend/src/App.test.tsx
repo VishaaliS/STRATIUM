@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { ExecutionStressSection } from "./components/ExecutionStressSection";
 import { ExitsSizingSection } from "./components/ExitsSizingSection";
+import { ForecastAuditSection } from "./components/ForecastAuditSection";
+import { LabelAuditSection } from "./components/LabelAuditSection";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -852,5 +854,186 @@ describe("App", () => {
     expect(screen.getByText("ISOLATED")).toBeInTheDocument();
     expect(screen.getByText("PARTIAL")).toBeInTheDocument();
     expect(screen.getByText("DAILY-BAR APPROX")).toBeInTheDocument();
+  });
+
+  it("renders STR-014 purged rolling-window and label audit view", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/labels/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-014-fold-label-audit",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              scenario_name: "Success",
+              checksum: "c".repeat(64),
+              profit_barrier_pct: 0.05,
+              loss_barrier_pct: 0.03,
+              max_hold_sessions: 15,
+              round_trip_cost_pct: 0.002,
+              sealed_cutoff_date: "2022-12-31",
+              triple_barriers: [
+                {
+                  sample_id: "INFY-BOUNDARY-1",
+                  symbol: "INFY",
+                  feature_cutoff_date: "2022-09-22",
+                  entry_date: "2022-09-23",
+                  label_end_date: "2022-10-12",
+                  first_available_date: "2022-10-12",
+                  entry_price_inr: 1590,
+                  exit_price_inr: 1669.5,
+                  profit_barrier_pct: 0.05,
+                  loss_barrier_pct: 0.03,
+                  max_hold_sessions: 15,
+                  outcome: "PROFIT_HIT",
+                  hold_sessions: 13,
+                  gross_return_pct: 0.05,
+                  cost_pct: 0.002,
+                  net_return_pct: 0.048,
+                  ambiguous_dual_touch: false,
+                  gap_triggered: false,
+                  censored: false,
+                  note: "Hit profit barrier.",
+                },
+              ],
+              hybrid_labels: [
+                {
+                  sample_id: "INFY-TRAIN-1",
+                  symbol: "INFY",
+                  entry_date: "2022-09-02",
+                  ret_5d_net_pct: 0.014,
+                  ret_10d_net_pct: 0.034,
+                  ret_20d_net_pct: 0.074,
+                  mae_pct: -0.009,
+                  mfe_pct: 0.088,
+                  time_to_profit_sessions: 1,
+                  adaptive_exit_sessions: 12,
+                  adaptive_exit_net_pct: 0.042,
+                  immature_horizons: [],
+                  model_feedback_blocked: true,
+                  note: "Matured.",
+                },
+              ],
+              folds: [
+                {
+                  fold_id: "fold-2022-q4",
+                  train_start: "2022-09-01",
+                  train_end: "2022-09-29",
+                  embargo_sessions: 5,
+                  eval_start: "2022-10-07",
+                  eval_end: "2022-10-31",
+                  included_train_count: 2,
+                  purged_count: 2,
+                  embargo_count: 0,
+                  censored_count: 0,
+                  eval_count: 1,
+                  boundary_spanning_purged: 2,
+                  sealed_dates_blocked: true,
+                  sample_audits: [
+                    {
+                      sample_id: "INFY-BOUNDARY-1",
+                      symbol: "INFY",
+                      feature_cutoff_date: "2022-09-22",
+                      entry_date: "2022-09-23",
+                      label_end_date: "2022-10-12",
+                      first_available_date: "2022-10-12",
+                      decision: "PURGED_OVERLAP_CUTOFF",
+                      boundary_spanning: true,
+                      reason: "Spans train_end.",
+                    },
+                  ],
+                },
+              ],
+              failure_flags: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<LabelAuditSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Learning Labels & Purged Rolling-Window Audit")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("SEALED BLOCKED")).toBeInTheDocument();
+    expect(screen.getByText("PURGED_OVERLAP_CUTOFF")).toBeInTheDocument();
+  });
+
+  it("renders STR-015 forecast vs outcome diagnostics and unavailable horizon", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/forecasts/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-015-oof-forecasts",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              scenario_name: "Success",
+              checksum: "d".repeat(64),
+              seed: 42,
+              min_train_samples: 20,
+              models: [
+                {
+                  model_id: "lin-log-h10-s42",
+                  family: "LINEAR_LOGISTIC",
+                  seed: 42,
+                  training_cutoff: "2022-07-26",
+                  train_count: 40,
+                  eval_count: 20,
+                  mae_pct: 0.0053,
+                  rmse_pct: 0.0064,
+                  spearman_rank_corr: 0.871,
+                  brier_score: 0.1023,
+                  calibration_gap: -0.02,
+                  q10_pinball_loss: 0.0012,
+                  interval_coverage_pct: 0.65,
+                  target_coverage_pct: 0.8,
+                  prediction_vs_profit_note: "Diagnostic only.",
+                  fallback_active: false,
+                  fallback_reason: null,
+                },
+              ],
+              horizon_coverage: [
+                {
+                  horizon_sessions: 20,
+                  status: "UNAVAILABLE",
+                  sample_count: 0,
+                  target_coverage_pct: 0.8,
+                  observed_coverage_pct: null,
+                  q10_pinball_loss: null,
+                  note: "Immature labels censored.",
+                },
+              ],
+              samples: [],
+              score_is_not_probability_note: "Factor scores are NOT probabilities.",
+              failure_flags: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<ForecastAuditSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Forecasts vs Observed Outcomes & Calibration")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("lin-log-h10-s42")).toBeInTheDocument();
+    expect(screen.getByText("UNAVAILABLE")).toBeInTheDocument();
   });
 });

@@ -49,16 +49,24 @@ from stratium.reporting import (
 )
 from stratium.research import (
     DEFAULT_FLAGSHIP_DIR,
+    DEFAULT_FORECASTS_DIR,
     DEFAULT_LAB_DIR,
+    DEFAULT_LABELS_DIR,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
+    build_forecast_failure_fixture,
+    build_forecast_success_fixture,
     build_lab_comparison_fixture,
+    build_label_audit_failure_fixture,
+    build_label_audit_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
     run_controlled_comparison,
     save_comparison_report,
     save_flagship_report,
+    save_forecast_report,
+    save_label_audit_report,
 )
 from stratium.simulation import (
     DEFAULT_EXITS_SIZING_DIR,
@@ -345,6 +353,22 @@ def build_parser() -> argparse.ArgumentParser:
     stress_fx.add_argument("--stress-dir", type=Path, default=DEFAULT_STRESS_DIR)
     stress_fx.add_argument("--save", action="store_true")
     stress_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    lbl_p = sub.add_parser("labels", help="Audit triple-barrier/hybrid labels and purged rolling folds (STR-014).")
+    lbl_sub = lbl_p.add_subparsers(dest="labels_command", required=True)
+    lbl_fx = lbl_sub.add_parser("fixture", help="Show and persist STR-014 label audit fixture.")
+    lbl_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    lbl_fx.add_argument("--labels-dir", type=Path, default=DEFAULT_LABELS_DIR)
+    lbl_fx.add_argument("--save", action="store_true")
+    lbl_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    fc_p = sub.add_parser("forecasts", help="Compare out-of-fold forecasts with observed outcomes (STR-015).")
+    fc_sub = fc_p.add_subparsers(dest="forecasts_command", required=True)
+    fc_fx = fc_sub.add_parser("fixture", help="Show and persist STR-015 forecast comparison fixture.")
+    fc_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    fc_fx.add_argument("--forecasts-dir", type=Path, default=DEFAULT_FORECASTS_DIR)
+    fc_fx.add_argument("--save", action="store_true")
+    fc_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -914,6 +938,47 @@ def main(argv: list[str] | None = None) -> int:
                         f"slip=₹{s.total_slippage_inr:>7,.2f} net=₹{s.net_pnl_inr:>10,.2f} "
                         f"dd={s.max_drawdown_pct:.2%}"
                     )
+            return 0
+
+        if args.command == "labels" and args.labels_command == "fixture":
+            lb_report = (
+                build_label_audit_failure_fixture()
+                if args.mode == "failure"
+                else build_label_audit_success_fixture()
+            )
+            if args.save:
+                save_label_audit_report(lb_report, base_dir=args.labels_dir)
+            if args.as_json:
+                print(json.dumps(lb_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                f0 = lb_report.folds[0]
+                print(
+                    f"LABELS {lb_report.report_id} | fold={f0.fold_id} "
+                    f"train={f0.included_train_count} purged={f0.purged_count} "
+                    f"embargo={f0.embargo_count} censored={f0.censored_count} eval={f0.eval_count}"
+                )
+            return 0
+
+        if args.command == "forecasts" and args.forecasts_command == "fixture":
+            fc_report = (
+                build_forecast_failure_fixture()
+                if args.mode == "failure"
+                else build_forecast_success_fixture()
+            )
+            if args.save:
+                save_forecast_report(fc_report, base_dir=args.forecasts_dir)
+            if args.as_json:
+                print(json.dumps(fc_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(f"FORECASTS {fc_report.report_id} | models={len(fc_report.models)} seed={fc_report.seed}")
+                for m in fc_report.models:
+                    if m.fallback_active:
+                        print(f"  [{m.model_id:<20}] FALLBACK ({m.fallback_reason})")
+                    else:
+                        print(
+                            f"  [{m.model_id:<20}] MAE={m.mae_pct:.4f} Brier={m.brier_score:.4f} "
+                            f"rho={m.spearman_rank_corr:.3f} cov={m.interval_coverage_pct:.1%}"
+                        )
             return 0
 
     except StratiumError as exc:

@@ -77,10 +77,16 @@ from stratium.research import (
     DEFAULT_LAB_DIR,
     ExperimentConfig,
     FlagshipDecisionReport,
+    ForecastComparisonReport,
+    LabelAuditReport,
     PairedComparisonReport,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
+    build_forecast_failure_fixture,
+    build_forecast_success_fixture,
     build_lab_comparison_fixture,
+    build_label_audit_failure_fixture,
+    build_label_audit_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
@@ -511,6 +517,18 @@ def create_app(
         if mode == "failure":
             return build_execution_stress_failure_fixture()
         return build_execution_stress_success_fixture()
+
+    @service.get("/api/v1/labels/fixture", response_model=LabelAuditReport)
+    def get_labels_fixture(mode: str = "success") -> LabelAuditReport:
+        if mode == "failure":
+            return build_label_audit_failure_fixture()
+        return build_label_audit_success_fixture()
+
+    @service.get("/api/v1/forecasts/fixture", response_model=ForecastComparisonReport)
+    def get_forecasts_fixture(mode: str = "success") -> ForecastComparisonReport:
+        if mode == "failure":
+            return build_forecast_failure_fixture()
+        return build_forecast_success_fixture()
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

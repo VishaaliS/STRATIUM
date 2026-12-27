@@ -1025,3 +1025,157 @@ export interface ExecutionStressReport {
   failure_flags: string[];
   summary_notes: string[];
 }
+
+export interface TripleBarrierLabel {
+  sample_id: string;
+  symbol: string;
+  feature_cutoff_date: string;
+  entry_date: string;
+  label_end_date: string;
+  first_available_date: string;
+  entry_price_inr: number;
+  exit_price_inr: number | null;
+  profit_barrier_pct: number;
+  loss_barrier_pct: number;
+  max_hold_sessions: number;
+  outcome: "PROFIT_HIT" | "LOSS_HIT" | "EXPIRY" | "GAP_STOP" | "GAP_PROFIT" | "CENSORED";
+  hold_sessions: number;
+  gross_return_pct: number | null;
+  cost_pct: number;
+  net_return_pct: number | null;
+  ambiguous_dual_touch: boolean;
+  gap_triggered: boolean;
+  censored: boolean;
+  note: string;
+}
+
+export interface HybridOutcomeLabel {
+  sample_id: string;
+  symbol: string;
+  entry_date: string;
+  ret_5d_net_pct: number | null;
+  ret_10d_net_pct: number | null;
+  ret_20d_net_pct: number | null;
+  mae_pct: number | null;
+  mfe_pct: number | null;
+  time_to_profit_sessions: number | null;
+  adaptive_exit_sessions: number | null;
+  adaptive_exit_net_pct: number | null;
+  immature_horizons: number[];
+  model_feedback_blocked: boolean;
+  note: string;
+}
+
+export interface FoldSampleAudit {
+  sample_id: string;
+  symbol: string;
+  feature_cutoff_date: string;
+  entry_date: string;
+  label_end_date: string;
+  first_available_date: string;
+  decision: "INCLUDED_TRAIN" | "PURGED_OVERLAP_CUTOFF" | "EMBARGO_WINDOW" | "CENSORED_IMMATURE" | "EVAL_SET";
+  boundary_spanning: boolean;
+  reason: string;
+}
+
+export interface RollingFoldAudit {
+  fold_id: string;
+  train_start: string;
+  train_end: string;
+  embargo_sessions: number;
+  eval_start: string;
+  eval_end: string;
+  included_train_count: number;
+  purged_count: number;
+  embargo_count: number;
+  censored_count: number;
+  eval_count: number;
+  boundary_spanning_purged: number;
+  sealed_dates_blocked: boolean;
+  sample_audits: FoldSampleAudit[];
+}
+
+export interface LabelAuditReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  scenario_name: string;
+  checksum: string;
+  profit_barrier_pct: number;
+  loss_barrier_pct: number;
+  max_hold_sessions: number;
+  round_trip_cost_pct: number;
+  sealed_cutoff_date: string;
+  triple_barriers: TripleBarrierLabel[];
+  hybrid_labels: HybridOutcomeLabel[];
+  folds: RollingFoldAudit[];
+  failure_flags: string[];
+  summary_notes: string[];
+}
+
+export interface ForecastSample {
+  sample_id: string;
+  symbol: string;
+  fold_id: string;
+  horizon_sessions: number;
+  training_cutoff: string;
+  model_id: string;
+  expected_net_return_pct: number | null;
+  prob_positive: number | null;
+  downside_q10_pct: number | null;
+  interval_low_pct: number | null;
+  interval_high_pct: number | null;
+  observed_net_return_pct: number | null;
+  observed_positive: boolean | null;
+  in_interval: boolean | null;
+  fallback_active: boolean;
+  fallback_reason: string | null;
+}
+
+export interface ModelDiagnostics {
+  model_id: string;
+  family: "LINEAR_LOGISTIC" | "GRADIENT_BOOSTING_STUMPS";
+  seed: number;
+  training_cutoff: string;
+  train_count: number;
+  eval_count: number;
+  mae_pct: number | null;
+  rmse_pct: number | null;
+  spearman_rank_corr: number | null;
+  brier_score: number | null;
+  calibration_gap: number | null;
+  q10_pinball_loss: number | null;
+  interval_coverage_pct: number | null;
+  target_coverage_pct: number;
+  prediction_vs_profit_note: string;
+  fallback_active: boolean;
+  fallback_reason: string | null;
+}
+
+export interface HorizonCoverageRow {
+  horizon_sessions: number;
+  status: "OK" | "UNAVAILABLE";
+  sample_count: number;
+  target_coverage_pct: number;
+  observed_coverage_pct: number | null;
+  q10_pinball_loss: number | null;
+  note: string;
+}
+
+export interface ForecastComparisonReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  scenario_name: string;
+  checksum: string;
+  seed: number;
+  min_train_samples: number;
+  models: ModelDiagnostics[];
+  horizon_coverage: HorizonCoverageRow[];
+  samples: ForecastSample[];
+  score_is_not_probability_note: string;
+  failure_flags: string[];
+  summary_notes: string[];
+}

@@ -9,6 +9,8 @@ import type { ExperimentConfig, PairedComparisonReport } from "../types";
 import { ExecutionStressSection } from "./ExecutionStressSection";
 import { ExitsSizingSection } from "./ExitsSizingSection";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
+import { ForecastAuditSection } from "./ForecastAuditSection";
+import { LabelAuditSection } from "./LabelAuditSection";
 import { MembershipSection } from "./MembershipSection";
 import { StatePanel } from "./StatePanel";
 
@@ -312,6 +314,8 @@ export function ResearchLabPanel() {
       <MembershipSection />
       <ExitsSizingSection />
       <ExecutionStressSection />
+      <LabelAuditSection />
+      <ForecastAuditSection />
     </div>
   );
 }

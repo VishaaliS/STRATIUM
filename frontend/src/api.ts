@@ -4,6 +4,8 @@ import type {
   ExecutionStressReport,
   ExitSizingComparisonReport,
   ExperimentConfig,
+  ForecastComparisonReport,
+  LabelAuditReport,
   SizingAttribution,
   FlagshipDecisionReport,
   MembershipSensitivityReport,
@@ -337,6 +339,28 @@ export function fetchStressFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<ExecutionStressReport>(
     `/api/v1/stress/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchLabelsFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<LabelAuditReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<LabelAuditReport>(
+    `/api/v1/labels/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchForecastsFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ForecastComparisonReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ForecastComparisonReport>(
+    `/api/v1/forecasts/fixture?${params.toString()}`,
     signal
   );
 }
