@@ -88,3 +88,16 @@ def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> No
     blocked = client.get("/api/v1/data/range?symbol=INFY&start=2022-01-01&end=2023-01-02")
     assert blocked.status_code == 403
     assert "No held-out values were loaded" in blocked.json()["detail"]
+
+    demo = client.get("/api/v1/data/reconcile-demo")
+    assert demo.status_code == 200
+    assert demo.json()["split_count"] == 1
+    assert demo.json()["missing_quote_count"] == 1
+
+    score = client.get("/api/v1/factors/score?symbol=INFY&as_of_date=2022-12-30")
+    assert score.status_code == 200
+    assert score.json()["eligible"] is True
+    assert len(score.json()["factors"]) == 5
+
+    sealed_score = client.get("/api/v1/factors/score?symbol=INFY&as_of_date=2023-01-05")
+    assert sealed_score.status_code == 403

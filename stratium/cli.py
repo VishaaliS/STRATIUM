@@ -12,13 +12,16 @@ from stratium.core.errors import StratiumError
 from stratium.data import (
     DEFAULT_CACHE_DIR,
     DEFAULT_RAW_DIR,
+    WARMUP_START,
     build_dev_snapshot_from_yahoo_cache,
     get_exposure_inventory,
     get_partition_policy,
     load_cached_series,
     query_permitted_bars,
 )
+from stratium.data.reconcile import build_reconciliation_demo
 from stratium.engine.trace import run_seeded_trace
+from stratium.factors import compute_s3_daily_score
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
 
@@ -137,6 +140,16 @@ def build_parser() -> argparse.ArgumentParser:
     rng_p.add_argument("--end", required=True)
     rng_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     rng_p.add_argument("--json", action="store_true", dest="as_json")
+
+    data_sub.add_parser("reconcile-demo", help="Show raw vs corrected split/dividend/session demo.")
+
+    fac_p = sub.add_parser("factors", help="Compute and explain daily S3 five-factor scores.")
+    fac_sub = fac_p.add_subparsers(dest="factors_command", required=True)
+    score_p = fac_sub.add_parser("score", help="Explain the S3 five-factor score for a permitted date.")
+    score_p.add_argument("--symbol", default="INFY")
+    score_p.add_argument("--date", required=True, dest="as_of_date")
+    score_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    score_p.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -275,6 +288,37 @@ def main(argv: list[str] | None = None) -> int:
                         f"{len(bars)} permitted bars returned."
                     )
                 return 0
+
+            if args.data_command == "reconcile-demo":
+                rep = build_reconciliation_demo()
+                print(json.dumps(rep.model_dump(mode="json"), indent=2, sort_keys=True))
+                return 0
+
+        if args.command == "factors" and args.factors_command == "score":
+            stock_bars = query_permitted_bars(
+                args.symbol, WARMUP_START, args.as_of_date, cache_dir=args.cache_dir
+            )
+            bench_bars = query_permitted_bars(
+                "NIFTY50", WARMUP_START, args.as_of_date, cache_dir=args.cache_dir
+            )
+            explanation = compute_s3_daily_score(
+                args.symbol, stock_bars, bench_bars, args.as_of_date
+            )
+            if args.as_json:
+                print(json.dumps(explanation.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"S3 FIVE-FACTOR SCORE · {explanation.symbol} vs {explanation.benchmark_symbol} "
+                    f"as of {explanation.as_of_date}  [{explanation.signal}]"
+                )
+                print(f"Reason: {explanation.reason}")
+                if explanation.composite_score is not None:
+                    print(f"Composite: {explanation.composite_score:+.4f} (threshold {explanation.buy_threshold:+.2f})")
+                for f in explanation.factors:
+                    sc = f"{f.score:+.4f}" if f.score is not None else "   N/A"
+                    ct = f"{f.contribution:+.4f}" if f.contribution is not None else "   N/A"
+                    print(f"  F{f.index} {f.label:<21} score {sc}  wt {f.weight:.2f}  contrib {ct} | {f.evidence}")
+            return 0
 
     except StratiumError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

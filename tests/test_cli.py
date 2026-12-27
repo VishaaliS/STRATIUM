@@ -54,3 +54,9 @@ def test_cli_data_commands_and_boundary_rejection(tmp_path: Path) -> None:
     assert blocked.returncode == 2
     assert "VALIDATION" in blocked.stderr
     assert "No held-out values were loaded" in blocked.stderr
+
+    sealed_factor = _run_cli(
+        tmp_path, "factors", "score", "--symbol", "INFY", "--date", "2023-01-05"
+    )
+    assert sealed_factor.returncode == 2
+    assert "VALIDATION" in sealed_factor.stderr

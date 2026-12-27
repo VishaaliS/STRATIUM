@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, fetchReceipt, fetchRuns } from "./api";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
+import { FactorLabPanel } from "./components/FactorLabPanel";
 import { ReceiptView } from "./components/ReceiptView";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
@@ -143,6 +144,8 @@ export function App() {
 
         {activeTab === "sources" ? (
           <SourcesPanel />
+        ) : activeTab === "lab" ? (
+          <FactorLabPanel />
         ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"

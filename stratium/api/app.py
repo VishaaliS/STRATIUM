@@ -13,6 +13,7 @@ from stratium.core.contracts import RunManifest, TradeReceipt
 from stratium.core.errors import InvalidConfigError, PartitionDeniedError, RunNotFoundError
 from stratium.data import (
     DEFAULT_CACHE_DIR,
+    WARMUP_START,
     CoverageReport,
     ExposureRecord,
     PartitionBoundary,
@@ -21,6 +22,8 @@ from stratium.data import (
     load_cached_series,
     query_permitted_bars,
 )
+from stratium.data.reconcile import ReconciliationReport, build_reconciliation_demo
+from stratium.factors import DailyScoreExplanation, compute_s3_daily_score
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
 ALLOWED_ORIGINS = (
@@ -120,6 +123,29 @@ def create_app(
             "last_date": bars[-1].session_date.isoformat() if bars else None,
             "partition_note": "Authorized warm-up/development window only (no raw vendor files redistributed).",
         }
+
+    @service.get("/api/v1/data/reconcile-demo", response_model=ReconciliationReport)
+    def get_reconcile_demo() -> ReconciliationReport:
+        return build_reconciliation_demo()
+
+    @service.get("/api/v1/factors/score", response_model=DailyScoreExplanation)
+    def get_factor_score(symbol: str = "INFY", as_of_date: str = "2022-12-30") -> DailyScoreExplanation:
+        try:
+            stock_bars = query_permitted_bars(
+                symbol, WARMUP_START, as_of_date, cache_dir=resolved_cache_dir
+            )
+            bench_bars = query_permitted_bars(
+                "NIFTY50", WARMUP_START, as_of_date, cache_dir=resolved_cache_dir
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except RunNotFoundError:
+            raise HTTPException(
+                status_code=404, detail="Requested cached symbol was not found."
+            ) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return compute_s3_daily_score(symbol, stock_bars, bench_bars, as_of_date)
 
     return service
 

@@ -1,6 +1,6 @@
 import type { RunManifest } from "../types";
 
-export type NavTab = "overview" | "factors" | "ledger" | "sources";
+export type NavTab = "overview" | "factors" | "lab" | "ledger" | "sources";
 
 interface FloatingNavProps {
   activeTab: NavTab;
@@ -12,7 +12,8 @@ interface FloatingNavProps {
 
 const TABS: { id: NavTab; label: string }[] = [
   { id: "overview", label: "Overview" },
-  { id: "factors", label: "Five Factors" },
+  { id: "factors", label: "Receipt Factors" },
+  { id: "lab", label: "Factor Lab" },
   { id: "ledger", label: "Execution" },
   { id: "sources", label: "Sources" },
 ];

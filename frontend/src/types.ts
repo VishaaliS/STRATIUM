@@ -159,3 +159,60 @@ export interface PermittedRangeResponse {
   last_date: string | null;
   partition_note: string;
 }
+
+export interface FactorContribution {
+  index: number;
+  key: string;
+  label: string;
+  formula: string;
+  lookback: string;
+  raw_metric: number | null;
+  score: number | null;
+  weight: number;
+  contribution: number | null;
+  source_start: string | null;
+  source_end: string | null;
+  available: boolean;
+  evidence: string;
+}
+
+export interface DailyScoreExplanation {
+  schema_version: string;
+  version: string;
+  symbol: string;
+  benchmark_symbol: string;
+  as_of_date: string;
+  eligible: boolean;
+  blocked_reason: string | null;
+  composite_score: number | null;
+  buy_threshold: number;
+  signal: "BUY" | "STAY_OUT" | "BLOCKED";
+  reason: string;
+  factors: FactorContribution[];
+}
+
+export interface ReconciledBar {
+  session_date: string;
+  raw_open: number | null;
+  raw_high: number | null;
+  raw_low: number | null;
+  raw_close: number | null;
+  raw_volume: number | null;
+  adj_close: number | null;
+  adj_volume: number | null;
+  dividend_cash_inr: number;
+  split_factor_applied: number;
+  status: "OK" | "ADJUSTED" | "SPECIAL_SESSION" | "MISSING_QUOTE";
+  reasons: string[];
+}
+
+export interface ReconciliationReport {
+  version: string;
+  symbol: string;
+  entitlement_policy: string;
+  split_count: number;
+  dividend_count: number;
+  special_session_count: number;
+  missing_quote_count: number;
+  bars: ReconciledBar[];
+}

@@ -1,7 +1,9 @@
 import type {
   CoverageReport,
+  DailyScoreExplanation,
   DataExposureResponse,
   PermittedRangeResponse,
+  ReconciliationReport,
   RunManifest,
   TradeReceipt,
 } from "./types";
@@ -86,6 +88,27 @@ export function checkPermittedRange(
   const params = new URLSearchParams({ symbol, start, end });
   return requestJson<PermittedRangeResponse>(
     `/api/v1/data/range?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchFactorScore(
+  symbol: string,
+  asOfDate: string,
+  signal?: AbortSignal
+): Promise<DailyScoreExplanation> {
+  const params = new URLSearchParams({ symbol, as_of_date: asOfDate });
+  return requestJson<DailyScoreExplanation>(
+    `/api/v1/factors/score?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchReconcileDemo(
+  signal?: AbortSignal
+): Promise<ReconciliationReport> {
+  return requestJson<ReconciliationReport>(
+    "/api/v1/data/reconcile-demo",
     signal
   );
 }

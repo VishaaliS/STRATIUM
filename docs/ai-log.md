@@ -34,3 +34,16 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
   - None encountered during STR-002 verification; all 27 Python tests and 4 Vitest tests passed on the first run.
 - **Verification**:
   - See `docs/handoffs/STR-002.md` for exact commands and coverage figures.
+
+## 2026-12-28 · STR-003 · Explain the daily five-factor score
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/data/reconcile.py` separating raw execution prices from backward split-adjusted closes, recording dividends once on ex-date without double-counting, and flagging special sessions and missing quotes.
+  - Built `stratium/factors/s3_controls.py` implementing the exact 5 S3 controls (`F1 Direction`, `F2 Strength`, `F3 Participation`, `F4 Relative performance`, `F5 Conditions`) with causal `<= as_of_date` slicing, complete warm-up blocking (`200` stock / `100` benchmark bars), equal `0.20` weights, and full-precision `>= 0.60` tie handling.
+  - Wired `stratium factors score`, `stratium data reconcile-demo`, `GET /api/v1/factors/score`, `GET /api/v1/data/reconcile-demo`, and the React `Factor Lab` tab (`FactorLabPanel.tsx`).
+  - Added `tests/test_data_reconcile.py` and `tests/test_factors_s3.py` (including future-price mutation invariance and exact `0.60` tie).
+- **Errors & Corrections**:
+  - None encountered during STR-003 verification; all 31 Python tests and 4 Vitest tests passed cleanly.
+- **Verification**:
+  - See `docs/handoffs/STR-003.md`.
