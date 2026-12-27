@@ -1,4 +1,10 @@
-import type { RunManifest, TradeReceipt } from "./types";
+import type {
+  CoverageReport,
+  DataExposureResponse,
+  PermittedRangeResponse,
+  RunManifest,
+  TradeReceipt,
+} from "./types";
 
 export class ApiError extends Error {
   status: number;
@@ -55,6 +61,31 @@ export function fetchReceipt(
 ): Promise<TradeReceipt> {
   return requestJson<TradeReceipt>(
     `/api/v1/runs/${encodeURIComponent(runId)}/receipt`,
+    signal
+  );
+}
+
+export function fetchDataExposure(
+  signal?: AbortSignal
+): Promise<DataExposureResponse> {
+  return requestJson<DataExposureResponse>("/api/v1/data/exposure", signal);
+}
+
+export function fetchDataCoverage(
+  signal?: AbortSignal
+): Promise<CoverageReport[]> {
+  return requestJson<CoverageReport[]>("/api/v1/data/coverage", signal);
+}
+
+export function checkPermittedRange(
+  symbol: string,
+  start: string,
+  end: string,
+  signal?: AbortSignal
+): Promise<PermittedRangeResponse> {
+  const params = new URLSearchParams({ symbol, start, end });
+  return requestJson<PermittedRangeResponse>(
+    `/api/v1/data/range?${params.toString()}`,
     signal
   );
 }

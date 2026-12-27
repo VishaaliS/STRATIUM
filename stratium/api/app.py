@@ -11,6 +11,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from stratium import SCHEMA_VERSION, __version__
 from stratium.core.contracts import RunManifest, TradeReceipt
 from stratium.core.errors import InvalidConfigError, PartitionDeniedError, RunNotFoundError
+from stratium.data import (
+    DEFAULT_CACHE_DIR,
+    CoverageReport,
+    ExposureRecord,
+    PartitionBoundary,
+    get_exposure_inventory,
+    get_partition_policy,
+    load_cached_series,
+    query_permitted_bars,
+)
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
 ALLOWED_ORIGINS = (
@@ -21,8 +31,14 @@ ALLOWED_ORIGINS = (
 )
 
 
-def create_app(runs_dir: Path | str | None = None) -> FastAPI:
+def create_app(
+    runs_dir: Path | str | None = None,
+    cache_dir: Path | str | None = None,
+) -> FastAPI:
     resolved_dir = Path(runs_dir or os.environ.get("STRATIUM_RUNS_DIR", str(DEFAULT_RUNS_DIR)))
+    resolved_cache_dir = Path(
+        cache_dir or os.environ.get("STRATIUM_CACHE_DIR", str(DEFAULT_CACHE_DIR))
+    )
     store = RunStore(resolved_dir)
 
     service = FastAPI(
@@ -63,6 +79,47 @@ def create_app(runs_dir: Path | str | None = None) -> FastAPI:
     @service.get("/api/v1/runs/{run_id}/receipt", response_model=TradeReceipt)
     def get_receipt(run_id: str) -> TradeReceipt:
         return _call_store(lambda: store.load_receipt(run_id))
+
+    @service.get("/api/v1/data/exposure")
+    def get_data_exposure() -> dict[str, list[PartitionBoundary] | list[ExposureRecord]]:
+        return {
+            "partitions": get_partition_policy(),
+            "exposure_inventory": get_exposure_inventory(),
+        }
+
+    @service.get("/api/v1/data/coverage", response_model=list[CoverageReport])
+    def list_data_coverage() -> list[CoverageReport]:
+        reports: list[CoverageReport] = []
+        for sym in ("INFY", "NIFTY50"):
+            try:
+                reports.append(load_cached_series(sym, cache_dir=resolved_cache_dir).coverage)
+            except RunNotFoundError:
+                continue
+        return reports
+
+    @service.get("/api/v1/data/range")
+    def get_permitted_range(symbol: str, start: str, end: str) -> dict[str, object]:
+        try:
+            bars = query_permitted_bars(
+                symbol, start, end, cache_dir=resolved_cache_dir
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except RunNotFoundError:
+            raise HTTPException(
+                status_code=404, detail="Requested cached symbol was not found."
+            ) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return {
+            "symbol": symbol.upper(),
+            "start": start,
+            "end": end,
+            "count": len(bars),
+            "first_date": bars[0].session_date.isoformat() if bars else None,
+            "last_date": bars[-1].session_date.isoformat() if bars else None,
+            "partition_note": "Authorized warm-up/development window only (no raw vendor files redistributed).",
+        }
 
     return service
 

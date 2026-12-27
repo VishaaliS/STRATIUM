@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError, fetchReceipt, fetchRuns } from "./api";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
 import { ReceiptView } from "./components/ReceiptView";
+import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
 import type { RunManifest, TradeReceipt } from "./types";
 
@@ -140,7 +141,9 @@ export function App() {
           </p>
         </div>
 
-        {loadingRuns || loadingReceipt ? (
+        {activeTab === "sources" ? (
+          <SourcesPanel />
+        ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"
             title="Loading decision receipt"

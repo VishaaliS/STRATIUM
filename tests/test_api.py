@@ -62,3 +62,29 @@ def test_api_serves_permitted_run_and_rejects_invalid_requests(tmp_path: Path) -
 
     denied = client.get(f"/api/v1/runs/{sealed_id}/receipt")
     assert denied.status_code == 403
+
+
+def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> None:
+    from stratium.data.cache import build_dev_snapshot_from_yahoo_cache
+
+    cache_dir = tmp_path / "cache"
+    build_dev_snapshot_from_yahoo_cache(cache_dir=cache_dir)
+
+    client = TestClient(create_app(tmp_path, cache_dir=cache_dir))
+
+    exp = client.get("/api/v1/data/exposure")
+    assert exp.status_code == 200
+    assert any(p["partition"] == "FINAL_SEALED" and not p["permitted_for_dev_read"] for p in exp.json()["partitions"])
+
+    cov = client.get("/api/v1/data/coverage")
+    assert cov.status_code == 200
+    symbols = {c["symbol"] for c in cov.json()}
+    assert symbols == {"INFY", "NIFTY50"}
+
+    ok_range = client.get("/api/v1/data/range?symbol=INFY&start=2022-01-01&end=2022-12-30")
+    assert ok_range.status_code == 200
+    assert ok_range.json()["count"] > 200
+
+    blocked = client.get("/api/v1/data/range?symbol=INFY&start=2022-01-01&end=2023-01-02")
+    assert blocked.status_code == 403
+    assert "No held-out values were loaded" in blocked.json()["detail"]

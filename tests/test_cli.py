@@ -40,3 +40,17 @@ def test_cli_trace_list_show_and_invalid_config(tmp_path: Path) -> None:
     bad_cfg = _run_cli(tmp_path, "trace", "--scoring-mode", "not-registered")
     assert bad_cfg.returncode == 2
     assert "Unknown scoring_mode" in bad_cfg.stderr
+
+
+def test_cli_data_commands_and_boundary_rejection(tmp_path: Path) -> None:
+    exposure = _run_cli(tmp_path, "data", "exposure", "--json")
+    assert exposure.returncode == 0
+    exp_data = json.loads(exposure.stdout)
+    assert len(exp_data["exposure_inventory"]) >= 4
+
+    blocked = _run_cli(
+        tmp_path, "data", "range", "--symbol", "INFY", "--start", "2022-01-01", "--end", "2023-01-02"
+    )
+    assert blocked.returncode == 2
+    assert "VALIDATION" in blocked.stderr
+    assert "No held-out values were loaded" in blocked.stderr

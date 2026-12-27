@@ -105,3 +105,57 @@ export interface TradeReceipt {
   provenance_note: string;
   warnings: string[];
 }
+
+export interface PartitionBoundary {
+  name: string;
+  partition: string;
+  start_date: string;
+  end_date: string;
+  permitted_for_dev_read: boolean;
+  permitted_actions: string;
+}
+
+export interface ExposureRecord {
+  record_id: string;
+  source: string;
+  scope: string;
+  date_range: string;
+  exposure_type: string;
+  impact: string;
+  notes: string;
+}
+
+export interface DataExposureResponse {
+  partitions: PartitionBoundary[];
+  exposure_inventory: ExposureRecord[];
+}
+
+export interface CoverageReport {
+  schema_version: string;
+  symbol: string;
+  vendor_symbol: string;
+  benchmark_symbol: string | null;
+  currency: string;
+  source: string;
+  redistribution_terms: string;
+  checksum: string;
+  first_date: string;
+  last_date: string;
+  warmup_bars: number;
+  development_bars: number;
+  total_bars: number;
+  duplicate_count: number;
+  impossible_count: number;
+  missing_vs_benchmark_count: number;
+  offline_reusable: boolean;
+}
+
+export interface PermittedRangeResponse {
+  symbol: string;
+  start: string;
+  end: string;
+  count: number;
+  first_date: string | null;
+  last_date: string | null;
+  partition_note: string;
+}

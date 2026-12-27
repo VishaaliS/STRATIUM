@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import type { TradeReceipt } from "./types";
@@ -162,5 +162,97 @@ describe("App", () => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
     expect(screen.getByText("Run not found")).toBeInTheDocument();
+  });
+
+  it("switches to Sources tab and blocks a cross-boundary range query", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/api/v1/runs")) {
+          return new Response(JSON.stringify([MOCK_RECEIPT.manifest]), { status: 200 });
+        }
+        if (url.endsWith("/api/v1/data/exposure")) {
+          return new Response(
+            JSON.stringify({
+              partitions: [
+                {
+                  name: "Development",
+                  partition: "DEVELOPMENT",
+                  start_date: "2017-01-01",
+                  end_date: "2022-12-31",
+                  permitted_for_dev_read: true,
+                  permitted_actions: "Research",
+                },
+                {
+                  name: "Final (Sealed)",
+                  partition: "FINAL_SEALED",
+                  start_date: "2025-01-01",
+                  end_date: "2026-12-31",
+                  permitted_for_dev_read: false,
+                  permitted_actions: "Sealed",
+                },
+              ],
+              exposure_inventory: [
+                {
+                  record_id: "exp-1",
+                  source: "signal_probe.py",
+                  scope: "NIFTYBEES",
+                  date_range: "2020-2025",
+                  exposure_type: "PRIOR_ETF_PROBE",
+                  impact: "Overlaps 2025",
+                  notes: "Audit",
+                },
+              ],
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.endsWith("/api/v1/data/coverage")) {
+          return new Response(
+            JSON.stringify([
+              {
+                schema_version: "1.0.0",
+                symbol: "INFY",
+                vendor_symbol: "INFY.NS",
+                benchmark_symbol: "NIFTY50",
+                currency: "INR",
+                source: "yahoo-finance-local-cache://cache/INFY.json",
+                redistribution_terms: "Research only",
+                checksum: "b".repeat(64),
+                first_date: "2016-01-01",
+                last_date: "2022-12-30",
+                warmup_bars: 246,
+                development_bars: 1484,
+                total_bars: 1730,
+                duplicate_count: 0,
+                impossible_count: 0,
+                missing_vs_benchmark_count: 0,
+                offline_reusable: true,
+              },
+            ]),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/v1/data/range")) {
+          return new Response(
+            JSON.stringify({ detail: "Crosses into sealed VALIDATION window. No held-out values were loaded." }),
+            { status: 403 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("tab", { name: "Sources" }));
+    await waitFor(() => {
+      expect(screen.getByText("Authorized & Sealed Windows")).toBeInTheDocument();
+    });
+    expect(screen.getByText("signal_probe.py")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Check range" }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("No held-out values were loaded");
+    });
   });
 });

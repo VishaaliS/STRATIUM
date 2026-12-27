@@ -7,6 +7,7 @@ __pycache__/
 node_modules/
 dist/
 cache/
+data/cache/
 brief.pdf
 trajectory/**/*.csv
 *.parquet

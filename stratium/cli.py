@@ -9,6 +9,15 @@ from pathlib import Path
 
 from stratium.core.contracts import TradeReceipt
 from stratium.core.errors import StratiumError
+from stratium.data import (
+    DEFAULT_CACHE_DIR,
+    DEFAULT_RAW_DIR,
+    build_dev_snapshot_from_yahoo_cache,
+    get_exposure_inventory,
+    get_partition_policy,
+    load_cached_series,
+    query_permitted_bars,
+)
 from stratium.engine.trace import run_seeded_trace
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
@@ -104,6 +113,30 @@ def build_parser() -> argparse.ArgumentParser:
 
     list_p = sub.add_parser("list", help="List permitted persisted runs.")
     list_p.add_argument("--json", action="store_true", dest="as_json")
+
+    data_p = sub.add_parser("data", help="Inspect exposure policy and offline NSE cache.")
+    data_sub = data_p.add_subparsers(dest="data_command", required=True)
+
+    snap_p = data_sub.add_parser("snapshot", help="Build offline dev snapshot from local Yahoo cache.")
+    snap_p.add_argument("--symbol", default="INFY")
+    snap_p.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    snap_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    snap_p.add_argument("--json", action="store_true", dest="as_json")
+
+    cov_p = data_sub.add_parser("coverage", help="Show offline coverage report for a cached symbol.")
+    cov_p.add_argument("--symbol", default="INFY")
+    cov_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    cov_p.add_argument("--json", action="store_true", dest="as_json")
+
+    exp_p = data_sub.add_parser("exposure", help="Show partition boundaries and prior-exposure audit.")
+    exp_p.add_argument("--json", action="store_true", dest="as_json")
+
+    rng_p = data_sub.add_parser("range", help="Query permitted bars for a date window (enforces seal).")
+    rng_p.add_argument("--symbol", default="INFY")
+    rng_p.add_argument("--start", required=True)
+    rng_p.add_argument("--end", required=True)
+    rng_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    rng_p.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -153,6 +186,95 @@ def main(argv: list[str] | None = None) -> int:
                 for m in manifests:
                     print(f"{m.run_id}\t{m.partition.value}\t{m.as_of_date}\t{m.data_source}")
             return 0
+
+        if args.command == "data":
+            if args.data_command == "snapshot":
+                reports = build_dev_snapshot_from_yahoo_cache(
+                    raw_dir=args.raw_dir,
+                    cache_dir=args.cache_dir,
+                    symbol=args.symbol,
+                )
+                if args.as_json:
+                    print(
+                        json.dumps(
+                            {k: v.model_dump(mode="json") for k, v in reports.items()},
+                            indent=2,
+                            sort_keys=True,
+                        )
+                    )
+                else:
+                    for sym, rep in reports.items():
+                        print(
+                            f"{sym} ({rep.vendor_symbol}): {rep.first_date} -> {rep.last_date} | "
+                            f"warmup={rep.warmup_bars} dev={rep.development_bars} | "
+                            f"dups={rep.duplicate_count} impossible={rep.impossible_count} "
+                            f"missing={rep.missing_vs_benchmark_count} | sha256={rep.checksum[:12]}"
+                        )
+                return 0
+
+            if args.data_command == "coverage":
+                series = load_cached_series(args.symbol, cache_dir=args.cache_dir)
+                rep = series.coverage
+                if args.as_json:
+                    print(json.dumps(rep.model_dump(mode="json"), indent=2, sort_keys=True))
+                else:
+                    print(f"Symbol       : {rep.symbol} ({rep.vendor_symbol})")
+                    print(f"Range        : {rep.first_date} -> {rep.last_date}")
+                    print(f"Bars         : {rep.total_bars} (warmup={rep.warmup_bars}, dev={rep.development_bars})")
+                    print(
+                        f"Quality      : dups={rep.duplicate_count}, impossible={rep.impossible_count}, "
+                        f"missing_vs_benchmark={rep.missing_vs_benchmark_count}"
+                    )
+                    print(f"Checksum     : {rep.checksum}")
+                    print(f"Source       : {rep.source}")
+                    print(f"Terms        : {rep.redistribution_terms}")
+                return 0
+
+            if args.data_command == "exposure":
+                payload = {
+                    "partitions": [p.model_dump(mode="json") for p in get_partition_policy()],
+                    "exposure_inventory": [e.model_dump(mode="json") for e in get_exposure_inventory()],
+                }
+                if args.as_json:
+                    print(json.dumps(payload, indent=2, sort_keys=True))
+                else:
+                    print("PARTITION POLICY")
+                    for p in get_partition_policy():
+                        flag = "PERMITTED" if p.permitted_for_dev_read else "SEALED"
+                        print(f"  {p.name:<15} {p.start_date} -> {p.end_date}  [{flag}]  {p.permitted_actions}")
+                    print("EXPOSURE INVENTORY")
+                    for e in get_exposure_inventory():
+                        print(f"  {e.record_id}: {e.date_range} | {e.exposure_type} | {e.source}")
+                return 0
+
+            if args.data_command == "range":
+                bars = query_permitted_bars(
+                    args.symbol,
+                    args.start,
+                    args.end,
+                    cache_dir=args.cache_dir,
+                )
+                if args.as_json:
+                    print(
+                        json.dumps(
+                            {
+                                "symbol": args.symbol.upper(),
+                                "start": args.start,
+                                "end": args.end,
+                                "count": len(bars),
+                                "first_date": bars[0].session_date.isoformat() if bars else None,
+                                "last_date": bars[-1].session_date.isoformat() if bars else None,
+                            },
+                            indent=2,
+                            sort_keys=True,
+                        )
+                    )
+                else:
+                    print(
+                        f"{args.symbol.upper()} [{args.start} -> {args.end}]: "
+                        f"{len(bars)} permitted bars returned."
+                    )
+                return 0
 
     except StratiumError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

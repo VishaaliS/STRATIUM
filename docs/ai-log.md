@@ -20,3 +20,17 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
 - **Rejected Alternatives**:
   - Skipped Docker and database servers for STR-001 to keep the local vertical slice zero-infra and offline-reproducible (`SPEC.md` §S10 prefers simple local modules over distributed infrastructure).
   - Used CSS custom properties directly instead of adding Tailwind/PostCSS config overhead for this single-screen slice.
+
+## 2026-12-28 · STR-002 · Inspect permitted NSE history
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/data/exposure.py` documenting the exact prior-exposure audit from `trajectory/README.md`, `signal_probe.py`, and `SPEC.md` §S2, and enforcing hard locks on Validation (`2023–2024`) and Final Sealed (`2025–2026`).
+  - Built `stratium/data/cache.py` to snapshot only permitted warm-up + development bars (`2016–2022`) from the existing local `trajectory/cache/` Yahoo Finance files (`INFY.json`, `INDEX.json`) without hitting external networks or copying post-2022 rows.
+  - Added bar quality validation (duplicates, non-increasing dates, impossible OHLCV, missing sessions vs benchmark) and SHA-256 tamper detection.
+  - Added `stratium data {snapshot,coverage,exposure,range}` CLI commands, `/api/v1/data/{exposure,coverage,range}` FastAPI endpoints, and the `SourcesPanel` tab in React.
+  - Excluded `data/cache/` in `.gitignore` so raw vendor-derived price JSON files are not committed or redistributed publicly.
+- **Errors & Corrections**:
+  - None encountered during STR-002 verification; all 27 Python tests and 4 Vitest tests passed on the first run.
+- **Verification**:
+  - See `docs/handoffs/STR-002.md` for exact commands and coverage figures.

@@ -2,9 +2,11 @@
 
 | Ticket | Status | Partition / Data | Blockers | Next Dependency |
 |---|---|---|---|---|
-| STR-001 · Trace a simulated trade in Stratium | Implemented (awaiting owner review/close) | `SYNTHETIC` seeded fixture | None | STR-002 · Inspect permitted NSE history |
+| STR-001 · Trace a simulated trade in Stratium | Implemented (`a0bc4d8`, `c38a43e`) | `SYNTHETIC` seeded fixture | None | STR-002 |
+| STR-002 · Inspect permitted NSE history | Implemented (awaiting owner review/close) | Offline `INFY.NS` + `^NSEI` dev cache (`2016–2022`) | None | STR-003 · Explain the daily five-factor score |
 
 ## Remaining Milestones
 
-- STR-002 through STR-027 remain queued on GitHub under Parent #1.
+- STR-003 through STR-027 remain queued on GitHub under Parent #1.
+- Validation (`2023–2024`) and Final Sealed (`2025–2026`) remain locked behind `enforce_permitted_date_range`.
 - Owner approval gates remain locked for final evaluation (STR-026) and public deployment (STR-027).
