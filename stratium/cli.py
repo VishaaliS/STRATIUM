@@ -61,8 +61,16 @@ from stratium.research import (
     save_flagship_report,
 )
 from stratium.simulation import (
+    DEFAULT_EXITS_SIZING_DIR,
     DEFAULT_RISK_DIR,
+    DEFAULT_STRESS_DIR,
+    build_execution_stress_failure_fixture,
+    build_execution_stress_success_fixture,
+    build_exit_sizing_failure_fixture,
+    build_exit_sizing_success_fixture,
     build_risk_halt_fixture,
+    save_execution_stress_report,
+    save_exit_sizing_report,
     build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
@@ -321,6 +329,22 @@ def build_parser() -> argparse.ArgumentParser:
     risk_fx.add_argument("--risk-dir", type=Path, default=DEFAULT_RISK_DIR)
     risk_fx.add_argument("--save", action="store_true")
     risk_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    exits_p = sub.add_parser("exits", help="Compare adaptive exits and volatility-based risk sizing (STR-012).")
+    exits_sub = exits_p.add_subparsers(dest="exits_command", required=True)
+    exits_fx = exits_sub.add_parser("fixture", help="Show and persist STR-012 exit/sizing comparison fixture.")
+    exits_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    exits_fx.add_argument("--exits-dir", type=Path, default=DEFAULT_EXITS_SIZING_DIR)
+    exits_fx.add_argument("--save", action="store_true")
+    exits_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    stress_p = sub.add_parser("stress", help="Audit execution costs, constrained fills, and stress matrix (STR-013).")
+    stress_sub = stress_p.add_subparsers(dest="stress_command", required=True)
+    stress_fx = stress_sub.add_parser("fixture", help="Show and persist STR-013 execution stress fixture.")
+    stress_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    stress_fx.add_argument("--stress-dir", type=Path, default=DEFAULT_STRESS_DIR)
+    stress_fx.add_argument("--save", action="store_true")
+    stress_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -841,6 +865,54 @@ def main(argv: list[str] | None = None) -> int:
                         f"  [{chk.outcome:<8}] {chk.symbol:<10} {chk.policy_rule:<24} "
                         f"sector {chk.before_sector_weight:.0%}->{chk.after_sector_weight:.0%} "
                         f"(cap {chk.sector_cap:.0%})"
+                    )
+            return 0
+
+        if args.command == "exits" and args.exits_command == "fixture":
+            es_report = (
+                build_exit_sizing_failure_fixture()
+                if args.mode == "failure"
+                else build_exit_sizing_success_fixture()
+            )
+            if args.save:
+                save_exit_sizing_report(es_report, base_dir=args.exits_dir)
+            if args.as_json:
+                print(json.dumps(es_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"EXITS-SIZING {es_report.report_id} | {es_report.symbol} | "
+                    f"variants={len(es_report.variants)} deltas={len(es_report.deltas)}"
+                )
+                for v in es_report.variants:
+                    print(
+                        f"  [{v.config.variant_id:<20}] {v.exit_type:<22} "
+                        f"hold={v.hold_sessions:>2}d qty={v.sizing.approved_shares:>3} "
+                        f"stop=₹{v.sizing.stop_distance_inr:>6.2f} net=₹{v.net_pnl_inr:>9,.2f} "
+                        f"over=₹{v.overshoot_inr:>8,.2f} forgone=₹{v.forgone_return_inr:>9,.2f}"
+                    )
+            return 0
+
+        if args.command == "stress" and args.stress_command == "fixture":
+            st_report = (
+                build_execution_stress_failure_fixture()
+                if args.mode == "failure"
+                else build_execution_stress_success_fixture()
+            )
+            if args.save:
+                save_execution_stress_report(st_report, base_dir=args.stress_dir)
+            if args.as_json:
+                print(json.dumps(st_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"STRESS {st_report.report_id} | {st_report.symbol} | "
+                    f"isolated={st_report.isolation_verified} scenarios={len(st_report.scenarios)}"
+                )
+                for s in st_report.scenarios:
+                    print(
+                        f"  [{s.scenario_id:<18}] fill={s.filled_qty:>3}/{s.requested_qty:<3} "
+                        f"unfilled={s.unfilled_qty:>3} fees=₹{s.total_fees_inr:>7,.2f} "
+                        f"slip=₹{s.total_slippage_inr:>7,.2f} net=₹{s.net_pnl_inr:>10,.2f} "
+                        f"dd={s.max_drawdown_pct:.2%}"
                     )
             return 0
 

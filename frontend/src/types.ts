@@ -821,3 +821,207 @@ export interface RiskCentreReport {
   sector_exposure: Record<string, number>;
   notes: string[];
 }
+
+export interface ExitSizingVariantConfig {
+  variant_id: string;
+  label: string;
+  exit_rule: "FIXED_5" | "FIXED_10" | "FIXED_15" | "ADAPTIVE";
+  sizing_mode: "FIXED_RISK" | "ATR_VOLATILITY";
+  max_hold_sessions: number;
+  atr_lookback: number;
+  atr_multiplier: number;
+  fixed_stop_pct: number;
+  planned_loss_pct: number;
+  max_stock_weight: number;
+  fee_rate: number;
+  weak_factor_threshold: number;
+  volatility_tighten_atr_pct: number;
+  expiry_rule: string;
+}
+
+export interface SizingAttribution {
+  symbol: string;
+  entry_date: string;
+  entry_price_inr: number;
+  sizing_mode: "FIXED_RISK" | "ATR_VOLATILITY";
+  equity_inr: number;
+  available_cash_inr: number;
+  atr_inr: number | null;
+  stop_distance_inr: number;
+  stop_distance_pct: number;
+  initial_stop_price_inr: number;
+  risk_budget_inr: number;
+  planned_risk_shares: number;
+  cash_cap_shares: number;
+  stock_cap_shares: number;
+  approved_shares: number;
+  residual_budget_inr: number;
+  gross_notional_inr: number;
+  planned_cost_inr: number;
+  binding_constraint: "RISK_BUDGET" | "STOCK_CAP" | "CASH_CAP" | "ZERO_AFFORDABLE";
+  policy_note: string;
+}
+
+export interface ExitEventAttribution {
+  session_date: string;
+  event_kind: string;
+  factor_score: number | null;
+  atr_pct: number | null;
+  stop_price_inr: number | null;
+  exit_price_inr: number | null;
+  detail: string;
+}
+
+export interface TradeVariantResult {
+  config: ExitSizingVariantConfig;
+  sizing: SizingAttribution;
+  entered: boolean;
+  entry_date: string | null;
+  exit_date: string | null;
+  exit_type: string;
+  hold_sessions: number;
+  entry_price_inr: number | null;
+  exit_price_inr: number | null;
+  gross_pnl_inr: number;
+  total_costs_inr: number;
+  net_pnl_inr: number;
+  net_return_pct: number;
+  overshoot_inr: number;
+  forgone_return_inr: number;
+  same_day_reentry_blocked: boolean;
+  stop_active_with_missing_factors: boolean;
+  exit_events: ExitEventAttribution[];
+}
+
+export interface VariantAttributionDelta {
+  comparison_id: string;
+  label: string;
+  axis: "EXIT_DURATION" | "SIZING_POLICY";
+  held_constant: string;
+  baseline_variant_id: string;
+  candidate_variant_id: string;
+  exit_timing_changed: boolean;
+  hold_sessions_delta: number;
+  shares_delta: number;
+  net_pnl_delta_inr: number;
+  overshoot_delta_inr: number;
+  forgone_return_delta_inr: number;
+  explanation: string;
+}
+
+export interface ExitSizingComparisonReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  symbol: string;
+  scenario_name: string;
+  checksum: string;
+  variants: TradeVariantResult[];
+  deltas: VariantAttributionDelta[];
+  failure_flags: string[];
+  summary_notes: string[];
+}
+
+export interface CostSchedule {
+  schedule_id: string;
+  effective_date: string;
+  source_label: string;
+  brokerage_rate: number;
+  brokerage_cap_inr: number;
+  stt_buy_rate: number;
+  stt_sell_rate: number;
+  exchange_txn_rate: number;
+  sebi_turnover_rate: number;
+  stamp_duty_buy_rate: number;
+  stamp_duty_sell_rate: number;
+  gst_rate: number;
+}
+
+export interface FillCostBreakdown {
+  fill_id: string;
+  symbol: string;
+  side: "BUY" | "SELL";
+  session_date: string;
+  quantity: number;
+  raw_price_inr: number;
+  slippage_bps: number;
+  execution_price_inr: number;
+  gross_notional_inr: number;
+  slippage_cost_inr: number;
+  brokerage_inr: number;
+  stt_inr: number;
+  exchange_txn_inr: number;
+  sebi_fee_inr: number;
+  stamp_duty_inr: number;
+  gst_inr: number;
+  total_fees_inr: number;
+  total_friction_inr: number;
+  fee_multiplier: number;
+  effective_date: string;
+  source_label: string;
+  buy_sell_note: string;
+}
+
+export interface ConstrainedFillRecord {
+  order_id: string;
+  symbol: string;
+  side: "BUY" | "SELL";
+  signal_date: string;
+  execution_date: string;
+  requested_qty: number;
+  lagged_volume: number;
+  max_participation_pct: number;
+  max_fillable_qty: number;
+  filled_qty: number;
+  unfilled_qty: number;
+  status: "FILLED" | "PARTIAL" | "CANCELLED" | "DELAYED";
+  adverse_gap: boolean;
+  dual_touch_ambiguous: boolean;
+  barrier_resolution: "NONE" | "ADVERSE_STOP_FIRST";
+  cost_breakdown: FillCostBreakdown | null;
+  note: string;
+}
+
+export interface ExecutionStressScenarioResult {
+  scenario_id: string;
+  label: string;
+  changed_assumption: string;
+  fee_multiplier: number;
+  slippage_multiplier: number;
+  participation_pct: number;
+  delay_sessions: number;
+  volatile_period: boolean;
+  requested_qty: number;
+  filled_qty: number;
+  unfilled_qty: number;
+  turnover_inr: number;
+  gross_pnl_inr: number;
+  total_fees_inr: number;
+  total_slippage_inr: number;
+  total_friction_inr: number;
+  net_pnl_inr: number;
+  net_return_pct: number;
+  max_drawdown_pct: number;
+  breaches_count: number;
+  delta_net_pnl_vs_base_inr: number;
+  delta_drawdown_vs_base_pct: number;
+  daily_bar_approximation: boolean;
+  fills: ConstrainedFillRecord[];
+}
+
+export interface ExecutionStressReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  symbol: string;
+  scenario_name: string;
+  checksum: string;
+  cost_schedule: CostSchedule;
+  hand_invoice_verified: boolean;
+  isolation_verified: boolean;
+  scenarios: ExecutionStressScenarioResult[];
+  failure_flags: string[];
+  summary_notes: string[];
+}

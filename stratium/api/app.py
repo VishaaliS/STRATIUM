@@ -53,14 +53,22 @@ from stratium.reporting import (
     save_ablation_report,
 )
 from stratium.simulation import (
+    ExecutionStressReport,
+    ExitSizingComparisonReport,
     PortfolioRiskPolicy,
     PositionTimeline,
     RiskCentreReport,
+    build_execution_stress_failure_fixture,
+    build_execution_stress_success_fixture,
+    build_exit_sizing_failure_fixture,
+    build_exit_sizing_success_fixture,
     build_risk_halt_fixture,
     build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
     build_s5_round_trip_timeline,
+    compute_sizing_attribution,
+    default_variant_configs,
     replay_single_stock,
 )
 from stratium.reporting.performance import E0E1ComparisonReport
@@ -475,6 +483,34 @@ def create_app(
         if mode == "halt":
             return build_risk_halt_fixture()
         return build_risk_veto_fixture()
+
+    @service.get("/api/v1/exits-sizing/fixture", response_model=ExitSizingComparisonReport)
+    def get_exits_sizing_fixture(mode: str = "success") -> ExitSizingComparisonReport:
+        if mode == "failure":
+            return build_exit_sizing_failure_fixture()
+        return build_exit_sizing_success_fixture()
+
+    @service.get("/api/v1/exits-sizing/zero-shares-demo")
+    def get_exits_sizing_zero_shares_demo() -> dict[str, object]:
+        from datetime import date as _date
+
+        cfg = default_variant_configs()[1]  # FIXED_10 · FIXED_RISK
+        sizing = compute_sizing_attribution(
+            symbol="PAGEIND",
+            entry_date=_date(2022, 6, 6),
+            entry_price_inr=12000.0,
+            equity_inr=1_000_000.0,
+            available_cash_inr=10_000.0,
+            config=cfg,
+            atr_inr=None,
+        )
+        return sizing.model_dump(mode="json")
+
+    @service.get("/api/v1/stress/fixture", response_model=ExecutionStressReport)
+    def get_stress_fixture(mode: str = "success") -> ExecutionStressReport:
+        if mode == "failure":
+            return build_execution_stress_failure_fixture()
+        return build_execution_stress_success_fixture()
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

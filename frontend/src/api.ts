@@ -1,7 +1,10 @@
 import type {
   AblationReport,
   CoverageReport,
+  ExecutionStressReport,
+  ExitSizingComparisonReport,
   ExperimentConfig,
+  SizingAttribution,
   FlagshipDecisionReport,
   MembershipSensitivityReport,
   PairedComparisonReport,
@@ -303,6 +306,37 @@ export function fetchRiskFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<RiskCentreReport>(
     `/api/v1/risk/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchExitsSizingFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ExitSizingComparisonReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ExitSizingComparisonReport>(
+    `/api/v1/exits-sizing/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchZeroSharesDemo(
+  signal?: AbortSignal
+): Promise<SizingAttribution> {
+  return requestJson<SizingAttribution>(
+    "/api/v1/exits-sizing/zero-shares-demo",
+    signal
+  );
+}
+
+export function fetchStressFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ExecutionStressReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ExecutionStressReport>(
+    `/api/v1/stress/fixture?${params.toString()}`,
     signal
   );
 }

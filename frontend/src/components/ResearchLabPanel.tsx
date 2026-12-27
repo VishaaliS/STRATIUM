@@ -6,6 +6,8 @@ import {
   fetchLabFixture,
 } from "../api";
 import type { ExperimentConfig, PairedComparisonReport } from "../types";
+import { ExecutionStressSection } from "./ExecutionStressSection";
+import { ExitsSizingSection } from "./ExitsSizingSection";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
 import { MembershipSection } from "./MembershipSection";
 import { StatePanel } from "./StatePanel";
@@ -308,6 +310,8 @@ export function ResearchLabPanel() {
       </section>
       <FlagshipDecisionSection />
       <MembershipSection />
+      <ExitsSizingSection />
+      <ExecutionStressSection />
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import { ExecutionStressSection } from "./components/ExecutionStressSection";
+import { ExitsSizingSection } from "./components/ExitsSizingSection";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -577,5 +579,278 @@ describe("App", () => {
     expect(screen.getByText("SECTOR_CAP_EXCEEDED")).toBeInTheDocument();
     expect(screen.getByText("ICICIBANK")).toBeInTheDocument();
     expect(screen.getByText("RESET")).toBeInTheDocument();
+  });
+
+  it("renders STR-012 adaptive exits and volatility sizing attribution inside Research Lab", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/api/v1/runs")) {
+          return new Response(JSON.stringify([MOCK_RECEIPT.manifest]), { status: 200 });
+        }
+        if (url.includes("/api/v1/exits-sizing/zero-shares-demo")) {
+          return new Response(
+            JSON.stringify({
+              symbol: "PAGEIND",
+              entry_date: "2022-06-06",
+              entry_price_inr: 12000,
+              sizing_mode: "FIXED_RISK",
+              equity_inr: 1000000,
+              available_cash_inr: 10000,
+              atr_inr: null,
+              stop_distance_inr: 600,
+              stop_distance_pct: 0.05,
+              initial_stop_price_inr: 11400,
+              risk_budget_inr: 5000,
+              planned_risk_shares: 8,
+              cash_cap_shares: 0,
+              stock_cap_shares: 12,
+              approved_shares: 0,
+              residual_budget_inr: 5000,
+              gross_notional_inr: 0,
+              planned_cost_inr: 0,
+              binding_constraint: "ZERO_AFFORDABLE",
+              policy_note: "Zero affordable whole shares.",
+            }),
+            { status: 200 }
+          );
+        }
+        if (url.includes("/api/v1/exits-sizing/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-012-adaptive-vs-fixed",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              symbol: "INFY",
+              scenario_name: "Success",
+              checksum: "a".repeat(64),
+              variants: [
+                {
+                  config: {
+                    variant_id: "adaptive-fixed-risk",
+                    label: "Adaptive · Fixed Risk",
+                    exit_rule: "ADAPTIVE",
+                    sizing_mode: "FIXED_RISK",
+                    max_hold_sessions: 15,
+                    atr_lookback: 14,
+                    atr_multiplier: 2,
+                    fixed_stop_pct: 0.05,
+                    planned_loss_pct: 0.005,
+                    max_stock_weight: 0.15,
+                    fee_rate: 0.001,
+                    weak_factor_threshold: 0.35,
+                    volatility_tighten_atr_pct: 0.045,
+                    expiry_rule: "Exit on factor < 0.35 or 15d cap.",
+                  },
+                  sizing: {
+                    symbol: "INFY",
+                    entry_date: "2022-05-02",
+                    entry_price_inr: 1500,
+                    sizing_mode: "FIXED_RISK",
+                    equity_inr: 1000000,
+                    available_cash_inr: 1000000,
+                    atr_inr: 25,
+                    stop_distance_inr: 75,
+                    stop_distance_pct: 0.05,
+                    initial_stop_price_inr: 1425,
+                    risk_budget_inr: 5000,
+                    planned_risk_shares: 66,
+                    cash_cap_shares: 666,
+                    stock_cap_shares: 100,
+                    approved_shares: 66,
+                    residual_budget_inr: 50,
+                    gross_notional_inr: 99000,
+                    planned_cost_inr: 99,
+                    binding_constraint: "RISK_BUDGET",
+                    policy_note: "Fixed 5% stop.",
+                  },
+                  entered: true,
+                  entry_date: "2022-05-02",
+                  exit_date: "2022-05-10",
+                  exit_type: "FACTOR_WEAKENING_EXIT",
+                  hold_sessions: 6,
+                  entry_price_inr: 1500,
+                  exit_price_inr: 1522,
+                  gross_pnl_inr: 1452,
+                  total_costs_inr: 199.45,
+                  net_pnl_inr: 1252.55,
+                  net_return_pct: 0.001253,
+                  overshoot_inr: 0,
+                  forgone_return_inr: 1188,
+                  same_day_reentry_blocked: false,
+                  stop_active_with_missing_factors: false,
+                  exit_events: [
+                    {
+                      session_date: "2022-05-10",
+                      event_kind: "FACTOR_WEAKENING_EXIT",
+                      factor_score: 0.28,
+                      atr_pct: 0.02,
+                      stop_price_inr: 1425,
+                      exit_price_inr: 1522,
+                      detail: "Factor score 0.28 < 0.35 triggered adaptive exit.",
+                    },
+                  ],
+                },
+              ],
+              deltas: [
+                {
+                  comparison_id: "exit-10-vs-adaptive",
+                  label: "Adaptive vs Fixed 10d (sizing fixed)",
+                  axis: "EXIT_DURATION",
+                  held_constant: "Sizing fixed at FIXED_RISK",
+                  baseline_variant_id: "fx-10-fixed-risk",
+                  candidate_variant_id: "adaptive-fixed-risk",
+                  exit_timing_changed: true,
+                  hold_sessions_delta: -4,
+                  shares_delta: 0,
+                  net_pnl_delta_inr: 2901.1,
+                  overshoot_delta_inr: 0,
+                  forgone_return_delta_inr: -2904,
+                  explanation: "Adaptive exited 4 sessions earlier.",
+                },
+              ],
+              failure_flags: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<ExitsSizingSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Adaptive Exits & Volatility Sizing Attribution")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("Adaptive vs Fixed 10d (sizing fixed)")).toBeInTheDocument();
+    expect(screen.getByText("ZERO_AFFORDABLE")).toBeInTheDocument();
+  });
+
+  it("renders STR-013 execution stress matrix and per-side fill cost audit", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/stress/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-013-stress-matrix",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              symbol: "RELIANCE",
+              scenario_name: "Success",
+              checksum: "b".repeat(64),
+              cost_schedule: {
+                schedule_id: "nse-cash-delivery-est-2022",
+                effective_date: "2022-04-01",
+                source_label: "Estimated NSE cash delivery schedule",
+                brokerage_rate: 0.0003,
+                brokerage_cap_inr: 20,
+                stt_buy_rate: 0.001,
+                stt_sell_rate: 0.001,
+                exchange_txn_rate: 0.0000345,
+                sebi_turnover_rate: 0.000001,
+                stamp_duty_buy_rate: 0.00015,
+                stamp_duty_sell_rate: 0,
+                gst_rate: 0.18,
+              },
+              hand_invoice_verified: true,
+              isolation_verified: true,
+              scenarios: [
+                {
+                  scenario_id: "LOW_PARTICIPATION",
+                  label: "Lower Participation",
+                  changed_assumption: "participation_pct = 1.0% (vs 5.0%)",
+                  fee_multiplier: 1,
+                  slippage_multiplier: 1,
+                  participation_pct: 0.01,
+                  delay_sessions: 0,
+                  volatile_period: false,
+                  requested_qty: 100,
+                  filled_qty: 30,
+                  unfilled_qty: 70,
+                  turnover_inr: 153600,
+                  gross_pnl_inr: 3600,
+                  total_fees_inr: 218.5,
+                  total_slippage_inr: 76.8,
+                  total_friction_inr: 295.3,
+                  net_pnl_inr: 3304.7,
+                  net_return_pct: 0.003305,
+                  max_drawdown_pct: 0.002,
+                  breaches_count: 1,
+                  delta_net_pnl_vs_base_inr: -7821.14,
+                  delta_drawdown_vs_base_pct: 0,
+                  daily_bar_approximation: true,
+                  fills: [
+                    {
+                      order_id: "lp-buy-001",
+                      symbol: "RELIANCE",
+                      side: "BUY",
+                      signal_date: "2022-07-01",
+                      execution_date: "2022-07-04",
+                      requested_qty: 100,
+                      lagged_volume: 3000,
+                      max_participation_pct: 0.01,
+                      max_fillable_qty: 30,
+                      filled_qty: 30,
+                      unfilled_qty: 70,
+                      status: "PARTIAL",
+                      adverse_gap: false,
+                      dual_touch_ambiguous: false,
+                      barrier_resolution: "NONE",
+                      cost_breakdown: {
+                        fill_id: "lp-buy-001",
+                        symbol: "RELIANCE",
+                        side: "BUY",
+                        session_date: "2022-07-04",
+                        quantity: 30,
+                        raw_price_inr: 2500,
+                        slippage_bps: 5,
+                        execution_price_inr: 2501.25,
+                        gross_notional_inr: 75037.5,
+                        slippage_cost_inr: 37.5,
+                        brokerage_inr: 20,
+                        stt_inr: 75.04,
+                        exchange_txn_inr: 2.59,
+                        sebi_fee_inr: 0.08,
+                        stamp_duty_inr: 11.26,
+                        gst_inr: 4.08,
+                        total_fees_inr: 113.05,
+                        total_friction_inr: 150.55,
+                        fee_multiplier: 1,
+                        effective_date: "2022-04-01",
+                        source_label: "Estimated NSE cash delivery schedule",
+                        buy_sell_note: "BUY includes stamp duty.",
+                      },
+                      note: "Partial fill.",
+                    },
+                  ],
+                },
+              ],
+              failure_flags: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<ExecutionStressSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Execution Stress Matrix & Fill Cost Audit")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("ISOLATED")).toBeInTheDocument();
+    expect(screen.getByText("PARTIAL")).toBeInTheDocument();
+    expect(screen.getByText("DAILY-BAR APPROX")).toBeInTheDocument();
   });
 });
