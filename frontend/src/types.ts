@@ -726,3 +726,98 @@ export interface MembershipSensitivityReport {
   rebalance_traces: MembershipRebalanceTrace[];
   removal_outcomes: MembershipRemovalOutcome[];
 }
+
+export interface PortfolioRiskPolicy {
+  max_stock_weight: number;
+  max_sector_weight: number;
+  max_pending_risk_pct: number;
+  daily_loss_pause_pct: number;
+  weekly_loss_pause_pct: number;
+  drawdown_throttle_pct: number;
+  drawdown_recovery_pct: number;
+  permanent_halt_pct: number;
+  defensive_cash_weak_pct: number;
+  throttle_risk_multiplier: number;
+}
+
+export interface LossGateEvent {
+  event_date: string;
+  gate: string;
+  action: string;
+  observed_pct: number;
+  threshold_pct: number;
+  risk_multiplier_after: number;
+  note: string;
+}
+
+export interface LossGateState {
+  as_of_date: string;
+  daily_loss_pct: number;
+  weekly_loss_pct: number;
+  drawdown_pct: number;
+  daily_paused: boolean;
+  weekly_paused: boolean;
+  throttled: boolean;
+  permanently_halted: boolean;
+  risk_multiplier: number;
+  defensive_cash_active: boolean;
+  required_cash_reserve_pct: number;
+  events: LossGateEvent[];
+}
+
+export interface CorrelationEntry {
+  symbol_a: string;
+  symbol_b: string;
+  observations: number;
+  correlation: number | null;
+  status: "OK" | "INSUFFICIENT_HISTORY";
+  note: string;
+}
+
+export interface OrderRiskCheck {
+  check_id: string;
+  as_of_date: string;
+  symbol: string;
+  sector: string;
+  proposed_weight: number;
+  approved_weight: number;
+  outcome: "APPROVED" | "CAPPED" | "VETOED";
+  policy_rule: string;
+  before_stock_weight: number;
+  after_stock_weight: number;
+  before_sector_weight: number;
+  after_sector_weight: number;
+  sector_cap: number;
+  before_pending_risk_pct: number;
+  after_pending_risk_pct: number;
+  pending_risk_cap_pct: number;
+  available_cash_pct: number;
+  required_cash_reserve_pct: number;
+  remaining_headroom_pct: number;
+  reason: string;
+  logged_policy_agrees: boolean;
+}
+
+export interface RiskHeadroomItem {
+  metric: string;
+  used_pct: number;
+  limit_pct: number;
+  headroom_pct: number;
+  status: "OK" | "WARNING" | "BREACHED";
+}
+
+export interface RiskCentreReport {
+  schema_version: string;
+  report_id: string;
+  created_at_utc: string;
+  partition: string;
+  as_of_date: string;
+  checksum: string;
+  policy: PortfolioRiskPolicy;
+  gate_state: LossGateState;
+  headroom: RiskHeadroomItem[];
+  order_checks: OrderRiskCheck[];
+  correlations: CorrelationEntry[];
+  sector_exposure: Record<string, number>;
+  notes: string[];
+}

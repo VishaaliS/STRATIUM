@@ -520,4 +520,62 @@ describe("App", () => {
     expect(screen.getByText("TMPV")).toBeInTheDocument();
     expect(screen.getByText("HINDPETRO")).toBeInTheDocument();
   });
+
+  it("switches to Risk Centre tab and displays 34% vs 30% sector veto and correlation status", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/api/v1/runs")) {
+          return new Response(JSON.stringify([MOCK_RECEIPT.manifest]), { status: 200 });
+        }
+        if (url.includes("/api/v1/risk/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-011-sector-veto",
+              created_at_utc: "2026-12-28T00:00:00+00:00",
+              partition: "SYNTHETIC",
+              as_of_date: "2022-06-13",
+              checksum: "9".repeat(64),
+              policy: {
+                max_stock_weight: 0.15, max_sector_weight: 0.3, max_pending_risk_pct: 0.02,
+                daily_loss_pause_pct: 0.015, weekly_loss_pause_pct: 0.03, drawdown_throttle_pct: 0.05,
+                drawdown_recovery_pct: 0.03, permanent_halt_pct: 0.1, defensive_cash_weak_pct: 0.1, throttle_risk_multiplier: 0.5,
+              },
+              gate_state: {
+                as_of_date: "2022-06-13", daily_loss_pct: 0.004, weekly_loss_pct: 0.008, drawdown_pct: 0.024,
+                daily_paused: false, weekly_paused: false, throttled: false, permanently_halted: false,
+                risk_multiplier: 1, defensive_cash_active: true, required_cash_reserve_pct: 0.1,
+                events: [{ event_date: "2022-06-13", gate: "WEEKLY_PAUSE", action: "RESET", observed_pct: 0.008, threshold_pct: 0.03, risk_multiplier_after: 1, note: "Reset on new week" }],
+              },
+              headroom: [{ metric: "Financials Sector (Projected)", used_pct: 0.34, limit_pct: 0.3, headroom_pct: 0, status: "BREACHED" }],
+              order_checks: [{
+                check_id: "rc-001", as_of_date: "2022-06-13", symbol: "ICICIBANK", sector: "Financials",
+                proposed_weight: 0.1, approved_weight: 0, outcome: "VETOED", policy_rule: "SECTOR_CAP_EXCEEDED",
+                before_stock_weight: 0.04, after_stock_weight: 0.04, before_sector_weight: 0.24, after_sector_weight: 0.24,
+                sector_cap: 0.3, before_pending_risk_pct: 0.01, after_pending_risk_pct: 0.01, pending_risk_cap_pct: 0.02,
+                available_cash_pct: 0.28, required_cash_reserve_pct: 0.1, remaining_headroom_pct: 0.06,
+                reason: "Projected Financials exposure 34.0% exceeds 30% cap.", logged_policy_agrees: true,
+              }],
+              correlations: [{ symbol_a: "HDFCBANK", symbol_b: "ICICIBANK", observations: 30, correlation: 0.892, status: "OK", note: "30 sessions" }],
+              sector_exposure: { Financials: 0.24 },
+              notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("tab", { name: "Risk Centre" }));
+    await waitFor(() => {
+      expect(screen.getByText("Risk Centre · Portfolio Headroom & Vetoes")).toBeInTheDocument();
+    });
+    expect(screen.getByText("SECTOR_CAP_EXCEEDED")).toBeInTheDocument();
+    expect(screen.getByText("ICICIBANK")).toBeInTheDocument();
+    expect(screen.getByText("RESET")).toBeInTheDocument();
+  });
 });

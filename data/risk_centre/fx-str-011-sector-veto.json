@@ -1,0 +1,191 @@
+{
+  "as_of_date": "2022-06-13",
+  "checksum": "45a777cc06fbdbb60e7dbe03cfa91529108b18dcf0e19235cc97cdd8e15ca934",
+  "correlations": [
+    {
+      "correlation": 0.9948,
+      "note": "Computed over 30 aligned sessions.",
+      "observations": 30,
+      "status": "OK",
+      "symbol_a": "HDFCBANK",
+      "symbol_b": "ICICIBANK"
+    },
+    {
+      "correlation": -0.7677,
+      "note": "Computed over 30 aligned sessions.",
+      "observations": 30,
+      "status": "OK",
+      "symbol_a": "INFY",
+      "symbol_b": "SUNPHARMA"
+    }
+  ],
+  "created_at_utc": "2026-12-28T00:00:00+00:00",
+  "gate_state": {
+    "as_of_date": "2022-06-13",
+    "daily_loss_pct": 0.004,
+    "daily_paused": false,
+    "defensive_cash_active": true,
+    "drawdown_pct": 0.024,
+    "events": [
+      {
+        "action": "RESET",
+        "event_date": "2022-06-13",
+        "gate": "WEEKLY_PAUSE",
+        "note": "Weekly loss pause reset at start of new ISO trading week.",
+        "observed_pct": 0.008,
+        "risk_multiplier_after": 1.0,
+        "threshold_pct": 0.03
+      },
+      {
+        "action": "RECOVERED",
+        "event_date": "2022-06-13",
+        "gate": "DRAWDOWN_THROTTLE",
+        "note": "Drawdown recovered to 2.40% (< 3.00%); 1.0x restored.",
+        "observed_pct": 0.024,
+        "risk_multiplier_after": 1.0,
+        "threshold_pct": 0.03
+      },
+      {
+        "action": "ACTIVE",
+        "event_date": "2022-06-13",
+        "gate": "DEFENSIVE_CASH",
+        "note": "Market condition weak; holding 10% defensive cash reserve.",
+        "observed_pct": 0.1,
+        "risk_multiplier_after": 1.0,
+        "threshold_pct": 0.1
+      }
+    ],
+    "permanently_halted": false,
+    "required_cash_reserve_pct": 0.1,
+    "risk_multiplier": 1.0,
+    "throttled": false,
+    "weekly_loss_pct": 0.008,
+    "weekly_paused": false
+  },
+  "headroom": [
+    {
+      "headroom_pct": 0.01,
+      "limit_pct": 0.15,
+      "metric": "Max Stock Weight",
+      "status": "WARNING",
+      "used_pct": 0.14
+    },
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.3,
+      "metric": "Financials Sector (Projected)",
+      "status": "BREACHED",
+      "used_pct": 0.34
+    },
+    {
+      "headroom_pct": 0.005,
+      "limit_pct": 0.02,
+      "metric": "Aggregate Pending Risk",
+      "status": "OK",
+      "used_pct": 0.015
+    },
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.1,
+      "metric": "Defensive Cash Reserve",
+      "status": "WARNING",
+      "used_pct": 0.1
+    }
+  ],
+  "notes": [
+    "Demonstrates projected 34% Financials exposure vetoed against 30% sector cap.",
+    "Demonstrates weekly loss pause reset and drawdown throttle recovery on new trading week.",
+    "All displayed decisions agree with logged policy rules."
+  ],
+  "order_checks": [
+    {
+      "after_pending_risk_pct": 0.01,
+      "after_sector_weight": 0.24,
+      "after_stock_weight": 0.04,
+      "approved_weight": 0.0,
+      "as_of_date": "2022-06-13",
+      "available_cash_pct": 0.28,
+      "before_pending_risk_pct": 0.01,
+      "before_sector_weight": 0.24,
+      "before_stock_weight": 0.04,
+      "check_id": "rc-001",
+      "logged_policy_agrees": true,
+      "outcome": "VETOED",
+      "pending_risk_cap_pct": 0.02,
+      "policy_rule": "SECTOR_CAP_EXCEEDED",
+      "proposed_weight": 0.1,
+      "reason": "Projected Financials exposure 34.0% exceeds 30% cap (remaining sector headroom 6.0%).",
+      "remaining_headroom_pct": 0.06,
+      "required_cash_reserve_pct": 0.1,
+      "sector": "Financials",
+      "sector_cap": 0.3,
+      "symbol": "ICICIBANK"
+    },
+    {
+      "after_pending_risk_pct": 0.014,
+      "after_sector_weight": 0.18,
+      "after_stock_weight": 0.1,
+      "approved_weight": 0.08,
+      "as_of_date": "2022-06-13",
+      "available_cash_pct": 0.18,
+      "before_pending_risk_pct": 0.01,
+      "before_sector_weight": 0.1,
+      "before_stock_weight": 0.02,
+      "check_id": "rc-002",
+      "logged_policy_agrees": true,
+      "outcome": "CAPPED",
+      "pending_risk_cap_pct": 0.02,
+      "policy_rule": "DEFENSIVE_CASH_CAP",
+      "proposed_weight": 0.12,
+      "reason": "Order capped from 12.0% to 8.0% to preserve 10% defensive cash.",
+      "remaining_headroom_pct": 0.0,
+      "required_cash_reserve_pct": 0.1,
+      "sector": "IT",
+      "sector_cap": 0.3,
+      "symbol": "INFY"
+    },
+    {
+      "after_pending_risk_pct": 0.013,
+      "after_sector_weight": 0.11,
+      "after_stock_weight": 0.06,
+      "approved_weight": 0.06,
+      "as_of_date": "2022-06-13",
+      "available_cash_pct": 0.28,
+      "before_pending_risk_pct": 0.01,
+      "before_sector_weight": 0.05,
+      "before_stock_weight": 0.0,
+      "check_id": "rc-003",
+      "logged_policy_agrees": true,
+      "outcome": "APPROVED",
+      "pending_risk_cap_pct": 0.02,
+      "policy_rule": "ALL_GATES_PASSED",
+      "proposed_weight": 0.06,
+      "reason": "Approved 6.0% in Pharma (projected 11.0% <= 30%).",
+      "remaining_headroom_pct": 0.19,
+      "required_cash_reserve_pct": 0.1,
+      "sector": "Pharma",
+      "sector_cap": 0.3,
+      "symbol": "SUNPHARMA"
+    }
+  ],
+  "partition": "SYNTHETIC",
+  "policy": {
+    "daily_loss_pause_pct": 0.015,
+    "defensive_cash_weak_pct": 0.1,
+    "drawdown_recovery_pct": 0.03,
+    "drawdown_throttle_pct": 0.05,
+    "max_pending_risk_pct": 0.02,
+    "max_sector_weight": 0.3,
+    "max_stock_weight": 0.15,
+    "permanent_halt_pct": 0.1,
+    "throttle_risk_multiplier": 0.5,
+    "weekly_loss_pause_pct": 0.03
+  },
+  "report_id": "fx-str-011-sector-veto",
+  "schema_version": "1.0.0",
+  "sector_exposure": {
+    "Financials": 0.24,
+    "IT": 0.1,
+    "Pharma": 0.05
+  }
+}

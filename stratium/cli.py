@@ -61,10 +61,14 @@ from stratium.research import (
     save_flagship_report,
 )
 from stratium.simulation import (
+    DEFAULT_RISK_DIR,
+    build_risk_halt_fixture,
+    build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
     build_s5_round_trip_timeline,
     replay_single_stock,
+    save_risk_report,
 )
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
@@ -309,6 +313,14 @@ def build_parser() -> argparse.ArgumentParser:
     mem_cmp.add_argument("--end", default="2022-12-30")
     mem_cmp.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     mem_cmp.add_argument("--json", action="store_true", dest="as_json")
+
+    risk_p = sub.add_parser("risk", help="Portfolio Risk Centre veto, halt, and headroom checks (STR-011).")
+    risk_sub = risk_p.add_subparsers(dest="risk_command", required=True)
+    risk_fx = risk_sub.add_parser("fixture", help="Show and persist STR-011 Risk Centre fixture.")
+    risk_fx.add_argument("--mode", choices=("veto", "halt"), default="veto")
+    risk_fx.add_argument("--risk-dir", type=Path, default=DEFAULT_RISK_DIR)
+    risk_fx.add_argument("--save", action="store_true")
+    risk_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -808,6 +820,28 @@ def main(argv: list[str] | None = None) -> int:
                     f"HIST={h_ret} (cov {hs.coverage_pct:.1f}%, removals={hs.removals_processed}) | "
                     f"incomplete={m_report.incomplete_evidence}"
                 )
+            return 0
+
+        if args.command == "risk" and args.risk_command == "fixture":
+            r_report = build_risk_halt_fixture() if args.mode == "halt" else build_risk_veto_fixture()
+            if args.save:
+                save_risk_report(r_report, base_dir=args.risk_dir)
+            if args.as_json:
+                print(json.dumps(r_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                gs = r_report.gate_state
+                print(
+                    f"RISK {r_report.report_id} @ {r_report.as_of_date} | "
+                    f"halted={gs.permanently_halted} throttled={gs.throttled} "
+                    f"defensive_cash={gs.required_cash_reserve_pct:.0%} "
+                    f"checks={len(r_report.order_checks)} corrs={len(r_report.correlations)}"
+                )
+                for chk in r_report.order_checks:
+                    print(
+                        f"  [{chk.outcome:<8}] {chk.symbol:<10} {chk.policy_rule:<24} "
+                        f"sector {chk.before_sector_weight:.0%}->{chk.after_sector_weight:.0%} "
+                        f"(cap {chk.sector_cap:.0%})"
+                    )
             return 0
 
     except StratiumError as exc:

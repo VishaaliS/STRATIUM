@@ -53,7 +53,11 @@ from stratium.reporting import (
     save_ablation_report,
 )
 from stratium.simulation import (
+    PortfolioRiskPolicy,
     PositionTimeline,
+    RiskCentreReport,
+    build_risk_halt_fixture,
+    build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
     build_s5_round_trip_timeline,
@@ -461,6 +465,16 @@ def create_app(
             raise HTTPException(status_code=400, detail=str(exc)) from None
         except PartitionDeniedError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/risk/policy", response_model=PortfolioRiskPolicy)
+    def get_risk_policy() -> PortfolioRiskPolicy:
+        return PortfolioRiskPolicy()
+
+    @service.get("/api/v1/risk/fixture", response_model=RiskCentreReport)
+    def get_risk_fixture(mode: str = "veto") -> RiskCentreReport:
+        if mode == "halt":
+            return build_risk_halt_fixture()
+        return build_risk_veto_fixture()
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

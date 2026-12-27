@@ -11,10 +11,11 @@
 | STR-007 · Demonstrate factor value offline | Implemented (awaiting commit/push) | Offline 5-factor ablation (`2020–2022`) + fixture + Streamlit fallback | None | STR-018, STR-026 |
 | STR-008 · Compare controlled runs in the Research Lab | Implemented (awaiting commit/push) | Allowlisted paired runs + 4 controls (`2020–2022`) + fixture | None | STR-009, STR-010, STR-011, STR-013, STR-018, STR-025 |
 | STR-009 · Decide whether the flagship earns its place | Implemented & pushed (`d4b7c1e`, #11 closed) | Preregistered `H-FLAG-01` vs E1 (`2020–2022`) + changed/zero-change fixtures | None | STR-020 |
-| STR-010 · Compare historical and fixed membership | Implemented (awaiting commit/push) | Verified DEV rebalance intervals (`2019–2022`) + failure fixture | None | STR-020 |
+| STR-010 · Compare historical and fixed membership | Implemented & pushed (`8264281`, #12 closed) | Verified DEV rebalance intervals (`2019–2022`) + failure fixture | None | STR-020 |
+| STR-011 · Investigate portfolio risk vetoes | Implemented (awaiting commit/push) | Sector veto `34% vs 30%`, weekly reset, halt & missing-corr fixtures | None | STR-012, STR-017 |
 
 ## Remaining Milestones
 
-- STR-011 through STR-027 remain queued on GitHub under Parent #1.
+- STR-012 through STR-027 remain queued on GitHub under Parent #1.
 - Validation (`2023–2024`) and Final Sealed (`2025–2026`) remain locked behind `enforce_permitted_date_range`.
 - Owner approval gates remain locked for final evaluation (STR-026) and public deployment (STR-027).

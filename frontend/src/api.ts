@@ -5,6 +5,7 @@ import type {
   FlagshipDecisionReport,
   MembershipSensitivityReport,
   PairedComparisonReport,
+  RiskCentreReport,
   DailyScoreExplanation,
   DataExposureResponse,
   E0E1ComparisonReport,
@@ -291,6 +292,17 @@ export function fetchMembershipCompare(
   const params = new URLSearchParams({ start, end });
   return requestJson<MembershipSensitivityReport>(
     `/api/v1/membership/compare?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchRiskFixture(
+  mode: "veto" | "halt" = "veto",
+  signal?: AbortSignal
+): Promise<RiskCentreReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<RiskCentreReport>(
+    `/api/v1/risk/fixture?${params.toString()}`,
     signal
   );
 }

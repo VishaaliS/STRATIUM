@@ -6,6 +6,7 @@ import { FactorLabPanel } from "./components/FactorLabPanel";
 import { PerformancePanel } from "./components/PerformancePanel";
 import { ReceiptView } from "./components/ReceiptView";
 import { ResearchLabPanel } from "./components/ResearchLabPanel";
+import { RiskCentrePanel } from "./components/RiskCentrePanel";
 import { ScannerPanel } from "./components/ScannerPanel";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
@@ -161,6 +162,8 @@ export function App() {
           <AblationPanel />
         ) : activeTab === "research" ? (
           <ResearchLabPanel />
+        ) : activeTab === "risk" ? (
+          <RiskCentrePanel />
         ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"

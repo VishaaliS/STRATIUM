@@ -1,0 +1,143 @@
+{
+  "as_of_date": "2022-06-20",
+  "checksum": "a151397d15b05af13e24e6f9f8c18292dd2713d111873b78a350827244c8c7d7",
+  "correlations": [
+    {
+      "correlation": null,
+      "note": "Only 3 aligned observations (< 20 minimum); correlation unavailable.",
+      "observations": 3,
+      "status": "INSUFFICIENT_HISTORY",
+      "symbol_a": "NEWLIST",
+      "symbol_b": "TCS"
+    }
+  ],
+  "created_at_utc": "2026-12-28T00:00:00+00:00",
+  "gate_state": {
+    "as_of_date": "2022-06-20",
+    "daily_loss_pct": 0.021,
+    "daily_paused": true,
+    "defensive_cash_active": true,
+    "drawdown_pct": 0.108,
+    "events": [
+      {
+        "action": "TRIGGERED",
+        "event_date": "2022-06-20",
+        "gate": "DAILY_PAUSE",
+        "note": "Daily loss 2.10% >= 1.50% cap.",
+        "observed_pct": 0.021,
+        "risk_multiplier_after": 0.0,
+        "threshold_pct": 0.015
+      },
+      {
+        "action": "TRIGGERED",
+        "event_date": "2022-06-20",
+        "gate": "WEEKLY_PAUSE",
+        "note": "Weekly loss 4.20% >= 3.00% cap.",
+        "observed_pct": 0.042,
+        "risk_multiplier_after": 0.0,
+        "threshold_pct": 0.03
+      },
+      {
+        "action": "TRIGGERED",
+        "event_date": "2022-06-20",
+        "gate": "PERMANENT_HALT",
+        "note": "Drawdown 10.80% reached permanent halt limit 10.00%.",
+        "observed_pct": 0.108,
+        "risk_multiplier_after": 0.0,
+        "threshold_pct": 0.1
+      },
+      {
+        "action": "ACTIVE",
+        "event_date": "2022-06-20",
+        "gate": "DEFENSIVE_CASH",
+        "note": "Market condition weak; holding 10% defensive cash reserve.",
+        "observed_pct": 0.1,
+        "risk_multiplier_after": 1.0,
+        "threshold_pct": 0.1
+      }
+    ],
+    "permanently_halted": true,
+    "required_cash_reserve_pct": 0.1,
+    "risk_multiplier": 0.0,
+    "throttled": false,
+    "weekly_loss_pct": 0.042,
+    "weekly_paused": true
+  },
+  "headroom": [
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.1,
+      "metric": "Drawdown Halt Limit",
+      "status": "BREACHED",
+      "used_pct": 0.108
+    },
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.015,
+      "metric": "Daily Loss Pause",
+      "status": "BREACHED",
+      "used_pct": 0.021
+    },
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.03,
+      "metric": "Weekly Loss Pause",
+      "status": "BREACHED",
+      "used_pct": 0.042
+    },
+    {
+      "headroom_pct": 0.0,
+      "limit_pct": 0.1,
+      "metric": "Defensive Cash Reserve",
+      "status": "WARNING",
+      "used_pct": 0.1
+    }
+  ],
+  "notes": [
+    "Permanent drawdown halt triggered at 10.8% (>= 10.0% limit).",
+    "Correlation history for NEWLIST vs TCS has only 3 observations; marked INSUFFICIENT_HISTORY."
+  ],
+  "order_checks": [
+    {
+      "after_pending_risk_pct": 0.0,
+      "after_sector_weight": 0.05,
+      "after_stock_weight": 0.0,
+      "approved_weight": 0.0,
+      "as_of_date": "2022-06-20",
+      "available_cash_pct": 0.6,
+      "before_pending_risk_pct": 0.0,
+      "before_sector_weight": 0.05,
+      "before_stock_weight": 0.0,
+      "check_id": "rc-halt-001",
+      "logged_policy_agrees": true,
+      "outcome": "VETOED",
+      "pending_risk_cap_pct": 0.02,
+      "policy_rule": "PERMANENT_DRAWDOWN_HALT",
+      "proposed_weight": 0.08,
+      "reason": "Order blocked: portfolio permanently halted at 10.80% drawdown.",
+      "remaining_headroom_pct": 0.0,
+      "required_cash_reserve_pct": 0.1,
+      "sector": "IT",
+      "sector_cap": 0.3,
+      "symbol": "TCS"
+    }
+  ],
+  "partition": "SYNTHETIC",
+  "policy": {
+    "daily_loss_pause_pct": 0.015,
+    "defensive_cash_weak_pct": 0.1,
+    "drawdown_recovery_pct": 0.03,
+    "drawdown_throttle_pct": 0.05,
+    "max_pending_risk_pct": 0.02,
+    "max_sector_weight": 0.3,
+    "max_stock_weight": 0.15,
+    "permanent_halt_pct": 0.1,
+    "throttle_risk_multiplier": 0.5,
+    "weekly_loss_pause_pct": 0.03
+  },
+  "report_id": "fx-str-011-halt-missing-corr",
+  "schema_version": "1.0.0",
+  "sector_exposure": {
+    "IT": 0.05
+  }
+}
