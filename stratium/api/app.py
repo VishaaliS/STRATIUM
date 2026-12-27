@@ -24,6 +24,13 @@ from stratium.data import (
 )
 from stratium.data.reconcile import ReconciliationReport, build_reconciliation_demo
 from stratium.factors import DailyScoreExplanation, compute_s3_daily_score
+from stratium.simulation import (
+    PositionTimeline,
+    build_s5_gap_overshoot_timeline,
+    build_s5_halt_timeline,
+    build_s5_round_trip_timeline,
+    replay_single_stock,
+)
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
 ALLOWED_ORIGINS = (
@@ -146,6 +153,44 @@ def create_app(
         except PartitionDeniedError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from None
         return compute_s3_daily_score(symbol, stock_bars, bench_bars, as_of_date)
+
+    @service.get("/api/v1/sim/fixtures")
+    def get_sim_fixtures() -> dict[str, PositionTimeline]:
+        return {
+            "round_trip": build_s5_round_trip_timeline(),
+            "gap_overshoot": build_s5_gap_overshoot_timeline(),
+            "permanent_halt": build_s5_halt_timeline(),
+        }
+
+    @service.get("/api/v1/sim/replay", response_model=PositionTimeline)
+    def get_sim_replay(
+        symbol: str = "INFY",
+        start: str = "2017-01-01",
+        end: str = "2022-12-30",
+    ) -> PositionTimeline:
+        try:
+            stock_bars = query_permitted_bars(
+                symbol, WARMUP_START, end, cache_dir=resolved_cache_dir
+            )
+            bench_bars = query_permitted_bars(
+                "NIFTY50", WARMUP_START, end, cache_dir=resolved_cache_dir
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except RunNotFoundError:
+            raise HTTPException(
+                status_code=404, detail="Requested cached symbol was not found."
+            ) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return replay_single_stock(
+            symbol,
+            stock_bars,
+            bench_bars,
+            start_date=start,
+            end_date=end,
+            name=f"{symbol.upper()} S3 Replay ({start} → {end})",
+        )
 
     return service
 

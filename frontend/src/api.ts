@@ -3,6 +3,7 @@ import type {
   DailyScoreExplanation,
   DataExposureResponse,
   PermittedRangeResponse,
+  PositionTimeline,
   ReconciliationReport,
   RunManifest,
   TradeReceipt,
@@ -109,6 +110,28 @@ export function fetchReconcileDemo(
 ): Promise<ReconciliationReport> {
   return requestJson<ReconciliationReport>(
     "/api/v1/data/reconcile-demo",
+    signal
+  );
+}
+
+export function fetchSimFixtures(
+  signal?: AbortSignal
+): Promise<Record<string, PositionTimeline>> {
+  return requestJson<Record<string, PositionTimeline>>(
+    "/api/v1/sim/fixtures",
+    signal
+  );
+}
+
+export function fetchSimReplay(
+  symbol = "INFY",
+  start = "2017-01-01",
+  end = "2022-12-30",
+  signal?: AbortSignal
+): Promise<PositionTimeline> {
+  const params = new URLSearchParams({ symbol, start, end });
+  return requestJson<PositionTimeline>(
+    `/api/v1/sim/replay?${params.toString()}`,
     signal
   );
 }

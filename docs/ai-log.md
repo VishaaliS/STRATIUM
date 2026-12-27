@@ -47,3 +47,16 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
   - None encountered during STR-003 verification; all 31 Python tests and 4 Vitest tests passed cleanly.
 - **Verification**:
   - See `docs/handoffs/STR-003.md`.
+
+## 2026-12-28 · STR-004 · Follow a protected position to its exit
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/simulation/risk.py` implementing S5 whole-share sizing (`equity=₹10L`, `0.5%` risk budget, `₹22/share` loss → `227` shares before caps) with fee-aware cash capping.
+  - Built `stratium/simulation/replay.py` enforcing the S6 causal daily clock (distinct `signal_date < execution_date`, deduplicated exits, intraday stop check, gap-through-stop overshoot, permanent 10% drawdown halt cancelling pending entries and queueing liquidation, and explicit terminal close).
+  - Built `stratium/simulation/fixtures.py` with the three deterministic timelines (`round_trip` ₹634.92 net, `gap_overshoot` ₹1,589.00 beyond stop, `permanent_halt` 10.91% drawdown).
+  - Wired `stratium sim {fixtures,replay}` CLI, `GET /api/v1/sim/{fixtures,replay}` FastAPI endpoints, and the React `Timeline` tab (`TimelinePanel.tsx`).
+- **Errors & Corrections**:
+  - None encountered during STR-004 verification; all 37 Python tests and 4 Vitest tests passed cleanly.
+- **Verification**:
+  - See `docs/handoffs/STR-004.md`.

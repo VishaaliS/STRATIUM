@@ -22,6 +22,12 @@ from stratium.data import (
 from stratium.data.reconcile import build_reconciliation_demo
 from stratium.engine.trace import run_seeded_trace
 from stratium.factors import compute_s3_daily_score
+from stratium.simulation import (
+    build_s5_gap_overshoot_timeline,
+    build_s5_halt_timeline,
+    build_s5_round_trip_timeline,
+    replay_single_stock,
+)
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
 
@@ -150,6 +156,18 @@ def build_parser() -> argparse.ArgumentParser:
     score_p.add_argument("--date", required=True, dest="as_of_date")
     score_p.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     score_p.add_argument("--json", action="store_true", dest="as_json")
+
+    sim_p = sub.add_parser("sim", help="Replay protected positions and S5 fixtures.")
+    sim_sub = sim_p.add_subparsers(dest="sim_command", required=True)
+    sim_fix = sim_sub.add_parser("fixtures", help="Show S5 round-trip, gap-overshoot and halt fixtures.")
+    sim_fix.add_argument("--json", action="store_true", dest="as_json")
+
+    sim_rep = sim_sub.add_parser("replay", help="Replay one cached NSE stock over permitted dates.")
+    sim_rep.add_argument("--symbol", default="INFY")
+    sim_rep.add_argument("--start", default="2017-01-01")
+    sim_rep.add_argument("--end", default="2022-12-30")
+    sim_rep.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    sim_rep.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -319,6 +337,48 @@ def main(argv: list[str] | None = None) -> int:
                     ct = f"{f.contribution:+.4f}" if f.contribution is not None else "   N/A"
                     print(f"  F{f.index} {f.label:<21} score {sc}  wt {f.weight:.2f}  contrib {ct} | {f.evidence}")
             return 0
+
+        if args.command == "sim":
+            if args.sim_command == "fixtures":
+                fixtures = {
+                    "round_trip": build_s5_round_trip_timeline().model_dump(mode="json"),
+                    "gap_overshoot": build_s5_gap_overshoot_timeline().model_dump(mode="json"),
+                    "permanent_halt": build_s5_halt_timeline().model_dump(mode="json"),
+                }
+                if args.as_json:
+                    print(json.dumps(fixtures, indent=2, sort_keys=True))
+                else:
+                    for key, f in fixtures.items():
+                        print(
+                            f"{key}: net_pnl=INR {f['net_pnl_inr']:,.2f} | "
+                            f"costs=INR {f['total_costs_inr']:,.2f} | "
+                            f"max_dd={f['max_drawdown']:.2%} | halted={f['halted']}"
+                        )
+                return 0
+
+            if args.sim_command == "replay":
+                stock_bars = query_permitted_bars(
+                    args.symbol, WARMUP_START, args.end, cache_dir=args.cache_dir
+                )
+                bench_bars = query_permitted_bars(
+                    "NIFTY50", WARMUP_START, args.end, cache_dir=args.cache_dir
+                )
+                tl = replay_single_stock(
+                    args.symbol,
+                    stock_bars,
+                    bench_bars,
+                    start_date=args.start,
+                    end_date=args.end,
+                    name=f"{args.symbol.upper()} S3 Replay ({args.start} → {args.end})",
+                )
+                if args.as_json:
+                    print(json.dumps(tl.model_dump(mode="json"), indent=2, sort_keys=True))
+                else:
+                    print(
+                        f"{tl.name} | fills={len(tl.fills)} | net=INR {tl.net_pnl_inr:,.2f} | "
+                        f"costs=INR {tl.total_costs_inr:,.2f} | max_dd={tl.max_drawdown:.2%} | halted={tl.halted}"
+                    )
+                return 0
 
     except StratiumError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

@@ -60,3 +60,13 @@ def test_cli_data_commands_and_boundary_rejection(tmp_path: Path) -> None:
     )
     assert sealed_factor.returncode == 2
     assert "VALIDATION" in sealed_factor.stderr
+
+    sim_fx = _run_cli(tmp_path, "sim", "fixtures", "--json")
+    assert sim_fx.returncode == 0
+    assert json.loads(sim_fx.stdout)["round_trip"]["net_pnl_inr"] == 634.92
+
+    sealed_sim = _run_cli(
+        tmp_path, "sim", "replay", "--symbol", "INFY", "--start", "2017-01-01", "--end", "2023-01-05"
+    )
+    assert sealed_sim.returncode == 2
+    assert "VALIDATION" in sealed_sim.stderr

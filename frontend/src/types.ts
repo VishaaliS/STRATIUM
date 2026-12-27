@@ -216,3 +216,62 @@ export interface ReconciliationReport {
   missing_quote_count: number;
   bars: ReconciledBar[];
 }
+
+export interface SimulatedFill {
+  fill_id: string;
+  side: "BUY" | "SELL";
+  signal_date: string;
+  execution_date: string;
+  quantity: number;
+  price_inr: number;
+  cost_inr: number;
+  net_cash_flow_inr: number;
+  exit_type: string;
+  overshoot_inr: number;
+  reason: string;
+}
+
+export interface RiskBreachEvent {
+  session_date: string;
+  event_type: string;
+  peak_equity_inr: number;
+  observed_equity_inr: number;
+  drawdown: number;
+  overshoot_inr: number;
+  detail: string;
+}
+
+export interface TimelineEvent {
+  session_date: string;
+  signal_date: string | null;
+  execution_date: string | null;
+  action: string;
+  qty: number;
+  price_inr: number | null;
+  stop_price_inr: number | null;
+  cost_inr: number;
+  overshoot_inr: number;
+  equity_after_inr: number;
+  drawdown: number;
+  halted: boolean;
+  reason: string;
+}
+
+export interface PositionTimeline {
+  schema_version: string;
+  name: string;
+  symbol: string;
+  start_date: string;
+  end_date: string;
+  starting_cash_inr: number;
+  ending_cash_inr: number;
+  gross_pnl_inr: number;
+  total_costs_inr: number;
+  net_pnl_inr: number;
+  peak_equity_inr: number;
+  max_drawdown: number;
+  halted: boolean;
+  fills: SimulatedFill[];
+  risk_events: RiskBreachEvent[];
+  timeline: TimelineEvent[];
+}

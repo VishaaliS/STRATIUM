@@ -5,6 +5,7 @@ import { FactorLabPanel } from "./components/FactorLabPanel";
 import { ReceiptView } from "./components/ReceiptView";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
+import { TimelinePanel } from "./components/TimelinePanel";
 import type { RunManifest, TradeReceipt } from "./types";
 
 function initialRunIdFromUrl(): string {
@@ -146,6 +147,8 @@ export function App() {
           <SourcesPanel />
         ) : activeTab === "lab" ? (
           <FactorLabPanel />
+        ) : activeTab === "timeline" ? (
+          <TimelinePanel />
         ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"

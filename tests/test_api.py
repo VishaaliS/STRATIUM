@@ -101,3 +101,15 @@ def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> No
 
     sealed_score = client.get("/api/v1/factors/score?symbol=INFY&as_of_date=2023-01-05")
     assert sealed_score.status_code == 403
+
+    fx = client.get("/api/v1/sim/fixtures")
+    assert fx.status_code == 200
+    assert fx.json()["round_trip"]["net_pnl_inr"] == 634.92
+    assert fx.json()["permanent_halt"]["halted"] is True
+
+    rep = client.get("/api/v1/sim/replay?symbol=INFY&start=2017-01-01&end=2022-12-30")
+    assert rep.status_code == 200
+    assert len(rep.json()["fills"]) > 0
+
+    sealed_rep = client.get("/api/v1/sim/replay?symbol=INFY&start=2017-01-01&end=2023-01-05")
+    assert sealed_rep.status_code == 403
