@@ -4,6 +4,11 @@ An explainable five-factor decision system for historical NSE equity simulations
 
 ## Start here
 
+The 27 implementation tickets have been published since the v1.1 planning snapshot. GitHub tracks their current status.
+
+- [Milestone index and blocking relationships](TICKET-REVIEW.md) · [Individual ticket files](docs/tickets/)
+- Start with [GitHub issue #3](https://github.com/VishaaliS/STRATIUM/issues/3) to trace a simulated trade.
+
 - [Product specification](SPEC.md) and [parent issue](https://github.com/VishaaliS/STRATIUM/issues/1)
 - [Innovation backlog](INNOVATIONS.md) and [research notes](TRADER-RESEARCH.md)
 - [Exploratory findings](trajectory/README.md), [lead–lag](trajectory/leadlag/README.md), [switching](trajectory/switching/README.md) and [stress tests](trajectory/stress/README.md)
