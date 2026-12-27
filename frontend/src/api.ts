@@ -1,10 +1,12 @@
 import type {
   AblationReport,
   AdaptationReplayReport,
+  AllocationComparisonReport,
   CoverageReport,
   ExecutionStressReport,
   ExitSizingComparisonReport,
   ExperimentConfig,
+  FactorSubstitutionReport,
   ForecastComparisonReport,
   LabelAuditReport,
   SizingAttribution,
@@ -373,6 +375,28 @@ export function fetchAdaptationFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<AdaptationReplayReport>(
     `/api/v1/adaptation/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchAllocationFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<AllocationComparisonReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<AllocationComparisonReport>(
+    `/api/v1/allocation/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchSubstitutionsFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<FactorSubstitutionReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<FactorSubstitutionReport>(
+    `/api/v1/substitutions/fixture?${params.toString()}`,
     signal
   );
 }

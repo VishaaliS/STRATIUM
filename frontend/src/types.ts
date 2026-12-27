@@ -1290,3 +1290,185 @@ export interface AdaptationReplayReport {
   failure_flags: string[];
   summary_notes: string[];
 }
+
+export type AllocationSolverStatus =
+  | "OPTIMAL"
+  | "REGULARIZED_FALLBACK"
+  | "INSUFFICIENT_HISTORY_FALLBACK"
+  | "INFEASIBLE_FALLBACK";
+
+export type AllocationMethod = "EQUAL_WEIGHT" | "RISK_PARITY" | "E4_CONSTRAINED";
+
+export interface AllocationPolicyConfig {
+  equity_inr: number;
+  horizon_sessions: number;
+  min_history_sessions: number;
+  stock_cap_pct: number;
+  sector_cap_pct: number;
+  max_invested_pct: number;
+  min_invested_pct: number;
+  risk_aversion: number;
+  uncertainty_penalty: number;
+  one_way_cost_bps: number;
+  returns_are_net_of_cost: boolean;
+  force_infeasible: boolean;
+  e4_baseline_risk_budget_pct: number;
+  e5_daily_loss_gate_pct: number;
+  e5_current_daily_loss_pct: number;
+  e5_drawdown_throttle_pct: number;
+  e5_current_drawdown_pct: number;
+  e5_throttle_multiplier: number;
+  e5_blocked_sectors: string[];
+  ridge_eps: number;
+}
+
+export interface AssetAllocationRow {
+  symbol: string;
+  sector: string;
+  price_inr: number;
+  current_weight: number;
+  proposed_weight: number;
+  achieved_weight: number;
+  proposed_shares: number;
+  achieved_shares: number;
+  notional_inr: number;
+  turnover_weight: number;
+  turnover_cost_inr: number;
+  marginal_variance_contrib: number;
+  variance_contrib_share: number;
+  expected_return_gross: number;
+  uncertainty_penalty_term: number;
+  net_objective_contrib: number;
+  constraint_notes: string[];
+}
+
+export interface MethodAllocationResult {
+  method: AllocationMethod;
+  solver_status: AllocationSolverStatus;
+  status_reason: string;
+  horizon_sessions: number;
+  covariance_singular: boolean;
+  insufficient_history: boolean;
+  portfolio_variance: number;
+  portfolio_vol: number;
+  expected_return_gross: number;
+  uncertainty_penalty_total: number;
+  turnover_cost_inr: number;
+  turnover_cost_pct: number;
+  objective_value: number;
+  double_charge_check_ok: boolean;
+  invested_weight_proposed: number;
+  invested_weight_achieved: number;
+  cash_weight_achieved: number;
+  cash_balance_inr: number;
+  weight_plus_cash_sum: number;
+  constraints_verified_after_rounding: boolean;
+  constraint_violations: string[];
+  assets: AssetAllocationRow[];
+}
+
+export interface E5TradeDiff {
+  symbol: string;
+  sector: string;
+  e4_shares: number;
+  e5_shares: number;
+  delta_shares: number;
+  status: "UNCHANGED" | "RESIZED" | "BLOCKED" | "PROTECTIVE_EXIT";
+  reason: string;
+  e4_notional_inr: number;
+  e5_notional_inr: number;
+  missed_gain_inr: number;
+  fee_e4_inr: number;
+  fee_e5_inr: number;
+}
+
+export interface E5RiskIsolationReport {
+  e4_turnover_inr: number;
+  e5_turnover_inr: number;
+  turnover_reduction_inr: number;
+  e4_fees_inr: number;
+  e5_fees_inr: number;
+  blocked_trade_count: number;
+  resized_trade_count: number;
+  protective_exit_count: number;
+  e4_drawdown_pct: number;
+  e5_drawdown_pct: number;
+  drawdown_improvement_pct: number;
+  missed_gains_inr: number;
+  missed_gains_pct: number;
+  duplicate_fee_check_ok: boolean;
+  trade_diffs: E5TradeDiff[];
+}
+
+export interface AllocationComparisonReport {
+  schema_version: string;
+  report_id: string;
+  as_of_date: string;
+  partition: string;
+  mode: "success" | "failure";
+  note: string;
+  policy: AllocationPolicyConfig;
+  covariance_matrix: Record<string, Record<string, number>>;
+  covariance_eigen_min_approx: number;
+  methods: MethodAllocationResult[];
+  e5_isolation: E5RiskIsolationReport;
+}
+
+export type SubstitutionVerdict =
+  | "IMPROVED"
+  | "REDUNDANT"
+  | "WEAK_RETAIN_BASELINE"
+  | "UNAVAILABLE_FALLBACK";
+
+export interface SlotSubstitutionResult {
+  slot_index: number;
+  slot_key: string;
+  replaced_slots: string[];
+  baseline_name: string;
+  challenger_name: string;
+  rationale: string;
+  origin_and_formula: string;
+  availability_note: string;
+  total_observations: number;
+  missing_or_fallback_count: number;
+  changed_votes_count: number;
+  vote_overlap_pct: number;
+  redundancy_flag: boolean;
+  net_return_baseline_pct: number;
+  net_return_challenger_pct: number;
+  delta_net_return_pct: number;
+  costs_baseline_inr: number;
+  costs_challenger_inr: number;
+  cash_exposure_baseline_pct: number;
+  cash_exposure_challenger_pct: number;
+  verdict: SubstitutionVerdict;
+  notes: string[];
+}
+
+export interface VoteChangeSample {
+  session_date: string;
+  symbol: string;
+  slot_key: string;
+  baseline_vote: number;
+  challenger_vote: number;
+  baseline_action: "BUY" | "STAY_OUT";
+  challenger_action: "BUY" | "STAY_OUT";
+  note: string;
+}
+
+export interface FactorSubstitutionReport {
+  schema_version: string;
+  report_id: string;
+  partition: string;
+  mode: "success" | "failure";
+  baseline_control_id: string;
+  buy_threshold: number;
+  one_way_cost_bps: number;
+  capital_inr: number;
+  single_slot_invariant_verified: boolean;
+  no_new_providers_verified: boolean;
+  weak_or_redundant_preserved: boolean;
+  matrix: SlotSubstitutionResult[];
+  changed_vote_samples: VoteChangeSample[];
+  summary_notes: string[];
+}

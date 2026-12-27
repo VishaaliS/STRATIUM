@@ -1,5 +1,19 @@
 """Multi-symbol portfolio scanner, dated membership intervals, equal-weight allocator, and replay."""
 
+from stratium.portfolio.allocation import (
+    DEFAULT_ALLOCATION_DIR,
+    AllocationCandidateInput,
+    AllocationComparisonReport,
+    AllocationPolicyConfig,
+    AssetAllocationRow,
+    E5RiskIsolationReport,
+    E5TradeDiff,
+    MethodAllocationResult,
+    build_allocation_failure_fixture,
+    build_allocation_success_fixture,
+    compare_allocations,
+    save_allocation_report,
+)
 from stratium.portfolio.membership import (
     BIAS_DISCLAIMER,
     DEFAULT_MEMBERSHIP_DIR,
@@ -45,10 +59,17 @@ from stratium.portfolio.universe import (
 )
 
 __all__ = [
+    "AllocationCandidateInput",
+    "AllocationComparisonReport",
     "AllocationDecision",
+    "AllocationPolicyConfig",
+    "AssetAllocationRow",
     "BIAS_DISCLAIMER",
+    "DEFAULT_ALLOCATION_DIR",
     "DEFAULT_FIXED_UNIVERSE_ID",
     "DEFAULT_MEMBERSHIP_DIR",
+    "E5RiskIsolationReport",
+    "E5TradeDiff",
     "EquityCurvePoint",
     "FixedUniverseSnapshot",
     "MembershipEvent",
@@ -56,6 +77,7 @@ __all__ = [
     "MembershipRebalanceTrace",
     "MembershipRemovalOutcome",
     "MembershipSensitivityReport",
+    "MethodAllocationResult",
     "PortfolioFill",
     "PortfolioReplayResult",
     "SURVIVORSHIP_WARNING",
@@ -64,10 +86,13 @@ __all__ = [
     "SymbolAlias",
     "UniverseModeSummary",
     "allocate_equal_weight_buys",
+    "build_allocation_failure_fixture",
+    "build_allocation_success_fixture",
     "build_competing_buys_fixture",
     "build_membership_failure_fixture",
     "build_membership_intervals",
     "build_membership_success_fixture",
+    "compare_allocations",
     "compare_membership_sensitivity",
     "evaluate_removal_outcome",
     "get_symbol_aliases",
@@ -79,5 +104,6 @@ __all__ = [
     "persist_membership_intervals",
     "replay_fixed_universe",
     "resolve_stable_id",
+    "save_allocation_report",
     "scan_session",
 ]

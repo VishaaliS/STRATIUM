@@ -7,8 +7,10 @@ import {
 } from "../api";
 import type { ExperimentConfig, PairedComparisonReport } from "../types";
 import { AdaptationReplaySection } from "./AdaptationReplaySection";
+import { AllocationComparisonSection } from "./AllocationComparisonSection";
 import { ExecutionStressSection } from "./ExecutionStressSection";
 import { ExitsSizingSection } from "./ExitsSizingSection";
+import { FactorSubstitutionsSection } from "./FactorSubstitutionsSection";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
 import { ForecastAuditSection } from "./ForecastAuditSection";
 import { LabelAuditSection } from "./LabelAuditSection";
@@ -318,6 +320,8 @@ export function ResearchLabPanel() {
       <LabelAuditSection />
       <ForecastAuditSection />
       <AdaptationReplaySection />
+      <AllocationComparisonSection />
+      <FactorSubstitutionsSection />
     </div>
   );
 }

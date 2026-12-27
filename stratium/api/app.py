@@ -26,9 +26,12 @@ from stratium.data import (
 from stratium.data.reconcile import ReconciliationReport, build_reconciliation_demo
 from stratium.factors import DailyScoreExplanation, compute_s3_daily_score
 from stratium.portfolio import (
+    AllocationComparisonReport,
     MembershipSensitivityReport,
     PortfolioReplayResult,
     SessionScanResult,
+    build_allocation_failure_fixture,
+    build_allocation_success_fixture,
     build_competing_buys_fixture,
     build_membership_failure_fixture,
     build_membership_intervals,
@@ -77,6 +80,7 @@ from stratium.research import (
     DEFAULT_LAB_DIR,
     AdaptationReplayReport,
     ExperimentConfig,
+    FactorSubstitutionReport,
     FlagshipDecisionReport,
     ForecastComparisonReport,
     LabelAuditReport,
@@ -90,6 +94,8 @@ from stratium.research import (
     build_lab_comparison_fixture,
     build_label_audit_failure_fixture,
     build_label_audit_success_fixture,
+    build_substitutions_failure_fixture,
+    build_substitutions_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
@@ -538,6 +544,18 @@ def create_app(
         if mode == "failure":
             return build_adaptation_failure_fixture()
         return build_adaptation_success_fixture()
+
+    @service.get("/api/v1/allocation/fixture", response_model=AllocationComparisonReport)
+    def get_allocation_fixture(mode: str = "success") -> AllocationComparisonReport:
+        if mode == "failure":
+            return build_allocation_failure_fixture()
+        return build_allocation_success_fixture()
+
+    @service.get("/api/v1/substitutions/fixture", response_model=FactorSubstitutionReport)
+    def get_substitutions_fixture(mode: str = "success") -> FactorSubstitutionReport:
+        if mode == "failure":
+            return build_substitutions_failure_fixture()
+        return build_substitutions_success_fixture()
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

@@ -1,0 +1,192 @@
+{
+  "baseline_control_id": "s3-controls-five-slot-equal-v1",
+  "buy_threshold": 0.6,
+  "capital_inr": 1000000.0,
+  "changed_vote_samples": [
+    {
+      "baseline_action": "STAY_OUT",
+      "baseline_vote": 0,
+      "challenger_action": "STAY_OUT",
+      "challenger_vote": 1,
+      "note": "Recovery filter cooled reversal/neutral reading.",
+      "session_date": "2024-05-07",
+      "slot_key": "strength",
+      "symbol": "SOLO"
+    },
+    {
+      "baseline_action": "STAY_OUT",
+      "baseline_vote": 0,
+      "challenger_action": "STAY_OUT",
+      "challenger_vote": 1,
+      "note": "Recovery filter cooled reversal/neutral reading.",
+      "session_date": "2024-05-09",
+      "slot_key": "strength",
+      "symbol": "SOLO"
+    },
+    {
+      "baseline_action": "STAY_OUT",
+      "baseline_vote": 0,
+      "challenger_action": "STAY_OUT",
+      "challenger_vote": 1,
+      "note": "Recovery filter cooled reversal/neutral reading.",
+      "session_date": "2024-05-11",
+      "slot_key": "strength",
+      "symbol": "SOLO"
+    }
+  ],
+  "matrix": [
+    {
+      "availability_note": "Available at session close; no extra publication lag.",
+      "baseline_name": "Mean SMA trend",
+      "cash_exposure_baseline_pct": 1.0,
+      "cash_exposure_challenger_pct": 1.0,
+      "challenger_name": "Shock-resistant median trend",
+      "changed_votes_count": 0,
+      "costs_baseline_inr": 0.0,
+      "costs_challenger_inr": 0.0,
+      "delta_net_return_pct": 0.0,
+      "missing_or_fallback_count": 0,
+      "net_return_baseline_pct": 0.0,
+      "net_return_challenger_pct": 0.0,
+      "notes": [
+        "High vote overlap (100.0%); adds complexity without clear separation."
+      ],
+      "origin_and_formula": "Origin: robust location estimator. Formula: sign(median(close[-5:]) - median(close[-15:])).",
+      "rationale": "Compare baseline mean trend with a median-based trend vote resilient to single-bar outlier spikes.",
+      "redundancy_flag": true,
+      "replaced_slots": [
+        "direction"
+      ],
+      "slot_index": 1,
+      "slot_key": "direction",
+      "total_observations": 14,
+      "verdict": "REDUNDANT",
+      "vote_overlap_pct": 1.0
+    },
+    {
+      "availability_note": "Available at session close from OHLC history.",
+      "baseline_name": "Positive-day ratio",
+      "cash_exposure_baseline_pct": 1.0,
+      "cash_exposure_challenger_pct": 1.0,
+      "challenger_name": "Drawdown-adjusted recovery",
+      "changed_votes_count": 7,
+      "costs_baseline_inr": 0.0,
+      "costs_challenger_inr": 0.0,
+      "delta_net_return_pct": 0.0,
+      "missing_or_fallback_count": 0,
+      "net_return_baseline_pct": 0.0,
+      "net_return_challenger_pct": 0.0,
+      "notes": [
+        "Challenger did not beat baseline after costs; retain baseline control."
+      ],
+      "origin_and_formula": "Origin: S3 persistence check. Formula: +1 if dd > -2% and last_ret > 0; -1 if dd <= -5% and last_ret < 0; else 0.",
+      "rationale": "Replace strength vote with a recovery/persistence check to curb chasing reversals.",
+      "redundancy_flag": false,
+      "replaced_slots": [
+        "strength"
+      ],
+      "slot_index": 2,
+      "slot_key": "strength",
+      "total_observations": 14,
+      "verdict": "WEAK_RETAIN_BASELINE",
+      "vote_overlap_pct": 0.5
+    },
+    {
+      "availability_note": "Requires daily high/low/close/volume; falls back to 0 when volume is missing.",
+      "baseline_name": "Up-day volume ratio",
+      "cash_exposure_baseline_pct": 1.0,
+      "cash_exposure_challenger_pct": 1.0,
+      "challenger_name": "CLV session pressure",
+      "changed_votes_count": 0,
+      "costs_baseline_inr": 0.0,
+      "costs_challenger_inr": 0.0,
+      "delta_net_return_pct": 0.0,
+      "missing_or_fallback_count": 14,
+      "net_return_baseline_pct": 0.0,
+      "net_return_challenger_pct": 0.0,
+      "notes": [
+        "All observations lacked required inputs; retained baseline fallback."
+      ],
+      "origin_and_formula": "Origin: intraday close location proxy. Formula: sign(CLV * vol/avg_vol) with |CLV| >= 0.15.",
+      "rationale": "Compare raw volume confirmation against close-location-value (CLV) weighted by relative volume.",
+      "redundancy_flag": true,
+      "replaced_slots": [
+        "participation"
+      ],
+      "slot_index": 3,
+      "slot_key": "participation",
+      "total_observations": 14,
+      "verdict": "UNAVAILABLE_FALLBACK",
+      "vote_overlap_pct": 1.0
+    },
+    {
+      "availability_note": "Uses strictly as-of dated sector_as_of labels; never future membership.",
+      "baseline_name": "Index-relative 5d excess",
+      "cash_exposure_baseline_pct": 1.0,
+      "cash_exposure_challenger_pct": 1.0,
+      "challenger_name": "Sector-relative peer rank",
+      "changed_votes_count": 0,
+      "costs_baseline_inr": 0.0,
+      "costs_challenger_inr": 0.0,
+      "delta_net_return_pct": 0.0,
+      "missing_or_fallback_count": 14,
+      "net_return_baseline_pct": 0.0,
+      "net_return_challenger_pct": 0.0,
+      "notes": [
+        "All observations lacked required inputs; retained baseline fallback."
+      ],
+      "origin_and_formula": "Origin: peer neutralization. Formula: sign(excess_i - mean(sector_excess)); tie => 0; sparse => index fallback.",
+      "rationale": "Compare NIFTY-relative excess return against eligible dated sector peers handling ties & sparse sectors.",
+      "redundancy_flag": true,
+      "replaced_slots": [
+        "relative_performance"
+      ],
+      "slot_index": 4,
+      "slot_key": "relative_performance",
+      "total_observations": 14,
+      "verdict": "UNAVAILABLE_FALLBACK",
+      "vote_overlap_pct": 1.0
+    },
+    {
+      "availability_note": "Aligned to NSE benchmark calendar; neutral fallback if history missing.",
+      "baseline_name": "Benchmark trend vs MA",
+      "cash_exposure_baseline_pct": 1.0,
+      "cash_exposure_challenger_pct": 1.0,
+      "challenger_name": "Volatility-aware regime gate",
+      "changed_votes_count": 0,
+      "costs_baseline_inr": 0.0,
+      "costs_challenger_inr": 0.0,
+      "delta_net_return_pct": 0.0,
+      "missing_or_fallback_count": 14,
+      "net_return_baseline_pct": 0.0,
+      "net_return_challenger_pct": 0.0,
+      "notes": [
+        "All observations lacked required inputs; retained baseline fallback."
+      ],
+      "origin_and_formula": "Origin: S5 regime risk control. Formula: -1 if bench realized vol > 1.8%, else baseline trend sign.",
+      "rationale": "Compare market trend control with a volatility-aware regime vote that turns defensive under stress.",
+      "redundancy_flag": true,
+      "replaced_slots": [
+        "conditions"
+      ],
+      "slot_index": 5,
+      "slot_key": "conditions",
+      "total_observations": 14,
+      "verdict": "UNAVAILABLE_FALLBACK",
+      "vote_overlap_pct": 1.0
+    }
+  ],
+  "mode": "failure",
+  "no_new_providers_verified": true,
+  "one_way_cost_bps": 10.0,
+  "partition": "SYNTHETIC",
+  "report_id": "fx-str-018-substitutions-failure",
+  "schema_version": "1.0.0",
+  "single_slot_invariant_verified": true,
+  "summary_notes": [
+    "Each row replaces exactly one S3 factor slot while holding the other four constant at 0.20 weight.",
+    "Weak and redundant challengers are preserved honestly alongside improvements.",
+    "Zero new external provider integrations introduced."
+  ],
+  "weak_or_redundant_preserved": true
+}

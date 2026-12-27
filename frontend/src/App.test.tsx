@@ -2,8 +2,10 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { AdaptationReplaySection } from "./components/AdaptationReplaySection";
+import { AllocationComparisonSection } from "./components/AllocationComparisonSection";
 import { ExecutionStressSection } from "./components/ExecutionStressSection";
 import { ExitsSizingSection } from "./components/ExitsSizingSection";
+import { FactorSubstitutionsSection } from "./components/FactorSubstitutionsSection";
 import { ForecastAuditSection } from "./components/ForecastAuditSection";
 import { LabelAuditSection } from "./components/LabelAuditSection";
 import type { TradeReceipt } from "./types";
@@ -1175,5 +1177,251 @@ describe("App", () => {
     expect(screen.getByText("E3_ADAPTIVE_WITH_GATE")).toBeInTheDocument();
     expect(screen.getByText("SCHEDULED_PLUS_DRIFT")).toBeInTheDocument();
     expect(screen.getByText("PROTECTIVE EXIT")).toBeInTheDocument();
+  });
+
+  it("renders AllocationComparisonSection with EW/RP/E4 comparison and E5 isolation", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/allocation/fixture")) {
+          const isFailure = url.includes("mode=failure");
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: isFailure
+                ? "fx-str-017-allocation-infeasible"
+                : "fx-str-017-allocation-success",
+              as_of_date: "2024-06-14",
+              partition: "SYNTHETIC",
+              mode: isFailure ? "failure" : "success",
+              note: "Test allocation comparison.",
+              policy: {
+                equity_inr: 1000000,
+                horizon_sessions: 10,
+                min_history_sessions: 20,
+                stock_cap_pct: 0.15,
+                sector_cap_pct: 0.3,
+                max_invested_pct: 0.7,
+                min_invested_pct: isFailure ? 0.6 : 0,
+                risk_aversion: 2.5,
+                uncertainty_penalty: 0.6,
+                one_way_cost_bps: 10,
+                returns_are_net_of_cost: false,
+                force_infeasible: isFailure,
+                e4_baseline_risk_budget_pct: 0.005,
+                e5_daily_loss_gate_pct: 0.02,
+                e5_current_daily_loss_pct: isFailure ? 0.024 : 0,
+                e5_drawdown_throttle_pct: 0.06,
+                e5_current_drawdown_pct: 0.065,
+                e5_throttle_multiplier: 0.5,
+                e5_blocked_sectors: ["ENERGY"],
+                ridge_eps: 0.000001,
+              },
+              covariance_matrix: {},
+              covariance_eigen_min_approx: 0.0001,
+              methods: [
+                {
+                  method: "EQUAL_WEIGHT",
+                  solver_status: "OPTIMAL",
+                  status_reason: "Equal weights.",
+                  horizon_sessions: 10,
+                  covariance_singular: isFailure,
+                  insufficient_history: false,
+                  portfolio_variance: 0.0001,
+                  portfolio_vol: 0.01,
+                  expected_return_gross: 0.012,
+                  uncertainty_penalty_total: 0.004,
+                  turnover_cost_inr: 625.6,
+                  turnover_cost_pct: 0.000626,
+                  objective_value: 0.007,
+                  double_charge_check_ok: true,
+                  invested_weight_proposed: 0.7,
+                  invested_weight_achieved: 0.6946,
+                  cash_weight_achieved: 0.3054,
+                  cash_balance_inr: 304774.4,
+                  weight_plus_cash_sum: 1.0,
+                  constraints_verified_after_rounding: true,
+                  constraint_violations: [],
+                  assets: [],
+                },
+                {
+                  method: "E4_CONSTRAINED",
+                  solver_status: isFailure ? "INFEASIBLE_FALLBACK" : "OPTIMAL",
+                  status_reason: isFailure
+                    ? "Infeasible constraint set."
+                    : "Converged.",
+                  horizon_sessions: 10,
+                  covariance_singular: isFailure,
+                  insufficient_history: false,
+                  portfolio_variance: 0.00006,
+                  portfolio_vol: 0.008,
+                  expected_return_gross: isFailure ? 0 : 0.015,
+                  uncertainty_penalty_total: 0.003,
+                  turnover_cost_inr: isFailure ? 0 : 439.7,
+                  turnover_cost_pct: isFailure ? 0 : 0.00044,
+                  objective_value: isFailure ? 0 : 0.01,
+                  double_charge_check_ok: true,
+                  invested_weight_proposed: isFailure ? 0 : 0.51,
+                  invested_weight_achieved: isFailure ? 0 : 0.5087,
+                  cash_weight_achieved: isFailure ? 1 : 0.4913,
+                  cash_balance_inr: isFailure ? 1000000 : 490860.3,
+                  weight_plus_cash_sum: 1.0,
+                  constraints_verified_after_rounding: true,
+                  constraint_violations: [],
+                  assets: [
+                    {
+                      symbol: "INFY",
+                      sector: "IT",
+                      price_inr: 1500,
+                      current_weight: 0.03,
+                      proposed_weight: 0.15,
+                      achieved_weight: 0.15,
+                      proposed_shares: 100,
+                      achieved_shares: 100,
+                      notional_inr: 150000,
+                      turnover_weight: 0.12,
+                      turnover_cost_inr: 120,
+                      marginal_variance_contrib: 0.00002,
+                      variance_contrib_share: 0.33,
+                      expected_return_gross: 0.026,
+                      uncertainty_penalty_term: 0.0009,
+                      net_objective_contrib: 0.0029,
+                      constraint_notes: ["AT_STOCK_CAP"],
+                    },
+                  ],
+                },
+              ],
+              e5_isolation: {
+                e4_turnover_inr: 439700,
+                e5_turnover_inr: 272590,
+                turnover_reduction_inr: 167110,
+                e4_fees_inr: 439.7,
+                e5_fees_inr: 272.59,
+                blocked_trade_count: 1,
+                resized_trade_count: 3,
+                protective_exit_count: 1,
+                e4_drawdown_pct: 0.0085,
+                e5_drawdown_pct: 0.0062,
+                drawdown_improvement_pct: 0.0023,
+                missed_gains_inr: 3924.15,
+                missed_gains_pct: 0.003924,
+                duplicate_fee_check_ok: true,
+                trade_diffs: [
+                  {
+                    symbol: "RELIANCE",
+                    sector: "ENERGY",
+                    e4_shares: 25,
+                    e5_shares: 0,
+                    delta_shares: -25,
+                    status: "BLOCKED",
+                    reason: "Sector concentration gate blocked addition in ENERGY.",
+                    e4_notional_inr: 70000,
+                    e5_notional_inr: 0,
+                    missed_gain_inr: 0,
+                    fee_e4_inr: 70,
+                    fee_e5_inr: 0,
+                  },
+                ],
+              },
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<AllocationComparisonSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Portfolio Allocation & E5 Risk Isolation (STR-017)")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("SINGLE-CHARGE VERIFIED")).toBeInTheDocument();
+    expect(screen.getByText("E4_CONSTRAINED")).toBeInTheDocument();
+    expect(screen.getByText("BLOCKED")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Allocation fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("INFEASIBLE_FALLBACK")).toBeInTheDocument();
+    });
+  });
+
+  it("renders FactorSubstitutionsSection and switches between success and failure fixtures", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/substitutions/fixture")) {
+          const isFailure = url.includes("mode=failure");
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: isFailure
+                ? "fx-str-018-substitutions-failure"
+                : "fx-str-018-substitutions-success",
+              partition: "SYNTHETIC",
+              mode: isFailure ? "failure" : "success",
+              baseline_control_id: "s3-controls-five-slot-equal-v1",
+              buy_threshold: 0.6,
+              one_way_cost_bps: 10,
+              capital_inr: 1000000,
+              single_slot_invariant_verified: true,
+              no_new_providers_verified: true,
+              weak_or_redundant_preserved: true,
+              matrix: [
+                {
+                  slot_index: 1,
+                  slot_key: "direction",
+                  replaced_slots: ["direction"],
+                  baseline_name: "Mean SMA trend",
+                  challenger_name: "Shock-resistant median trend",
+                  rationale: "Compare mean vs median trend.",
+                  origin_and_formula: "sign(median(close[-5:]) - median(close[-15:]))",
+                  availability_note: "Close.",
+                  total_observations: 56,
+                  missing_or_fallback_count: isFailure ? 56 : 0,
+                  changed_votes_count: isFailure ? 0 : 8,
+                  vote_overlap_pct: isFailure ? 1.0 : 0.857,
+                  redundancy_flag: isFailure,
+                  net_return_baseline_pct: 0.01,
+                  net_return_challenger_pct: isFailure ? 0.01 : 0.014,
+                  delta_net_return_pct: isFailure ? 0 : 0.004,
+                  costs_baseline_inr: 200,
+                  costs_challenger_inr: 220,
+                  cash_exposure_baseline_pct: 0.6,
+                  cash_exposure_challenger_pct: 0.55,
+                  verdict: isFailure ? "UNAVAILABLE_FALLBACK" : "IMPROVED",
+                  notes: [],
+                },
+              ],
+              changed_vote_samples: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<FactorSubstitutionsSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Five Independent Factor Substitutions (STR-018)")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("SINGLE-SLOT VERIFIED")).toBeInTheDocument();
+    expect(screen.getByText("IMPROVED")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Factor substitutions fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("UNAVAILABLE_FALLBACK")).toBeInTheDocument();
+    });
   });
 });

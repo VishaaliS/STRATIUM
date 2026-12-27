@@ -23,7 +23,10 @@ from stratium.data.reconcile import build_reconciliation_demo
 from stratium.engine.trace import run_seeded_trace
 from stratium.factors import compute_s3_daily_score
 from stratium.portfolio import (
+    DEFAULT_ALLOCATION_DIR,
     DEFAULT_MEMBERSHIP_DIR,
+    build_allocation_failure_fixture,
+    build_allocation_success_fixture,
     build_competing_buys_fixture,
     build_membership_failure_fixture,
     build_membership_intervals,
@@ -34,6 +37,7 @@ from stratium.portfolio import (
     load_fixed_universe_bars,
     persist_membership_intervals,
     replay_fixed_universe,
+    save_allocation_report,
     scan_session,
 )
 from stratium.reporting import (
@@ -53,6 +57,7 @@ from stratium.research import (
     DEFAULT_FORECASTS_DIR,
     DEFAULT_LAB_DIR,
     DEFAULT_LABELS_DIR,
+    DEFAULT_SUBSTITUTIONS_DIR,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
     build_flagship_success_fixture,
@@ -62,6 +67,8 @@ from stratium.research import (
     build_lab_comparison_fixture,
     build_label_audit_failure_fixture,
     build_label_audit_success_fixture,
+    build_substitutions_failure_fixture,
+    build_substitutions_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
@@ -69,6 +76,7 @@ from stratium.research import (
     save_adaptation_report,
     save_comparison_report,
     save_flagship_report,
+    save_substitutions_report,
     save_forecast_report,
     save_label_audit_report,
 )
@@ -381,6 +389,22 @@ def build_parser() -> argparse.ArgumentParser:
     ad_fx.add_argument("--adaptation-dir", type=Path, default=DEFAULT_ADAPTATION_DIR)
     ad_fx.add_argument("--save", action="store_true")
     ad_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    al_p = sub.add_parser("allocation", help="Compare Equal Weight, Risk Parity, E4 optimizer & E5 risk isolation (STR-017).")
+    al_sub = al_p.add_subparsers(dest="allocation_command", required=True)
+    al_fx = al_sub.add_parser("fixture", help="Show and persist STR-017 allocation comparison fixture.")
+    al_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    al_fx.add_argument("--allocation-dir", type=Path, default=DEFAULT_ALLOCATION_DIR)
+    al_fx.add_argument("--save", action="store_true")
+    al_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    sub_p = sub.add_parser("substitutions", help="Test five independent single-slot factor substitutions (STR-018).")
+    sub_sub = sub_p.add_subparsers(dest="substitutions_command", required=True)
+    sub_fx = sub_sub.add_parser("fixture", help="Show and persist STR-018 factor substitutions fixture.")
+    sub_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    sub_fx.add_argument("--substitutions-dir", type=Path, default=DEFAULT_SUBSTITUTIONS_DIR)
+    sub_fx.add_argument("--save", action="store_true")
+    sub_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -1021,6 +1045,60 @@ def main(argv: list[str] | None = None) -> int:
                     print(
                         f"  ({d.drift_mode:<20}) refresh={d.refresh_count} alerts={d.alert_count} "
                         f"cooldown={d.cooldown_sessions_total} recover={d.recovery_count} fb={d.fallback_sessions}"
+                    )
+            return 0
+
+        if args.command == "allocation" and args.allocation_command == "fixture":
+            al_report = (
+                build_allocation_failure_fixture()
+                if args.mode == "failure"
+                else build_allocation_success_fixture()
+            )
+            if args.save:
+                save_allocation_report(al_report, out_dir=args.allocation_dir)
+            if args.as_json:
+                print(json.dumps(al_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                e5 = al_report.e5_isolation
+                print(
+                    f"ALLOCATION {al_report.report_id} | mode={al_report.mode} | "
+                    f"dup_fee_ok={e5.duplicate_fee_check_ok} | "
+                    f"blocked={e5.blocked_trade_count} resized={e5.resized_trade_count} "
+                    f"prot_exits={e5.protective_exit_count}"
+                )
+                for m in al_report.methods:
+                    print(
+                        f"  [{m.method:<14}] status={m.solver_status:<28} "
+                        f"inv={m.invested_weight_achieved:.2%} cash={m.cash_weight_achieved:.2%} "
+                        f"vol={m.portfolio_vol:.4f} fee=₹{m.turnover_cost_inr:.2f} "
+                        f"rounded_ok={m.constraints_verified_after_rounding}"
+                    )
+                print(
+                    f"  E5 ISOLATION: turn_delta=₹{e5.turnover_reduction_inr:.2f} "
+                    f"dd_imp={e5.drawdown_improvement_pct:.2%} missed_gains=₹{e5.missed_gains_inr:.2f}"
+                )
+            return 0
+
+        if args.command == "substitutions" and args.substitutions_command == "fixture":
+            sb_report = (
+                build_substitutions_failure_fixture()
+                if args.mode == "failure"
+                else build_substitutions_success_fixture()
+            )
+            if args.save:
+                save_substitutions_report(sb_report, out_dir=args.substitutions_dir)
+            if args.as_json:
+                print(json.dumps(sb_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"SUBSTITUTIONS {sb_report.report_id} | mode={sb_report.mode} | "
+                    f"single_slot_ok={sb_report.single_slot_invariant_verified}"
+                )
+                for row in sb_report.matrix:
+                    print(
+                        f"  [F{row.slot_index} {row.slot_key:<20}] chg={row.changed_votes_count:>2}/{row.total_observations:<2} "
+                        f"overlap={row.vote_overlap_pct:.1%} dRet={row.delta_net_return_pct:+.2%} "
+                        f"fb={row.missing_or_fallback_count} verdict={row.verdict}"
                     )
             return 0
 
