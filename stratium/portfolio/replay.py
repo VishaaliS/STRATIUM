@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from stratium import SCHEMA_VERSION
 from stratium.core.errors import InvalidConfigError
 from stratium.data.cache import MarketBar
-from stratium.factors.s3_controls import compute_s3_daily_score
+from stratium.factors.s3_controls import BUY_THRESHOLD, compute_s3_daily_score
 from stratium.portfolio.scanner import ScanCandidate
 from stratium.portfolio.universe import DEFAULT_FIXED_UNIVERSE_ID, SURVIVORSHIP_WARNING
 from stratium.simulation.risk import RiskConfig, size_position
@@ -65,6 +65,17 @@ class PortfolioFill(BaseModel):
     reason: str
 
 
+class EquityCurvePoint(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    session_date: date
+    cash_inr: float
+    holdings_inr: float
+    equity_inr: float
+    peak_equity_inr: float
+    drawdown: float
+
+
 class PortfolioReplayResult(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -85,6 +96,7 @@ class PortfolioReplayResult(BaseModel):
     cash_reconciled: bool
     allocations: tuple[AllocationDecision, ...] = ()
     fills: tuple[PortfolioFill, ...] = ()
+    equity_curve: tuple[EquityCurvePoint, ...] = ()
 
 
 def allocate_equal_weight_buys(
@@ -335,8 +347,13 @@ def replay_fixed_universe(
     config: RiskConfig | None = None,
     universe_id: str = DEFAULT_FIXED_UNIVERSE_ID,
     missing_symbols: tuple[str, ...] = (),
+    excluded_factor: str | None = None,
+    buy_threshold: float = BUY_THRESHOLD,
+    tie_break: Literal["alphabetical", "one_day_score_change"] = "alphabetical",
 ) -> PortfolioReplayResult:
     """Replay multiple NSE equities simultaneously in one shared cash account."""
+    if tie_break not in ("alphabetical", "one_day_score_change"):
+        raise InvalidConfigError(f"Unsupported tie_break '{tie_break}'.")
     cfg = config or RiskConfig()
     s_date = start_date if isinstance(start_date, date) else date.fromisoformat(start_date)
     e_date = end_date if isinstance(end_date, date) else date.fromisoformat(end_date)
@@ -368,11 +385,13 @@ def replay_fixed_universe(
     pending_sells: dict[str, tuple[date, str]] = {}
     pending_buys: dict[str, tuple[date, int, str]] = {}
     last_known_close: dict[str, float] = {}
+    prev_composite_scores: dict[str, float] = {}
     halted = False
     peak_equity = cfg.starting_equity_inr
     max_drawdown = 0.0
     total_costs = 0.0
     fills: list[PortfolioFill] = []
+    equity_curve: list[EquityCurvePoint] = []
     last_allocations: list[AllocationDecision] = []
     fill_seq = 0
 
@@ -536,6 +555,17 @@ def replay_fixed_universe(
         if drawdown > max_drawdown:
             max_drawdown = drawdown
 
+        equity_curve.append(
+            EquityCurvePoint(
+                session_date=d,
+                cash_inr=round(cash, 2),
+                holdings_inr=round(holdings_value, 2),
+                equity_inr=round(equity_close, 2),
+                peak_equity_inr=round(peak_equity, 2),
+                drawdown=round(drawdown, 6),
+            )
+        )
+
         if not halted and drawdown >= cfg.max_drawdown_halt:
             halted = True
             pending_buys.clear()
@@ -548,6 +578,8 @@ def replay_fixed_universe(
 
         # 6. End-of-day S3 signals for open positions and competing BUYs.
         buy_candidates: list[ScanCandidate] = []
+        score_deltas: dict[str, float] = {}
+        current_scores: dict[str, float] = {}
         causal_bench = [b for b in benchmark_bars if b.session_date <= d]
 
         for sym in sorted(ordered_by_sym):
@@ -555,7 +587,19 @@ def replay_fixed_universe(
             if bar is None:
                 continue
             hist = [b for b in ordered_by_sym[sym] if b.session_date <= d]
-            score = compute_s3_daily_score(sym, hist, causal_bench, d)
+            score = compute_s3_daily_score(
+                sym,
+                hist,
+                causal_bench,
+                d,
+                excluded_factor=excluded_factor,
+                buy_threshold=buy_threshold,
+            )
+            if score.composite_score is not None:
+                current_scores[sym] = score.composite_score
+                prev_sc = prev_composite_scores.get(sym)
+                if prev_sc is not None:
+                    score_deltas[sym] = round(score.composite_score - prev_sc, 6)
             if sym in positions:
                 positions[sym]["hold_sessions"] = int(positions[sym]["hold_sessions"]) + 1
                 if int(positions[sym]["hold_sessions"]) >= cfg.max_hold_sessions:
@@ -582,10 +626,21 @@ def replay_fixed_universe(
                     )
                 )
 
+        prev_composite_scores.update(current_scores)
+
         if buy_candidates:
-            buy_candidates.sort(
-                key=lambda c: (-(c.composite_score or -1e9), c.symbol)
-            )
+            if tie_break == "one_day_score_change":
+                buy_candidates.sort(
+                    key=lambda c: (
+                        -(c.composite_score or -1e9),
+                        -score_deltas.get(c.symbol, 0.0),
+                        c.symbol,
+                    )
+                )
+            else:
+                buy_candidates.sort(
+                    key=lambda c: (-(c.composite_score or -1e9), c.symbol)
+                )
             ranked = [c.model_copy(update={"rank": i + 1}) for i, c in enumerate(buy_candidates)]
             allocs, _ = allocate_equal_weight_buys(
                 ranked,
@@ -638,4 +693,5 @@ def replay_fixed_universe(
         cash_reconciled=reconciled,
         allocations=tuple(last_allocations),
         fills=tuple(fills),
+        equity_curve=tuple(equity_curve),
     )

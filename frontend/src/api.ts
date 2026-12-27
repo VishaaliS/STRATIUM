@@ -1,7 +1,12 @@
 import type {
+  AblationReport,
   CoverageReport,
+  ExperimentConfig,
+  FlagshipDecisionReport,
+  PairedComparisonReport,
   DailyScoreExplanation,
   DataExposureResponse,
+  E0E1ComparisonReport,
   PermittedRangeResponse,
   PortfolioFixtureResponse,
   PositionTimeline,
@@ -154,6 +159,114 @@ export function fetchPortfolioFixture(
 ): Promise<PortfolioFixtureResponse> {
   return requestJson<PortfolioFixtureResponse>(
     "/api/v1/portfolio/fixture",
+    signal
+  );
+}
+
+export function fetchE0E1Report(
+  start = "2020-01-01",
+  end = "2022-12-30",
+  signal?: AbortSignal
+): Promise<E0E1ComparisonReport> {
+  const params = new URLSearchParams({ start, end });
+  return requestJson<E0E1ComparisonReport>(
+    `/api/v1/reports/e0e1?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchPerformanceFixture(
+  signal?: AbortSignal
+): Promise<E0E1ComparisonReport> {
+  return requestJson<E0E1ComparisonReport>("/api/v1/reports/fixture", signal);
+}
+
+export function getE0E1CsvExportUrl(
+  start = "2020-01-01",
+  end = "2022-12-30"
+): string {
+  const params = new URLSearchParams({ start, end });
+  return `${API_BASE}/api/v1/reports/e0e1/export?${params.toString()}`;
+}
+
+export function fetchAblationReport(
+  threshold = 0.6,
+  afterThreshold = 0.7,
+  signal?: AbortSignal
+): Promise<AblationReport> {
+  const params = new URLSearchParams({
+    threshold: String(threshold),
+    after_threshold: String(afterThreshold),
+  });
+  return requestJson<AblationReport>(
+    `/api/v1/reports/ablation?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchAblationFixture(
+  afterThreshold = 0.7,
+  signal?: AbortSignal
+): Promise<AblationReport> {
+  const params = new URLSearchParams({
+    after_threshold: String(afterThreshold),
+  });
+  return requestJson<AblationReport>(
+    `/api/v1/reports/ablation/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchLabConfigs(
+  signal?: AbortSignal
+): Promise<ExperimentConfig[]> {
+  return requestJson<ExperimentConfig[]>("/api/v1/lab/configs", signal);
+}
+
+export function fetchLabFixture(
+  signal?: AbortSignal
+): Promise<PairedComparisonReport> {
+  return requestJson<PairedComparisonReport>("/api/v1/lab/fixture", signal);
+}
+
+export function fetchLabCompare(
+  configA: string,
+  configB: string,
+  start = "2020-01-01",
+  end = "2022-12-30",
+  signal?: AbortSignal
+): Promise<PairedComparisonReport> {
+  const params = new URLSearchParams({
+    config_a: configA,
+    config_b: configB,
+    start,
+    end,
+  });
+  return requestJson<PairedComparisonReport>(
+    `/api/v1/lab/compare?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchFlagshipFixture(
+  mode: "changed" | "zero_change" = "changed",
+  signal?: AbortSignal
+): Promise<FlagshipDecisionReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<FlagshipDecisionReport>(
+    `/api/v1/lab/flagship/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchFlagshipReport(
+  start = "2020-01-01",
+  end = "2022-12-30",
+  signal?: AbortSignal
+): Promise<FlagshipDecisionReport> {
+  const params = new URLSearchParams({ start, end });
+  return requestJson<FlagshipDecisionReport>(
+    `/api/v1/lab/flagship?${params.toString()}`,
     signal
   );
 }

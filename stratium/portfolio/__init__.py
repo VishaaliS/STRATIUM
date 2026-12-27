@@ -2,6 +2,7 @@
 
 from stratium.portfolio.replay import (
     AllocationDecision,
+    EquityCurvePoint,
     PortfolioFill,
     PortfolioReplayResult,
     allocate_equal_weight_buys,
@@ -24,6 +25,7 @@ from stratium.portfolio.universe import (
 __all__ = [
     "AllocationDecision",
     "DEFAULT_FIXED_UNIVERSE_ID",
+    "EquityCurvePoint",
     "FixedUniverseSnapshot",
     "PortfolioFill",
     "PortfolioReplayResult",

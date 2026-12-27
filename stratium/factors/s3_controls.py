@@ -14,11 +14,26 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from stratium import SCHEMA_VERSION
+from stratium.core.errors import InvalidConfigError
 from stratium.data.cache import MarketBar
 
 S3_VERSION = "s3-controls-v1"
 EQUAL_WEIGHT = 0.20
 BUY_THRESHOLD = 0.60
+FACTOR_KEYS: tuple[str, ...] = (
+    "direction",
+    "strength",
+    "participation",
+    "relative_performance",
+    "conditions",
+)
+FACTOR_RATIONALE: dict[str, str] = {
+    "direction": "Confirms longer-term trend alignment (SMA50 vs SMA200) to avoid fighting secular downtrends.",
+    "strength": "Measures recent 20-day persistence of positive returns so entries favor steady accumulation.",
+    "participation": "Requires above-average volume on up days to filter low-conviction price drift.",
+    "relative_performance": "Selects stocks outperforming NIFTY 50 over 20 sessions rather than laggards.",
+    "conditions": "Checks overall NIFTY 50 regime (close vs SMA100) to reduce buying into broad drawdowns.",
+}
 
 
 def _sign(value: float) -> Literal[-1, 0, 1]:
@@ -43,7 +58,7 @@ class FactorContribution(BaseModel):
     lookback: str = Field(min_length=1)
     raw_metric: float | None = None
     score: float | None = Field(default=None, ge=-1.0, le=1.0)
-    weight: float = Field(gt=0.0, le=1.0)
+    weight: float = Field(ge=0.0, le=1.0)
     contribution: float | None = None
     source_start: date | None = None
     source_end: date | None = None
@@ -88,8 +103,24 @@ def compute_s3_daily_score(
     as_of_date: date | str,
     *,
     benchmark_symbol: str = "NIFTY50",
+    excluded_factor: str | None = None,
+    buy_threshold: float = BUY_THRESHOLD,
 ) -> DailyScoreExplanation:
-    """Compute the five S3 baseline factor votes strictly as-of `as_of_date`."""
+    """Compute the five S3 baseline factor votes strictly as-of `as_of_date`.
+
+    When `excluded_factor` is provided, that factor is zero-weighted (ablated)
+    and the remaining four factors are renormalized to 0.25 each (sum = 1.0).
+    """
+    if excluded_factor is not None and excluded_factor not in FACTOR_KEYS:
+        raise InvalidConfigError(
+            f"Unknown excluded_factor '{excluded_factor}'. Expected one of {FACTOR_KEYS}."
+        )
+    if not math.isfinite(buy_threshold) or buy_threshold <= -1.0 or buy_threshold > 1.0:
+        raise InvalidConfigError(
+            f"buy_threshold must be finite and in (-1.0, 1.0], got {buy_threshold}."
+        )
+    active_weight = 0.25 if excluded_factor is not None else EQUAL_WEIGHT
+
     cutoff = as_of_date if isinstance(as_of_date, date) else date.fromisoformat(as_of_date)
 
     # Hard causal slice: future observations after cutoff are never read.
@@ -117,6 +148,7 @@ def compute_s3_daily_score(
             eligible=False,
             blocked_reason=reason,
             composite_score=None,
+            buy_threshold=buy_threshold,
             signal="BLOCKED",
             reason=reason,
             factors=tuple(
@@ -126,7 +158,7 @@ def compute_s3_daily_score(
                     label=label,
                     formula=formula,
                     lookback=lookback,
-                    weight=EQUAL_WEIGHT,
+                    weight=0.0 if key == excluded_factor else active_weight,
                     available=False,
                     evidence=reason,
                 )
@@ -265,17 +297,37 @@ def compute_s3_daily_score(
         evidence=f"{benchmark_symbol.upper()} close {b_bars[-1].close:.2f} vs SMA100 {b_sma100:.2f} ({f5_raw:+.2f}).",
     )
 
-    factors = (f1, f2, f3, f4, f5)
-    # Full precision comparison against S >= 0.60 (SPEC.md §S3)
+    raw_factors = (f1, f2, f3, f4, f5)
+    if excluded_factor is not None:
+        factors = tuple(
+            fc.model_copy(
+                update={
+                    "weight": 0.0 if fc.key == excluded_factor else active_weight,
+                    "contribution": 0.0
+                    if fc.key == excluded_factor
+                    else round((fc.score or 0.0) * active_weight, 6),
+                    "evidence": (
+                        f"[EXCLUDED for ablation] {fc.evidence}"
+                        if fc.key == excluded_factor
+                        else fc.evidence
+                    ),
+                }
+            )
+            for fc in raw_factors
+        )  # type: ignore[assignment]
+    else:
+        factors = raw_factors
+
+    # Full precision comparison against S >= buy_threshold (SPEC.md §S3 / STR-007)
     composite_exact = sum((f.score or 0.0) * f.weight for f in factors)
     composite_display = round(composite_exact, 6)
     signal: Literal["BUY", "STAY_OUT"] = (
-        "BUY" if composite_exact >= BUY_THRESHOLD else "STAY_OUT"
+        "BUY" if composite_exact >= buy_threshold else "STAY_OUT"
     )
     reason = (
-        f"Composite score {composite_exact:+.4f} >= buy threshold {BUY_THRESHOLD:+.2f}; signal BUY."
+        f"Composite score {composite_exact:+.4f} >= buy threshold {buy_threshold:+.2f}; signal BUY."
         if signal == "BUY"
-        else f"Composite score {composite_exact:+.4f} < buy threshold {BUY_THRESHOLD:+.2f}; stay out."
+        else f"Composite score {composite_exact:+.4f} < buy threshold {buy_threshold:+.2f}; stay out."
     )
 
     return DailyScoreExplanation(
@@ -284,7 +336,7 @@ def compute_s3_daily_score(
         as_of_date=cutoff,
         eligible=True,
         composite_score=composite_display,
-        buy_threshold=BUY_THRESHOLD,
+        buy_threshold=buy_threshold,
         signal=signal,
         reason=reason,
         factors=factors,

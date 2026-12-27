@@ -1,0 +1,224 @@
+{
+  "adverse_cases_count": 0,
+  "aligned_sessions": 747,
+  "candidate_10bps": {
+    "avg_exposure": 0.149514,
+    "benchmark_return": 0.486173,
+    "buy_fills": 87,
+    "cash_reconciled": true,
+    "excess_return": -0.405334,
+    "fee_rate": 0.001,
+    "label": "Flagship (1d score change, 10bps)",
+    "max_drawdown": 0.056773,
+    "realized_sales": 87,
+    "sharpe_ratio": 0.7471,
+    "tie_break": "one_day_score_change",
+    "total_costs_inr": 1747.18,
+    "total_fills": 174,
+    "total_return": 0.080839,
+    "win_rate": 0.4713
+  },
+  "candidate_20bps": {
+    "avg_exposure": 0.150429,
+    "benchmark_return": 0.486173,
+    "buy_fills": 87,
+    "cash_reconciled": true,
+    "excess_return": -0.422415,
+    "fee_rate": 0.002,
+    "label": "Flagship (1d score change, 20bps)",
+    "max_drawdown": 0.061468,
+    "realized_sales": 87,
+    "sharpe_ratio": 0.5941,
+    "tie_break": "one_day_score_change",
+    "total_costs_inr": 3482.84,
+    "total_fills": 174,
+    "total_return": 0.063758,
+    "win_rate": 0.4713
+  },
+  "changed_decision_count": 0,
+  "changed_decisions": [],
+  "checksum": "86738df8a0db25cc14b4703db046c714824bcf7267ada90af1031ef08bb02e73",
+  "control_10bps": {
+    "avg_exposure": 0.149514,
+    "benchmark_return": 0.486173,
+    "buy_fills": 87,
+    "cash_reconciled": true,
+    "excess_return": -0.405334,
+    "fee_rate": 0.001,
+    "label": "E1 Control (alphabetical, 10bps)",
+    "max_drawdown": 0.056773,
+    "realized_sales": 87,
+    "sharpe_ratio": 0.7471,
+    "tie_break": "alphabetical",
+    "total_costs_inr": 1747.18,
+    "total_fills": 174,
+    "total_return": 0.080839,
+    "win_rate": 0.4713
+  },
+  "control_20bps": {
+    "avg_exposure": 0.150429,
+    "benchmark_return": 0.486173,
+    "buy_fills": 87,
+    "cash_reconciled": true,
+    "excess_return": -0.422415,
+    "fee_rate": 0.002,
+    "label": "E1 Control (alphabetical, 20bps)",
+    "max_drawdown": 0.061468,
+    "realized_sales": 87,
+    "sharpe_ratio": 0.5941,
+    "tie_break": "alphabetical",
+    "total_costs_inr": 3482.84,
+    "total_fills": 174,
+    "total_return": 0.063758,
+    "win_rate": 0.4713
+  },
+  "cost_delta_10bps_inr": 0.0,
+  "created_at_utc": "2026-12-27T23:05:09+00:00",
+  "drawdown_delta_10bps": 0.0,
+  "end_date": "2022-12-30",
+  "explanation_30s": "On this development slice, the one-day score-change tie-break produced ZERO changed BUY decisions relative to E1's alphabetical tie-break. Because both portfolios executed identical trades, costs, and exposure, there is no basis to promote the added rule. Keep E1's simpler alphabetical control and treat this as inconclusive.",
+  "exposure_delta_10bps": 0.0,
+  "exposure_matched": true,
+  "hypothesis": {
+    "hypothesis_id": "H-FLAG-01",
+    "identified_weakness": "E1's alphabetical tie-break discards short-term score trajectory at the funding boundary: a stock whose composite score just improved receives no priority over a deteriorating peer with the same snapshot score. Conversely, prioritizing one-day jumps may chase transient noise and raise drawdown during whipsaws.",
+    "isolated_change": "When two or more eligible BUY candidates share the exact same S3 composite score, rank by descending 1-day composite score change (score_t - score_{t-1}) before falling back to alphabetical symbol order. All five factors, entry/exit thresholds, stops, expiry and sizing rules remain identical.",
+    "matched_control": "e1-base-t60 (alphabetical tie-break on identical dates, capital, risk limits and fees)",
+    "prior_art": [
+      {
+        "authors_or_source": "Lo, Mamaysky & Wang (2000)",
+        "citation_id": "PA-01",
+        "relevance": "Motivates conditional return tests on algorithmic sequences rather than assuming visual patterns work.",
+        "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+        "url": "https://www.nber.org/papers/w7613"
+      },
+      {
+        "authors_or_source": "Bennett, Cucuringu & Reinert (2022)",
+        "citation_id": "PA-02",
+        "relevance": "Prior art for the rejected directed lead-lag peer hypothesis (#2).",
+        "title": "Lead-lag detection and network clustering for multivariate time series with an application to the US equity market",
+        "url": "https://arxiv.org/abs/2201.08283"
+      },
+      {
+        "authors_or_source": "Novy-Marx & Velikov (2016)",
+        "citation_id": "PA-03",
+        "relevance": "Motivates separate buy/hold thresholds and cost-aware switching checks (#3).",
+        "title": "A Taxonomy of Anomalies and Their Trading Costs",
+        "url": "https://mysimon.rochester.edu/novy-marx/research/ToAatTC.pdf"
+      },
+      {
+        "authors_or_source": "STRATIUM Internal Probe (signal_probe.py)",
+        "citation_id": "PA-04",
+        "relevance": "87 of 379 BUY days changed under single-day neutralization; 29 of 124 score>=+3 days dropped below +2.",
+        "title": "10-session perturbation stability probe on 2020-2025 baseline prices",
+        "url": "https://github.com/VishaaliS/STRATIUM/blob/main/signal_probe.py"
+      }
+    ],
+    "prior_evidence": [
+      {
+        "double_cost_net": "-1.70% vs +8.11%",
+        "key_finding": "Halted 188 sessions in 2022; 95% Sharpe CI [-0.471, +0.259]; -20.5 bps/switch vs alphabetical.",
+        "linked_net": "23.29% vs 28.01% E1",
+        "max_drawdown": "12.62% vs 11.96%",
+        "prior_verdict": "DO_NOT_PROMOTE",
+        "sharpe": "0.571 vs 0.670",
+        "source_path": "trajectory/README.md",
+        "study": "Ordered 5-vote path matching"
+      },
+      {
+        "double_cost_net": "11.51% vs 8.11%",
+        "key_finding": "Strongest simple control; merits isolated E1 replication but had slightly worse drawdown (12.31% vs 11.96%).",
+        "linked_net": "35.98% vs 28.01% E1",
+        "max_drawdown": "12.31% vs 11.96%",
+        "prior_verdict": "EXPLORATORY_CONTROL",
+        "sharpe": "0.789 vs 0.670",
+        "source_path": "trajectory/README.md",
+        "study": "One-day score change (control)"
+      },
+      {
+        "double_cost_net": "-3.34% vs +8.11%",
+        "key_finding": "Trailed both benchmarks despite 592 changed entry dates; 95% Sharpe CI [-1.02, +0.53].",
+        "linked_net": "15.86% vs 28.01% E1",
+        "max_drawdown": "13.38% vs 11.96%",
+        "prior_verdict": "DO_NOT_PROMOTE",
+        "sharpe": "0.419 vs 0.670",
+        "source_path": "trajectory/leadlag/README.md",
+        "study": "Market lead-lag networks (F4)"
+      },
+      {
+        "double_cost_net": "-3.32% (hist)",
+        "key_finding": "99 of 199 randomized peer trials beat or matched real Sharpe (p=0.500, median 0.468).",
+        "linked_net": "18.74% (hist) vs 43.54% (fixed)",
+        "max_drawdown": "11.57% (hist)",
+        "prior_verdict": "DO_NOT_PROMOTE",
+        "sharpe": "0.471 (hist) vs 0.932 (fixed)",
+        "source_path": "trajectory/stress/README.md",
+        "study": "Reverse lead-lag stress test (126d)"
+      },
+      {
+        "double_cost_net": "-8.33% vs -10.47%",
+        "key_finding": "186 switches averaged -1.79 bps after incremental costs (only 85/186 won).",
+        "linked_net": "6.14% vs 7.52% E1",
+        "max_drawdown": "14.87% vs 12.82%",
+        "prior_verdict": "DO_NOT_PROMOTE",
+        "sharpe": "0.198 vs 0.237",
+        "source_path": "trajectory/switching/README.md",
+        "study": "Opportunity-cost switching"
+      },
+      {
+        "double_cost_net": "N/A",
+        "key_finding": "87/379 BUY days flipped on single-day neutralization; retained as separate benchmark diagnostic.",
+        "linked_net": "Signals only (no PnL)",
+        "max_drawdown": "N/A",
+        "prior_verdict": "SIGNAL_PROBE",
+        "sharpe": "N/A",
+        "source_path": "INNOVATIONS.md",
+        "study": "10-day stability probe"
+      }
+    ],
+    "promotion_criteria": [
+      "Feasibility floor: >= 30 changed decision dates across 3 chronological windows (>= 5 per window) for final promotion.",
+      "Positive pooled net return and annualized Sharpe improvement over E1 control at 10 bps/side.",
+      "Pooled max drawdown no worse than E1 control.",
+      "Positive net return advantage over E1 control at double modeled costs (20 bps/side).",
+      "Comparable realized exposure (|avg_exposure delta| <= 5.0 percentage points)."
+    ],
+    "rejection_criteria": [
+      "Negative net return delta or negative Sharpe delta vs E1 at 10 bps/side with sufficient changed decisions.",
+      "Worse max drawdown or negative net advantage at double modeled costs (20 bps/side).",
+      "Prior ordered-matching, lead-lag, and switching results all failed these screens and remain rejected."
+    ],
+    "selected_candidate": "e1-flagship-1d-tiebreak (descending 1-day composite score change on tied BUYs)",
+    "title": "One-Day Score-Change Boundary Tie-Break vs E1 Alphabetical Control",
+    "why_ordered_matching_cannot_promote": [
+      "Ordered 5-vote path matching lost to E1 on Sharpe in 2 of 3 windows (2021-22: 7.63% vs 9.48%; 2023-24: 3.40% vs 6.42%) and pooled (0.571 vs 0.670).",
+      "It triggered the 10% window drawdown halt on 2022-03-31 (188 halted sessions); E1 never halted at 10 bps/side.",
+      "At double modeled costs (20 bps/side), linked net fell to -1.70% vs +8.11% for E1.",
+      "Paired 20-session block-bootstrap 95% CI for Sharpe delta vs E1 was [-0.471, +0.259], spanning zero.",
+      "On 93 changed boundary ties, added names beat displaced names only 41 times and averaged -20.5 bps less per switch date."
+    ]
+  },
+  "notes": [
+    "Historical simulation on permitted DEVELOPMENT window only (no 2023-2026 access).",
+    "Ordered 5-vote path matching remains rejected per trajectory/README.md.",
+    "Prior one-day score-change advantage in trajectory/README.md was exploratory."
+  ],
+  "partition": "DEVELOPMENT",
+  "return_delta_10bps": 0.0,
+  "return_delta_20bps": 0.0,
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "sharpe_delta_10bps": 0.0,
+  "start_date": "2020-01-01",
+  "starting_cash_inr": 100000.0,
+  "study_id": "str-009-h-flag-01-one-day-tiebreak",
+  "symbols": [
+    "HDFCBANK",
+    "ICICIBANK",
+    "INFY",
+    "RELIANCE",
+    "TCS"
+  ],
+  "universe_id": "NIFTY50-DEV-2022-12-30",
+  "verdict": "INCONCLUSIVE"
+}

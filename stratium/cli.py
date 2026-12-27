@@ -28,6 +28,30 @@ from stratium.portfolio import (
     replay_fixed_universe,
     scan_session,
 )
+from stratium.reporting import (
+    DEFAULT_ABLATIONS_DIR,
+    build_ablation_fixture_report,
+    build_e0_e1_report,
+    build_performance_fixture_report,
+    export_report_csv,
+    list_ablation_trials,
+    load_ablation_report,
+    run_factor_ablation,
+    save_ablation_report,
+)
+from stratium.research import (
+    DEFAULT_FLAGSHIP_DIR,
+    DEFAULT_LAB_DIR,
+    build_flagship_success_fixture,
+    build_flagship_zero_change_fixture,
+    build_lab_comparison_fixture,
+    evaluate_flagship_hypothesis,
+    list_allowed_configs,
+    list_cached_comparisons,
+    run_controlled_comparison,
+    save_comparison_report,
+    save_flagship_report,
+)
 from stratium.simulation import (
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
@@ -191,6 +215,78 @@ def build_parser() -> argparse.ArgumentParser:
     pf_rep.add_argument("--symbols", default="", help="Comma-separated subset of symbols (optional).")
     pf_rep.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
     pf_rep.add_argument("--json", action="store_true", dest="as_json")
+
+    rep_p = sub.add_parser("report", help="Compare E1 portfolio against E0 NIFTY50.")
+    rep_sub = rep_p.add_subparsers(dest="report_command", required=True)
+    rep_fx = rep_sub.add_parser("fixture", help="Show the STR-006 complete/no-trade/9pct-DD fixture.")
+    rep_fx.add_argument("--json", action="store_true", dest="as_json")
+    rep_fx.add_argument("--csv", action="store_true", dest="as_csv")
+
+    rep_cmp = rep_sub.add_parser("e0e1", help="Compare E1 portfolio against E0 NIFTY50 (>= 2 years).")
+    rep_cmp.add_argument("--start", default="2020-01-01")
+    rep_cmp.add_argument("--end", default="2022-12-30")
+    rep_cmp.add_argument("--symbols", default="INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK")
+    rep_cmp.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    rep_cmp.add_argument("--json", action="store_true", dest="as_json")
+    rep_cmp.add_argument("--csv", action="store_true", dest="as_csv")
+
+    abl_p = sub.add_parser("ablation", help="Run or inspect five-factor leave-one-out ablation reports.")
+    abl_sub = abl_p.add_subparsers(dest="ablation_command", required=True)
+
+    abl_fx = abl_sub.add_parser("fixture", help="Show the STR-007 deterministic ablation fixture.")
+    abl_fx.add_argument("--after-threshold", type=float, default=0.70)
+    abl_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    abl_run = abl_sub.add_parser("run", help="Run all 5 renormalized removals offline and persist trial.")
+    abl_run.add_argument("--start", default="2020-01-01")
+    abl_run.add_argument("--end", default="2022-12-30")
+    abl_run.add_argument("--symbols", default="INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK")
+    abl_run.add_argument("--threshold", type=float, default=0.60)
+    abl_run.add_argument("--after-threshold", type=float, default=0.70)
+    abl_run.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    abl_run.add_argument("--ablations-dir", type=Path, default=DEFAULT_ABLATIONS_DIR)
+    abl_run.add_argument("--json", action="store_true", dest="as_json")
+
+    abl_show = abl_sub.add_parser("show", help="Show a persisted offline ablation report.")
+    abl_show.add_argument("--trial-id", default=None)
+    abl_show.add_argument("--ablations-dir", type=Path, default=DEFAULT_ABLATIONS_DIR)
+    abl_show.add_argument("--json", action="store_true", dest="as_json")
+
+    abl_list = abl_sub.add_parser("list", help="List every retained ablation trial.")
+    abl_list.add_argument("--ablations-dir", type=Path, default=DEFAULT_ABLATIONS_DIR)
+    abl_list.add_argument("--json", action="store_true", dest="as_json")
+
+    lab_p = sub.add_parser("lab", help="Compare controlled allowlisted runs in the Research Lab.")
+    lab_sub = lab_p.add_subparsers(dest="lab_command", required=True)
+    lab_cfgs = lab_sub.add_parser("configs", help="List allowlisted Research Lab configurations.")
+    lab_cfgs.add_argument("--json", action="store_true", dest="as_json")
+
+    lab_fx = lab_sub.add_parser("fixture", help="Show deterministic STR-008 paired comparison fixture.")
+    lab_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    lab_cmp = lab_sub.add_parser("compare", help="Compare two allowlisted configs against simple controls.")
+    lab_cmp.add_argument("--a", default="e1-base-t60", dest="config_a")
+    lab_cmp.add_argument("--b", default="e1-strict-t70", dest="config_b")
+    lab_cmp.add_argument("--start", default="2020-01-01")
+    lab_cmp.add_argument("--end", default="2022-12-30")
+    lab_cmp.add_argument("--symbols", default="INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK")
+    lab_cmp.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    lab_cmp.add_argument("--lab-dir", type=Path, default=DEFAULT_LAB_DIR)
+    lab_cmp.add_argument("--json", action="store_true", dest="as_json")
+
+    lab_list = lab_sub.add_parser("list", help="List cached Research Lab comparisons.")
+    lab_list.add_argument("--lab-dir", type=Path, default=DEFAULT_LAB_DIR)
+    lab_list.add_argument("--json", action="store_true", dest="as_json")
+
+    lab_flag = lab_sub.add_parser("flagship", help="Evaluate preregistered STR-009 flagship hypothesis vs E1.")
+    lab_flag.add_argument("--fixture", action="store_true", help="Show deterministic STR-009 success fixture.")
+    lab_flag.add_argument("--zero-change", action="store_true", help="Show deterministic zero-change fixture.")
+    lab_flag.add_argument("--start", default="2020-01-01")
+    lab_flag.add_argument("--end", default="2022-12-30")
+    lab_flag.add_argument("--symbols", default="INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK")
+    lab_flag.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    lab_flag.add_argument("--flagship-dir", type=Path, default=DEFAULT_FLAGSHIP_DIR)
+    lab_flag.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -464,6 +560,187 @@ def main(argv: list[str] | None = None) -> int:
                         f"max_dd={res.max_drawdown:.2%} reconciled={res.cash_reconciled}"
                     )
                 return 0
+
+        if args.command == "report":
+            if args.report_command == "fixture":
+                report = build_performance_fixture_report()
+            else:
+                sym_list = [s.strip().upper() for s in args.symbols.split(",") if s.strip()] or None
+                snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                    WARMUP_START, args.end, raw_dir=args.raw_dir, symbols=sym_list
+                )
+                replay = replay_fixed_universe(
+                    uni_bars,
+                    bench_bars,
+                    start_date=args.start,
+                    end_date=args.end,
+                    universe_id=snapshot.universe_id,
+                    missing_symbols=snapshot.missing_symbols,
+                )
+                report = build_e0_e1_report(
+                    replay, bench_bars, require_two_years=True
+                )
+
+            if args.as_csv:
+                print(export_report_csv(report), end="")
+            elif args.as_json:
+                print(json.dumps(report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                dd = report.drawdown_episode
+                print(
+                    f"REPORT {report.report_name} ({report.start_date} -> {report.end_date}) | "
+                    f"E1={report.e1_total_return:+.2%} E0={report.e0_total_return:+.2%} "
+                    f"excess={report.excess_total_return:+.2%} max_dd={dd.max_drawdown:.2%} "
+                    f"recovered={dd.recovered} costs=INR {report.total_costs_inr:,.2f}"
+                )
+            return 0
+
+        if args.command == "ablation":
+            if args.ablation_command == "fixture":
+                report = build_ablation_fixture_report(after_threshold=args.after_threshold)
+            elif args.ablation_command == "run":
+                sym_list = [s.strip().upper() for s in args.symbols.split(",") if s.strip()] or None
+                snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                    WARMUP_START, args.end, raw_dir=args.raw_dir, symbols=sym_list
+                )
+                report = run_factor_ablation(
+                    uni_bars,
+                    bench_bars,
+                    start_date=args.start,
+                    end_date=args.end,
+                    universe_id=snapshot.universe_id,
+                    buy_threshold=args.threshold,
+                    after_threshold=args.after_threshold,
+                )
+                save_ablation_report(report, base_dir=args.ablations_dir)
+            elif args.ablation_command == "show":
+                report = load_ablation_report(
+                    trial_id=args.trial_id, base_dir=args.ablations_dir
+                )
+            else:
+                trials = list_ablation_trials(base_dir=args.ablations_dir)
+                if args.as_json:
+                    print(json.dumps(trials, indent=2, sort_keys=True))
+                elif not trials:
+                    print("No retained ablation trials found. Run `stratium ablation run` first.")
+                else:
+                    for t in trials:
+                        print(
+                            f"{t['trial_id']}\t{t['start_date']}->{t['end_date']}\t"
+                            f"thr={t['buy_threshold']:.2f}\tret={t['baseline_return']:+.2%}\t"
+                            f"sha={t['checksum']}"
+                        )
+                return 0
+
+            if args.as_json:
+                print(json.dumps(report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                b = report.baseline
+                print(
+                    f"ABLATION {report.trial_id} ({report.start_date} -> {report.end_date}) | "
+                    f"baseline={b.total_return:+.2%} fills={b.total_fills} "
+                    f"max_dd={b.max_drawdown:.2%} offline={report.offline_ready}"
+                )
+                for v in report.variants:
+                    ret_s = f"{v.total_return:+.2%}" if v.total_return is not None else "FAILED"
+                    print(
+                        f"  [{v.outcome:<9}] {v.label:<34} ret={ret_s:<8} fills={v.total_fills:<4} "
+                        f"delta_fills={v.delta_fills_vs_baseline:+d}"
+                    )
+                if report.threshold_comparison:
+                    tc = report.threshold_comparison
+                    print(
+                        f"  THRESHOLD {tc.before_threshold:.2f} -> {tc.after_threshold:.2f}: "
+                        f"ret {tc.before_return:+.2%} -> {tc.after_return:+.2%} | "
+                        f"fills {tc.before_fills} -> {tc.after_fills}"
+                    )
+            return 0
+
+        if args.command == "lab":
+            if args.lab_command == "configs":
+                cfgs = list_allowed_configs()
+                if args.as_json:
+                    print(json.dumps([c.model_dump(mode="json") for c in cfgs], indent=2, sort_keys=True))
+                else:
+                    for c in cfgs:
+                        print(f"{c.config_id:<16} {c.label} | {c.description}")
+                return 0
+            if args.lab_command == "list":
+                rows = list_cached_comparisons(base_dir=args.lab_dir)
+                if args.as_json:
+                    print(json.dumps(rows, indent=2, sort_keys=True))
+                elif not rows:
+                    print("No cached Research Lab comparisons found.")
+                else:
+                    for r in rows:
+                        print(
+                            f"{r['pair_id']}\t{r['config_a']} vs {r['config_b']}\t"
+                            f"{r['return_a']:+.2%} vs {r['return_b']:+.2%}\tsha={r['checksum']}"
+                        )
+                return 0
+            if args.lab_command == "flagship":
+                if args.zero_change:
+                    f_report = build_flagship_zero_change_fixture()
+                elif args.fixture:
+                    f_report = build_flagship_success_fixture()
+                else:
+                    sym_list = [s.strip().upper() for s in args.symbols.split(",") if s.strip()] or None
+                    snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                        WARMUP_START, args.end, raw_dir=args.raw_dir, symbols=sym_list
+                    )
+                    f_report = evaluate_flagship_hypothesis(
+                        uni_bars,
+                        bench_bars,
+                        start_date=args.start,
+                        end_date=args.end,
+                        universe_id=snapshot.universe_id,
+                    )
+                    save_flagship_report(f_report, base_dir=args.flagship_dir)
+                if args.as_json:
+                    print(json.dumps(f_report.model_dump(mode="json"), indent=2, sort_keys=True))
+                else:
+                    print(
+                        f"FLAGSHIP {f_report.study_id} | verdict={f_report.verdict} | "
+                        f"changed={f_report.changed_decision_count} adverse={f_report.adverse_cases_count} | "
+                        f"10bps={f_report.return_delta_10bps:+.2%} | 20bps={f_report.return_delta_20bps:+.2%} | "
+                        f"exp_delta={f_report.exposure_delta_10bps:+.2%}"
+                    )
+                    print(f"  30s: {f_report.explanation_30s}")
+                return 0
+            if args.lab_command == "fixture":
+                report = build_lab_comparison_fixture()
+            else:
+                sym_list = [s.strip().upper() for s in args.symbols.split(",") if s.strip()] or None
+                snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                    WARMUP_START, args.end, raw_dir=args.raw_dir, symbols=sym_list
+                )
+                report = run_controlled_comparison(
+                    args.config_a,
+                    args.config_b,
+                    uni_bars,
+                    bench_bars,
+                    start_date=args.start,
+                    end_date=args.end,
+                    universe_id=snapshot.universe_id,
+                )
+                save_comparison_report(report, base_dir=args.lab_dir)
+
+            if args.as_json:
+                print(json.dumps(report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"LAB {report.pair_id} ({report.start_date} -> {report.end_date}) | "
+                    f"A={report.run_a.config.config_id} ({report.run_a.total_return:+.2%}, "
+                    f"dd={report.run_a.max_drawdown:.2%}, exp={report.run_a.avg_exposure:.1%}, "
+                    f"cost=INR {report.run_a.total_costs_inr:,.2f}) vs "
+                    f"B={report.run_b.config.config_id} ({report.run_b.total_return:+.2%}, "
+                    f"dd={report.run_b.max_drawdown:.2%}, exp={report.run_b.avg_exposure:.1%}, "
+                    f"cost=INR {report.run_b.total_costs_inr:,.2f})"
+                )
+                for ctrl in report.controls:
+                    tag = "RETRO/NON-EXEC" if ctrl.retrospective else "EXEC"
+                    print(f"  [{tag:<14}] {ctrl.label:<42} ret={ctrl.total_return:+.2%} dd={ctrl.max_drawdown:.2%}")
+            return 0
 
     except StratiumError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

@@ -330,3 +330,331 @@ export interface PortfolioFixtureResponse {
   survivorship_warning: string;
   allocations: AllocationDecision[];
 }
+
+export interface DrawdownEpisode {
+  peak_date: string;
+  peak_equity_inr: number;
+  trough_date: string;
+  trough_equity_inr: number;
+  recovery_date: string | null;
+  max_drawdown: number;
+  recovered: boolean;
+}
+
+export interface MonthlyPerformanceRow {
+  year_month: string;
+  sessions: number;
+  is_complete_month: boolean;
+  start_equity_inr: number;
+  end_equity_inr: number;
+  net_pnl_inr: number;
+  strategy_return: number;
+  benchmark_return: number;
+  excess_return: number;
+  target_return: number;
+  target_hit: boolean;
+  buy_fills: number;
+  realized_sales: number;
+  costs_inr: number;
+}
+
+export interface AnnualPerformanceRow {
+  year: number;
+  months_count: number;
+  complete_months: number;
+  strategy_return: number;
+  benchmark_return: number;
+  excess_return: number;
+  target_hits: number;
+  realized_sales: number;
+  costs_inr: number;
+  max_drawdown: number;
+}
+
+export interface E0E1ComparisonReport {
+  schema_version: string;
+  report_name: string;
+  universe_id: string;
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  meets_two_year_minimum: boolean;
+  starting_cash_inr: number;
+  e1_ending_equity_inr: number;
+  e0_ending_equity_inr: number;
+  e1_total_return: number;
+  e0_total_return: number;
+  excess_total_return: number;
+  total_costs_inr: number;
+  total_fills: number;
+  realized_sales: number;
+  win_rate: number | null;
+  profit_factor: number | null;
+  sharpe_ratio: number | null;
+  target_return_monthly: number;
+  target_hits: number;
+  total_months: number;
+  cash_reconciled: boolean;
+  benchmark_dates_aligned: boolean;
+  drawdown_episode: DrawdownEpisode;
+  monthly_rows: MonthlyPerformanceRow[];
+  annual_rows: AnnualPerformanceRow[];
+}
+
+export interface FactorAblationVariant {
+  variant_id: string;
+  label: string;
+  excluded_factor: string | null;
+  rationale: string;
+  weights: Record<string, number>;
+  buy_threshold: number;
+  total_return: number | null;
+  benchmark_return: number | null;
+  excess_return: number | null;
+  delta_return_vs_baseline: number | null;
+  max_drawdown: number | null;
+  delta_drawdown_vs_baseline: number | null;
+  total_fills: number;
+  realized_sales: number;
+  delta_fills_vs_baseline: number;
+  total_costs_inr: number;
+  win_rate: number | null;
+  profit_factor: number | null;
+  sharpe_ratio: number | null;
+  cash_reconciled: boolean;
+  outcome: "BASELINE" | "STRONGER" | "WEAKER" | "UNCHANGED" | "FAILED";
+  error_detail: string | null;
+  explanation: string;
+}
+
+export interface ThresholdComparison {
+  before_threshold: number;
+  after_threshold: number;
+  before_return: number;
+  after_return: number;
+  delta_return: number;
+  before_fills: number;
+  after_fills: number;
+  delta_fills: number;
+  before_max_drawdown: number;
+  after_max_drawdown: number;
+  before_costs_inr: number;
+  after_costs_inr: number;
+  explanation: string;
+}
+
+export interface EvidenceTraceItem {
+  trace_id: string;
+  symbol: string;
+  signal_date: string;
+  execution_date: string | null;
+  outcome: "LOSING_TRADE" | "WINNING_TRADE" | "SKIPPED_VETO";
+  composite_score: number | null;
+  buy_threshold: number;
+  pnl_inr: number | null;
+  evidence_summary: string;
+  vote_breakdown: Record<string, number>;
+}
+
+export interface AblationReport {
+  schema_version: string;
+  trial_id: string;
+  created_at_utc: string;
+  report_name: string;
+  universe_id: string;
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  buy_threshold: number;
+  offline_ready: boolean;
+  requires_api_key: boolean;
+  checksum: string;
+  baseline: FactorAblationVariant;
+  variants: FactorAblationVariant[];
+  threshold_comparison: ThresholdComparison | null;
+  evidence_traces: EvidenceTraceItem[];
+  notes: string[];
+}
+
+export interface ExperimentConfig {
+  config_id: string;
+  config_version: string;
+  label: string;
+  description: string;
+  buy_threshold: number;
+  fee_rate: number;
+  max_stock_weight: number;
+  max_hold_sessions: number;
+  stop_distance_pct: number;
+  starting_cash_inr: number;
+  seed: number;
+}
+
+export interface ExperimentRunRecord {
+  schema_version: string;
+  run_id: string;
+  config: ExperimentConfig;
+  partition: string;
+  universe_id: string;
+  symbols: string[];
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  source_revision: string;
+  data_checksum: string;
+  artifact_checksum: string;
+  status: "SUCCEEDED" | "FAILED";
+  error_detail: string | null;
+  total_return: number;
+  benchmark_return: number;
+  excess_return: number;
+  max_drawdown: number;
+  turnover: number;
+  avg_exposure: number;
+  total_costs_inr: number;
+  total_fills: number;
+  realized_sales: number;
+  win_rate: number | null;
+  profit_factor: number | null;
+  sharpe_ratio: number | null;
+  cash_reconciled: boolean;
+}
+
+export interface ControlResult {
+  control_id: string;
+  label: string;
+  kind: string;
+  retrospective: boolean;
+  executable: boolean;
+  warning: string | null;
+  total_return: number;
+  max_drawdown: number;
+  avg_exposure: number;
+  total_costs_inr: number;
+  excess_vs_e1_a: number;
+}
+
+export interface ConfigDiffItem {
+  field: string;
+  value_a: number | string;
+  value_b: number | string;
+}
+
+export interface PairedComparisonReport {
+  schema_version: string;
+  pair_id: string;
+  created_at_utc: string;
+  universe_id: string;
+  partition: string;
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  starting_cash_inr: number;
+  seed: number;
+  checksum: string;
+  run_a: ExperimentRunRecord;
+  run_b: ExperimentRunRecord;
+  config_diff: ConfigDiffItem[];
+  metric_deltas: Record<string, number | null>;
+  controls: ControlResult[];
+  notes: string[];
+}
+
+export interface PriorArtCitation {
+  citation_id: string;
+  authors_or_source: string;
+  title: string;
+  url: string;
+  relevance: string;
+}
+
+export interface PriorEvidenceRow {
+  study: string;
+  source_path: string;
+  linked_net: string;
+  sharpe: string;
+  max_drawdown: string;
+  double_cost_net: string;
+  prior_verdict: "DO_NOT_PROMOTE" | "EXPLORATORY_CONTROL" | "SIGNAL_PROBE";
+  key_finding: string;
+}
+
+export interface FlagshipHypothesis {
+  hypothesis_id: string;
+  title: string;
+  selected_candidate: string;
+  matched_control: string;
+  isolated_change: string;
+  identified_weakness: string;
+  why_ordered_matching_cannot_promote: string[];
+  promotion_criteria: string[];
+  rejection_criteria: string[];
+  prior_art: PriorArtCitation[];
+  prior_evidence: PriorEvidenceRow[];
+}
+
+export interface FlagshipRunSummary {
+  label: string;
+  tie_break: "alphabetical" | "one_day_score_change";
+  fee_rate: number;
+  total_return: number;
+  benchmark_return: number;
+  excess_return: number;
+  max_drawdown: number;
+  avg_exposure: number;
+  sharpe_ratio: number | null;
+  total_costs_inr: number;
+  total_fills: number;
+  buy_fills: number;
+  realized_sales: number;
+  win_rate: number | null;
+  cash_reconciled: boolean;
+}
+
+export interface ChangedDecisionTrace {
+  execution_date: string;
+  signal_date: string;
+  control_symbols: string[];
+  candidate_symbols: string[];
+  added_symbol: string | null;
+  removed_symbol: string | null;
+  candidate_entry_price_inr: number | null;
+  candidate_realized_pnl_inr: number | null;
+  control_realized_pnl_inr: number | null;
+  net_diff_inr: number | null;
+  adverse_case: boolean;
+  note: string;
+}
+
+export interface FlagshipDecisionReport {
+  schema_version: string;
+  study_id: string;
+  created_at_utc: string;
+  partition: string;
+  universe_id: string;
+  symbols: string[];
+  start_date: string;
+  end_date: string;
+  aligned_sessions: number;
+  starting_cash_inr: number;
+  seed: number;
+  checksum: string;
+  hypothesis: FlagshipHypothesis;
+  control_10bps: FlagshipRunSummary;
+  candidate_10bps: FlagshipRunSummary;
+  control_20bps: FlagshipRunSummary;
+  candidate_20bps: FlagshipRunSummary;
+  return_delta_10bps: number;
+  sharpe_delta_10bps: number | null;
+  drawdown_delta_10bps: number;
+  exposure_delta_10bps: number;
+  return_delta_20bps: number;
+  cost_delta_10bps_inr: number;
+  changed_decision_count: number;
+  adverse_cases_count: number;
+  exposure_matched: boolean;
+  changed_decisions: ChangedDecisionTrace[];
+  verdict: "PROMOTE" | "REJECT" | "INCONCLUSIVE";
+  explanation_30s: string;
+  notes: string[];
+}

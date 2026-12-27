@@ -78,3 +78,13 @@ def test_cli_data_commands_and_boundary_rejection(tmp_path: Path) -> None:
     sealed_pf = _run_cli(tmp_path, "portfolio", "scan", "--date", "2023-01-05")
     assert sealed_pf.returncode == 2
     assert "VALIDATION" in sealed_pf.stderr
+
+    rep_fx = _run_cli(tmp_path, "report", "fixture", "--json")
+    assert rep_fx.returncode == 0
+    assert json.loads(rep_fx.stdout)["drawdown_episode"]["max_drawdown"] == 0.09
+
+    short_rep = _run_cli(
+        tmp_path, "report", "e0e1", "--start", "2022-01-03", "--end", "2022-12-30"
+    )
+    assert short_rep.returncode == 2
+    assert "2 years" in short_rep.stderr

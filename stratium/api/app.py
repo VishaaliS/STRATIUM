@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 
 from stratium import SCHEMA_VERSION, __version__
 from stratium.core.contracts import RunManifest, TradeReceipt
@@ -32,12 +33,42 @@ from stratium.portfolio import (
     replay_fixed_universe,
     scan_session,
 )
+from stratium.reporting import (
+    DEFAULT_ABLATIONS_DIR,
+    AblationReport,
+    build_ablation_fixture_report,
+    build_e0_e1_report,
+    build_performance_fixture_report,
+    export_report_csv,
+    list_ablation_trials,
+    load_ablation_report,
+    run_factor_ablation,
+    save_ablation_report,
+)
 from stratium.simulation import (
     PositionTimeline,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
     build_s5_round_trip_timeline,
     replay_single_stock,
+)
+from stratium.reporting.performance import E0E1ComparisonReport
+from stratium.research import (
+    DEFAULT_FLAGSHIP_DIR,
+    DEFAULT_LAB_DIR,
+    ExperimentConfig,
+    FlagshipDecisionReport,
+    PairedComparisonReport,
+    build_flagship_success_fixture,
+    build_flagship_zero_change_fixture,
+    build_lab_comparison_fixture,
+    evaluate_flagship_hypothesis,
+    list_allowed_configs,
+    list_cached_comparisons,
+    load_cached_comparison,
+    run_controlled_comparison,
+    save_comparison_report,
+    save_flagship_report,
 )
 from stratium.storage.store import DEFAULT_RUNS_DIR, RunStore
 
@@ -52,10 +83,18 @@ ALLOWED_ORIGINS = (
 def create_app(
     runs_dir: Path | str | None = None,
     cache_dir: Path | str | None = None,
+    ablations_dir: Path | str | None = None,
+    lab_dir: Path | str | None = None,
 ) -> FastAPI:
     resolved_dir = Path(runs_dir or os.environ.get("STRATIUM_RUNS_DIR", str(DEFAULT_RUNS_DIR)))
     resolved_cache_dir = Path(
         cache_dir or os.environ.get("STRATIUM_CACHE_DIR", str(DEFAULT_CACHE_DIR))
+    )
+    resolved_ablations_dir = Path(
+        ablations_dir or os.environ.get("STRATIUM_ABLATIONS_DIR", str(DEFAULT_ABLATIONS_DIR))
+    )
+    resolved_lab_dir = Path(
+        lab_dir or os.environ.get("STRATIUM_LAB_DIR", str(DEFAULT_LAB_DIR))
     )
     store = RunStore(resolved_dir)
 
@@ -245,6 +284,181 @@ def create_app(
             universe_id=snapshot.universe_id,
             missing_symbols=snapshot.missing_symbols,
         )
+
+    @service.get("/api/v1/reports/fixture", response_model=E0E1ComparisonReport)
+    def get_performance_fixture() -> E0E1ComparisonReport:
+        return build_performance_fixture_report()
+
+    @service.get("/api/v1/reports/e0e1", response_model=E0E1ComparisonReport)
+    def get_e0_e1_report(
+        start: str = "2020-01-01",
+        end: str = "2022-12-30",
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+    ) -> E0E1ComparisonReport:
+        sym_list = [s.strip().upper() for s in symbols.split(",") if s.strip()] or None
+        try:
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, end, symbols=sym_list
+            )
+            replay = replay_fixed_universe(
+                uni_bars,
+                bench_bars,
+                start_date=start,
+                end_date=end,
+                universe_id=snapshot.universe_id,
+                missing_symbols=snapshot.missing_symbols,
+            )
+            return build_e0_e1_report(replay, bench_bars, require_two_years=True)
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/reports/e0e1/export", response_class=PlainTextResponse)
+    def export_e0_e1_csv(
+        start: str = "2020-01-01",
+        end: str = "2022-12-30",
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+    ) -> PlainTextResponse:
+        report = get_e0_e1_report(start=start, end=end, symbols=symbols)
+        return PlainTextResponse(
+            content=export_report_csv(report),
+            media_type="text/csv",
+            headers={"Content-Disposition": "attachment; filename=stratium-e0-e1-monthly.csv"},
+        )
+
+    @service.get("/api/v1/reports/ablation/fixture", response_model=AblationReport)
+    def get_ablation_fixture(after_threshold: float = 0.70) -> AblationReport:
+        return build_ablation_fixture_report(after_threshold=after_threshold)
+
+    @service.get("/api/v1/reports/ablation/trials")
+    def get_ablation_trials() -> list[dict[str, object]]:
+        return list_ablation_trials(base_dir=resolved_ablations_dir)
+
+    @service.get("/api/v1/reports/ablation", response_model=AblationReport)
+    def get_ablation_report(
+        trial_id: str | None = None,
+        start: str = "2020-01-01",
+        end: str = "2022-12-30",
+        threshold: float = 0.60,
+        after_threshold: float = 0.70,
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+        recompute: bool = False,
+    ) -> AblationReport:
+        try:
+            if trial_id is not None:
+                return load_ablation_report(trial_id=trial_id, base_dir=resolved_ablations_dir)
+            if not recompute:
+                try:
+                    cached = load_ablation_report(base_dir=resolved_ablations_dir)
+                    if (
+                        abs(cached.buy_threshold - threshold) < 1e-6
+                        and cached.threshold_comparison is not None
+                        and abs(cached.threshold_comparison.after_threshold - after_threshold) < 1e-6
+                    ):
+                        return cached
+                except RunNotFoundError:
+                    pass
+            sym_list = [s.strip().upper() for s in symbols.split(",") if s.strip()] or None
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, end, symbols=sym_list
+            )
+            report = run_factor_ablation(
+                uni_bars,
+                bench_bars,
+                start_date=start,
+                end_date=end,
+                universe_id=snapshot.universe_id,
+                buy_threshold=threshold,
+                after_threshold=after_threshold,
+            )
+            save_ablation_report(report, base_dir=resolved_ablations_dir)
+            return report
+        except RunNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from None
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/lab/configs", response_model=list[ExperimentConfig])
+    def get_lab_configs() -> list[ExperimentConfig]:
+        return list_allowed_configs()
+
+    @service.get("/api/v1/lab/fixture", response_model=PairedComparisonReport)
+    def get_lab_fixture() -> PairedComparisonReport:
+        return build_lab_comparison_fixture()
+
+    @service.get("/api/v1/lab/comparisons")
+    def get_lab_comparisons() -> list[dict[str, object]]:
+        return list_cached_comparisons(base_dir=resolved_lab_dir)
+
+    @service.get("/api/v1/lab/flagship/fixture", response_model=FlagshipDecisionReport)
+    def get_flagship_fixture(mode: str = "changed") -> FlagshipDecisionReport:
+        if mode == "zero_change":
+            return build_flagship_zero_change_fixture()
+        return build_flagship_success_fixture()
+
+    @service.get("/api/v1/lab/flagship", response_model=FlagshipDecisionReport)
+    def get_flagship_report(
+        start: str = "2020-01-01",
+        end: str = "2022-12-30",
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+    ) -> FlagshipDecisionReport:
+        try:
+            sym_list = [s.strip().upper() for s in symbols.split(",") if s.strip()] or None
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, end, symbols=sym_list
+            )
+            report = evaluate_flagship_hypothesis(
+                uni_bars,
+                bench_bars,
+                start_date=start,
+                end_date=end,
+                universe_id=snapshot.universe_id,
+            )
+            save_flagship_report(report, base_dir=resolved_lab_dir / "flagship")
+            return report
+        except RunNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from None
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
+    def get_lab_compare(
+        config_a: str = "e1-base-t60",
+        config_b: str = "e1-strict-t70",
+        pair_id: str | None = None,
+        start: str = "2020-01-01",
+        end: str = "2022-12-30",
+        symbols: str = "INFY,TCS,RELIANCE,HDFCBANK,ICICIBANK",
+    ) -> PairedComparisonReport:
+        try:
+            if pair_id is not None:
+                return load_cached_comparison(pair_id, base_dir=resolved_lab_dir)
+            sym_list = [s.strip().upper() for s in symbols.split(",") if s.strip()] or None
+            snapshot, uni_bars, bench_bars = load_fixed_universe_bars(
+                WARMUP_START, end, symbols=sym_list
+            )
+            report = run_controlled_comparison(
+                config_a,
+                config_b,
+                uni_bars,
+                bench_bars,
+                start_date=start,
+                end_date=end,
+                universe_id=snapshot.universe_id,
+            )
+            save_comparison_report(report, base_dir=resolved_lab_dir)
+            return report
+        except RunNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from None
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
 
     return service
 

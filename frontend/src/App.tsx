@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, fetchReceipt, fetchRuns } from "./api";
+import { AblationPanel } from "./components/AblationPanel";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
 import { FactorLabPanel } from "./components/FactorLabPanel";
+import { PerformancePanel } from "./components/PerformancePanel";
 import { ReceiptView } from "./components/ReceiptView";
+import { ResearchLabPanel } from "./components/ResearchLabPanel";
 import { ScannerPanel } from "./components/ScannerPanel";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
@@ -152,6 +155,12 @@ export function App() {
           <TimelinePanel />
         ) : activeTab === "scanner" ? (
           <ScannerPanel />
+        ) : activeTab === "performance" ? (
+          <PerformancePanel />
+        ) : activeTab === "ablation" ? (
+          <AblationPanel />
+        ) : activeTab === "research" ? (
+          <ResearchLabPanel />
         ) : loadingRuns || loadingReceipt ? (
           <StatePanel
             kind="loading"

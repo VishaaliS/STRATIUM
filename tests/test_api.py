@@ -124,3 +124,15 @@ def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> No
 
     sealed_pf = client.get("/api/v1/portfolio/scan?as_of_date=2023-01-05")
     assert sealed_pf.status_code == 403
+
+    rep_fx = client.get("/api/v1/reports/fixture")
+    assert rep_fx.status_code == 200
+    assert rep_fx.json()["drawdown_episode"]["recovered"] is False
+
+    rep_csv = client.get("/api/v1/reports/e0e1/export?start=2020-01-01&end=2022-12-30")
+    assert rep_csv.status_code == 200
+    assert "text/csv" in rep_csv.headers["content-type"]
+    assert "year_month" in rep_csv.text
+
+    short_rep = client.get("/api/v1/reports/e0e1?start=2022-01-03&end=2022-12-30")
+    assert short_rep.status_code == 400
