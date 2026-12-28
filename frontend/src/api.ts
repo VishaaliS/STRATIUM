@@ -2,6 +2,8 @@ import type {
   AblationReport,
   AdaptationReplayReport,
   AllocationComparisonReport,
+  ChallengeDecisionReport,
+  CounterfactualPolicyMode,
   CoverageReport,
   ExecutionStressReport,
   ExitSizingComparisonReport,
@@ -10,6 +12,7 @@ import type {
   FactorSubstitutionReport,
   ForecastComparisonReport,
   LabelAuditReport,
+  MarketReplayReport,
   SizingAttribution,
   FlagshipDecisionReport,
   MembershipSensitivityReport,
@@ -451,6 +454,40 @@ export function fetchTargetAllocationFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<TargetAllocationReport>(
     `/api/v1/allocation-view/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchMarketReplayFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<MarketReplayReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<MarketReplayReport>(
+    `/api/v1/market-replay/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchCounterfactualFixture(
+  params: {
+    mode?: "success" | "failure";
+    sectorCapPct?: number;
+    policyMode?: CounterfactualPolicyMode;
+    buyThreshold?: number;
+    otherVetoActive?: boolean;
+  } = {},
+  signal?: AbortSignal
+): Promise<ChallengeDecisionReport> {
+  const query = new URLSearchParams({
+    mode: params.mode ?? "success",
+    sector_cap_pct: String(params.sectorCapPct ?? 35),
+    policy_mode: params.policyMode ?? "ALL_OR_NOTHING",
+    buy_threshold: String(params.buyThreshold ?? 0.6),
+    other_veto_active: String(params.otherVetoActive ?? false),
+  });
+  return requestJson<ChallengeDecisionReport>(
+    `/api/v1/counterfactual/fixture?${query.toString()}`,
     signal
   );
 }

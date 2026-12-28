@@ -62,6 +62,7 @@ from stratium.reporting import (
 from stratium.simulation import (
     ExecutionStressReport,
     ExitSizingComparisonReport,
+    MarketReplayReport,
     PortfolioRiskPolicy,
     PositionTimeline,
     RiskCentreReport,
@@ -69,6 +70,7 @@ from stratium.simulation import (
     build_execution_stress_success_fixture,
     build_exit_sizing_failure_fixture,
     build_exit_sizing_success_fixture,
+    build_market_replay_report,
     build_risk_halt_fixture,
     build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
@@ -83,6 +85,7 @@ from stratium.research import (
     DEFAULT_FLAGSHIP_DIR,
     DEFAULT_LAB_DIR,
     AdaptationReplayReport,
+    ChallengeDecisionReport,
     ExperimentConfig,
     ExternalSignalsReport,
     FactorSubstitutionReport,
@@ -94,6 +97,7 @@ from stratium.research import (
     assert_sealed_report_locked,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
+    build_challenge_decision_report,
     build_external_signals_failure_fixture,
     build_external_signals_success_fixture,
     build_flagship_success_fixture,
@@ -606,6 +610,35 @@ def create_app(
         if mode not in ("success", "failure"):
             raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
         return build_target_allocation_report(mode)  # type: ignore[arg-type]
+
+    @service.get("/api/v1/market-replay/fixture", response_model=MarketReplayReport)
+    def get_market_replay_fixture(mode: str = "success") -> MarketReplayReport:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        return build_market_replay_report(mode)  # type: ignore[arg-type]
+
+    @service.get("/api/v1/counterfactual/fixture", response_model=ChallengeDecisionReport)
+    def get_counterfactual_fixture(
+        mode: str = "success",
+        sector_cap_pct: float = 35.0,
+        policy_mode: str = "ALL_OR_NOTHING",
+        buy_threshold: float = 0.60,
+        other_veto_active: bool = False,
+    ) -> ChallengeDecisionReport:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        if policy_mode not in ("ALL_OR_NOTHING", "PARTIAL_CAP"):
+            raise HTTPException(status_code=400, detail=f"Unsupported policy_mode: {policy_mode!r}")
+        try:
+            return build_challenge_decision_report(
+                mode,  # type: ignore[arg-type]
+                sector_cap_pct=sector_cap_pct,
+                policy_mode=policy_mode,  # type: ignore[arg-type]
+                buy_threshold=buy_threshold,
+                other_veto_active=other_veto_active,
+            )
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
 
     @service.get("/api/v1/validation/sealed")
     def get_validation_sealed() -> dict[str, str]:

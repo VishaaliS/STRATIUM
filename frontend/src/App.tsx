@@ -3,6 +3,8 @@ import { ApiError, fetchReceipt, fetchRuns } from "./api";
 import { AblationPanel } from "./components/AblationPanel";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
 import { AllocationPanel } from "./components/AllocationPanel";
+import { MarketReplayPanel } from "./components/MarketReplayPanel";
+import { ChallengeDecisionPanel } from "./components/ChallengeDecisionPanel";
 import { FactorLabPanel } from "./components/FactorLabPanel";
 import { NetWorthPanel } from "./components/NetWorthPanel";
 import { PerformancePanel } from "./components/PerformancePanel";
@@ -23,6 +25,7 @@ function initialRunIdFromUrl(): string {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>("overview");
+  const [replaySymbol, setReplaySymbol] = useState<string>("INFY");
   const [runs, setRuns] = useState<RunManifest[]>([]);
   const [selectedRunId, setSelectedRunId] = useState<string>(initialRunIdFromUrl);
   const [receipt, setReceipt] = useState<TradeReceipt | null>(null);
@@ -155,6 +158,10 @@ export function App() {
           <SourcesPanel />
         ) : activeTab === "allocation" ? (
           <AllocationPanel />
+        ) : activeTab === "replay" ? (
+          <MarketReplayPanel initialSymbol={replaySymbol} />
+        ) : activeTab === "challenge" ? (
+          <ChallengeDecisionPanel />
         ) : activeTab === "networth" ? (
           <NetWorthPanel />
         ) : activeTab === "lab" ? (
@@ -162,7 +169,12 @@ export function App() {
         ) : activeTab === "timeline" ? (
           <TimelinePanel />
         ) : activeTab === "scanner" ? (
-          <ScannerPanel />
+          <ScannerPanel
+            onInspectInReplay={(sym) => {
+              setReplaySymbol(sym);
+              setActiveTab("replay");
+            }}
+          />
         ) : activeTab === "performance" ? (
           <PerformancePanel />
         ) : activeTab === "ablation" ? (

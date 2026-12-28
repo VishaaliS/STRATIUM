@@ -1879,3 +1879,262 @@ export interface TargetAllocationReport {
   holdings: AllocationHolding[];
   warnings: string[];
 }
+
+export type MarketReplayEventKind =
+  | "BUY_FILL"
+  | "SELL_FILL"
+  | "PARTIAL_FILL"
+  | "RISK_VETO"
+  | "STOP_LOSS"
+  | "DATA_GAP";
+
+export interface ScoreLegendItem {
+  key: string;
+  label: string;
+  min_score: number | null;
+  max_score: number | null;
+  tone: "strong_buy" | "neutral" | "weak" | "unavailable";
+}
+
+export interface ReplayFactorContribution {
+  factor_id: "F1" | "F2" | "F3" | "F4" | "F5";
+  label: string;
+  raw_value: string;
+  normalized_score: number | null;
+  weight: number;
+  weighted_contribution: number | null;
+  available: boolean;
+  note: string;
+}
+
+export interface ReplayRiskCheck {
+  rule_id: string;
+  label: string;
+  observed: string;
+  limit: string;
+  passed: boolean;
+  binding: boolean;
+  detail: string;
+}
+
+export interface ReplayClaimReconciliation {
+  claim_id: string;
+  template_text: string;
+  reason_id: string;
+  linked_fill_id: string | null;
+  matches_evidence: boolean;
+}
+
+export interface ReplayDecisionTrace {
+  decision_id: string;
+  symbol: string;
+  session_date: string;
+  prior_position_qty: number;
+  raw_signal: "BUY" | "HOLD" | "STAY_OUT" | "SELL" | "UNAVAILABLE";
+  composite_score: number | null;
+  buy_threshold: number;
+  portfolio_intent: string;
+  final_action: "BUY" | "HOLD" | "STAY_OUT" | "SELL";
+  allocation_status:
+    | "FUNDED"
+    | "PARTIAL"
+    | "VETOED_RISK"
+    | "NO_ORDER"
+    | "DATA_UNAVAILABLE";
+  requested_qty: number;
+  approved_qty: number;
+  fill_qty: number;
+  fill_id: string | null;
+  fill_price_inr: number | null;
+  fill_cost_inr: number | null;
+  reason_ids: string[];
+  primary_reason: string;
+  factors: ReplayFactorContribution[];
+  risk_checks: ReplayRiskCheck[];
+  claims: ReplayClaimReconciliation[];
+  template_reconciled: boolean;
+  data_status: "OK" | "MISSING_BAR";
+}
+
+export interface ReplayStockTile {
+  symbol: string;
+  name: string;
+  sector: string;
+  close_inr: number | null;
+  daily_change_pct: number | null;
+  composite_score: number | null;
+  positive_votes: number;
+  total_votes: number;
+  signal: "BUY" | "HOLD" | "STAY_OUT" | "SELL" | "UNAVAILABLE";
+  final_action: "BUY" | "HOLD" | "STAY_OUT" | "SELL";
+  position_qty: number;
+  market_value_inr: number | null;
+  decision_id: string;
+  has_event_today: boolean;
+  event_kind: MarketReplayEventKind | null;
+  data_status: "OK" | "MISSING_BAR";
+}
+
+export interface ReplayHoldingRow {
+  symbol: string;
+  quantity: number;
+  avg_cost_inr: number;
+  close_inr: number | null;
+  market_value_inr: number | null;
+  unrealized_pnl_inr: number | null;
+  weight_pct: number | null;
+}
+
+export interface ReplayFillRecord {
+  fill_id: string;
+  decision_id: string;
+  symbol: string;
+  side: "BUY" | "SELL";
+  signal_date: string;
+  execution_date: string;
+  quantity: number;
+  price_inr: number;
+  cost_inr: number;
+  net_cash_flow_inr: number;
+  reason_id: string;
+}
+
+export interface ReplayEventAnnotation {
+  event_id: string;
+  session_date: string;
+  symbol: string;
+  kind: MarketReplayEventKind;
+  label: string;
+  detail: string;
+  decision_id: string;
+  fill_id: string | null;
+}
+
+export interface MarketReplayFrame {
+  frame_index: number;
+  session_date: string;
+  cash_inr: number;
+  holdings_value_inr: number | null;
+  equity_inr: number | null;
+  peak_equity_inr: number | null;
+  drawdown_pct: number | null;
+  cash_reconciled: boolean;
+  tiles: ReplayStockTile[];
+  holdings: ReplayHoldingRow[];
+  visible_fills: ReplayFillRecord[];
+  visible_events: ReplayEventAnnotation[];
+  decisions: ReplayDecisionTrace[];
+  frame_warning: string | null;
+}
+
+export interface MarketReplayReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  title: string;
+  is_synthetic: boolean;
+  data_available: boolean;
+  starting_cash_inr: number;
+  ending_equity_inr: number | null;
+  total_frames: number;
+  symbols: string[];
+  score_legend: ScoreLegendItem[];
+  frames: MarketReplayFrame[];
+  all_claims_reconciled: boolean;
+  causality_verified: boolean;
+  warnings: string[];
+}
+
+export type CounterfactualPolicyMode = "ALL_OR_NOTHING" | "PARTIAL_CAP";
+
+export interface ImmutableReceiptSummary {
+  decision_id: string;
+  symbol: string;
+  session_date: string;
+  sector: string;
+  current_sector_exposure_pct: number;
+  proposed_addition_pct: number;
+  projected_sector_exposure_pct: number;
+  sector_cap_pct: number;
+  headroom_pct: number;
+  requested_qty: number;
+  price_inr: number;
+  composite_score: number;
+  buy_threshold: number;
+  raw_signal: "BUY" | "STAY_OUT";
+  final_action: "BUY" | "STAY_OUT";
+  fill_qty: number;
+  reason_id: string;
+  receipt_checksum: string;
+  ledger_mutated: boolean;
+}
+
+export interface CounterfactualRiskGate {
+  rule_id: string;
+  label: string;
+  observed: string;
+  limit: string;
+  passed: boolean;
+  binding: boolean;
+  detail: string;
+}
+
+export interface CounterfactualRerunResult {
+  changed_parameter: string;
+  original_value: string;
+  hypothetical_value: string;
+  policy_mode: CounterfactualPolicyMode;
+  other_veto_active: boolean;
+  hypothetical_action: "BUY" | "PARTIAL_BUY" | "STAY_OUT" | "INFEASIBLE";
+  approved_qty: number;
+  requested_qty: number;
+  estimated_notional_inr: number;
+  outcome_label: string;
+  explanation: string;
+  feasible: boolean;
+  binding_rule_id: string | null;
+  risk_checks: CounterfactualRiskGate[];
+  original_ledger_untouched: boolean;
+}
+
+export interface FeatureAttribution {
+  feature_id: string;
+  label: string;
+  feature_value: string;
+  contribution: number;
+  direction: "positive" | "negative" | "neutral";
+  unit: string;
+}
+
+export interface ModelAttributionExplanation {
+  model_id: string;
+  forecast_horizon_sessions: number;
+  attribution_available: boolean;
+  unavailable_reason: string | null;
+  output_space: "log_odds" | "expected_return_pct";
+  output_unit: string;
+  baseline_value: number | null;
+  attribution_sum: number | null;
+  model_output_value: number | null;
+  implied_probability: number | null;
+  additive_reconciled: boolean;
+  reconciliation_diff: number | null;
+  space_integrity_note: string;
+  separate_from_risk_veto_note: string;
+  attributions: FeatureAttribution[];
+}
+
+export interface ChallengeDecisionReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  is_synthetic: boolean;
+  title: string;
+  original_receipt: ImmutableReceiptSummary;
+  counterfactual: CounterfactualRerunResult;
+  infeasible_alternative_note: string;
+  attribution: ModelAttributionExplanation;
+  original_receipt_immutable: boolean;
+  model_output_separate_from_risk_veto: boolean;
+  warnings: string[];
+}

@@ -1,0 +1,96 @@
+{
+  "attribution": {
+    "additive_reconciled": true,
+    "attribution_available": false,
+    "attribution_sum": null,
+    "attributions": [],
+    "baseline_value": null,
+    "forecast_horizon_sessions": 5,
+    "implied_probability": null,
+    "model_id": "v3-logistic-h5d-fallback",
+    "model_output_value": null,
+    "output_space": "log_odds",
+    "output_unit": "log-odds",
+    "reconciliation_diff": null,
+    "separate_from_risk_veto_note": "Even without model attribution, the IT sector cap veto (34.0% > 30.0%) remains an independent risk gate.",
+    "space_integrity_note": "No attribution values are fabricated when the explainer is unavailable. Log-odds and probabilities are never summed.",
+    "unavailable_reason": "SHAP / linear attribution unavailable because the model fell back to rule-only mode (missing calibrated covariance / feature matrix)."
+  },
+  "counterfactual": {
+    "approved_qty": 0,
+    "binding_rule_id": "R-CASH-SETTLED",
+    "changed_parameter": "sector_cap_pct (ALL_OR_NOTHING)",
+    "estimated_notional_inr": 0.0,
+    "explanation": "Even with sector cap 25.0%, the separate settled-cash veto (R-CASH-SETTLED) still blocks execution. Relaxing one limit cannot bypass others.",
+    "feasible": true,
+    "hypothetical_action": "STAY_OUT",
+    "hypothetical_value": "25.0% (ALL_OR_NOTHING)",
+    "original_ledger_untouched": true,
+    "original_value": "30.0% (ALL_OR_NOTHING)",
+    "other_veto_active": true,
+    "outcome_label": "BLOCKED_BY_OTHER_VETO",
+    "policy_mode": "ALL_OR_NOTHING",
+    "requested_qty": 12,
+    "risk_checks": [
+      {
+        "binding": false,
+        "detail": "Composite score passes BUY threshold.",
+        "label": "Composite score threshold",
+        "limit": "\u2265 +0.60",
+        "observed": "+0.72",
+        "passed": true,
+        "rule_id": "R-SIGNAL-THRESHOLD"
+      },
+      {
+        "binding": true,
+        "detail": "Projected exposure exceeds 25.0% cap by 9.0 pp.",
+        "label": "Sector exposure cap (IT)",
+        "limit": "25.0% (headroom 0.0 pp)",
+        "observed": "34.0% (26.0% + 8.0%)",
+        "passed": false,
+        "rule_id": "R-SECTOR-CAP"
+      },
+      {
+        "binding": true,
+        "detail": "Separate settled-cash veto remains active even if sector cap is relaxed.",
+        "label": "Settled cash / liquidity gate",
+        "limit": "\u20b925,000 settled cap",
+        "observed": "\u20b940,480 needed (\u20b90 settled)",
+        "passed": false,
+        "rule_id": "R-CASH-SETTLED"
+      }
+    ]
+  },
+  "infeasible_alternative_note": "No feasible threshold adjustment inside [10%, 26%] can admit TCS while IT exposure is already 26.0% and R-CASH-SETTLED is active.",
+  "is_synthetic": true,
+  "mode": "failure",
+  "model_output_separate_from_risk_veto": true,
+  "original_receipt": {
+    "buy_threshold": 0.6,
+    "composite_score": 0.72,
+    "current_sector_exposure_pct": 26.0,
+    "decision_id": "mr-2022-12-05-TCS",
+    "fill_qty": 0,
+    "final_action": "STAY_OUT",
+    "headroom_pct": 4.0,
+    "ledger_mutated": false,
+    "price_inr": 3370.0,
+    "projected_sector_exposure_pct": 34.0,
+    "proposed_addition_pct": 8.0,
+    "raw_signal": "BUY",
+    "reason_id": "RISK_SECTOR_CAP_30PCT",
+    "receipt_checksum": "9ad4b1e73cc9d3a30bfbf5317f898445847943937a6e411ae23172faf0132ebb",
+    "requested_qty": 12,
+    "sector": "IT",
+    "sector_cap_pct": 30.0,
+    "session_date": "2022-12-05",
+    "symbol": "TCS"
+  },
+  "original_receipt_immutable": true,
+  "report_id": "fx-str-024-counterfactual-failure",
+  "schema_version": "1.0.0",
+  "title": "STR-024 Challenge Decision \u00b7 Unavailable Attribution & Blocked What-If",
+  "warnings": [
+    "Failure fixture: model attribution is unavailable and no synthetic values are fabricated."
+  ]
+}

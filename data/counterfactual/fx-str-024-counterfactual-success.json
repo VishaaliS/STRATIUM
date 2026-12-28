@@ -1,0 +1,137 @@
+{
+  "attribution": {
+    "additive_reconciled": true,
+    "attribution_available": true,
+    "attribution_sum": 0.68,
+    "attributions": [
+      {
+        "contribution": 0.28,
+        "direction": "positive",
+        "feature_id": "F1",
+        "feature_value": "+1.00",
+        "label": "Direction (SMA50 vs SMA200)",
+        "unit": "log-odds"
+      },
+      {
+        "contribution": 0.22,
+        "direction": "positive",
+        "feature_id": "F2",
+        "feature_value": "+0.80",
+        "label": "Strength (20d persistence)",
+        "unit": "log-odds"
+      },
+      {
+        "contribution": 0.14,
+        "direction": "positive",
+        "feature_id": "F3",
+        "feature_value": "+0.80",
+        "label": "Participation (volume confirm)",
+        "unit": "log-odds"
+      },
+      {
+        "contribution": 0.1,
+        "direction": "positive",
+        "feature_id": "F4",
+        "feature_value": "+0.60",
+        "label": "Relative perf (vs NIFTY)",
+        "unit": "log-odds"
+      },
+      {
+        "contribution": -0.06,
+        "direction": "negative",
+        "feature_id": "F5",
+        "feature_value": "+0.40",
+        "label": "Conditions (index regime)",
+        "unit": "log-odds"
+      }
+    ],
+    "baseline_value": 0.08,
+    "forecast_horizon_sessions": 5,
+    "implied_probability": 0.6814,
+    "model_id": "v3-logistic-h5d",
+    "model_output_value": 0.76,
+    "output_space": "log_odds",
+    "output_unit": "log-odds",
+    "reconciliation_diff": 0.0,
+    "separate_from_risk_veto_note": "Model attribution explains only the forecast score (+0.76 log-odds). The STAY_OUT decision came from the separate IT sector exposure gate (34.0% > 30.0%).",
+    "space_integrity_note": "Additive check in log-odds space: +0.08 + (+0.68) = +0.76 log-odds \u2192 sigmoid = 68.14% probability. Log-odds are never added to probabilities.",
+    "unavailable_reason": null
+  },
+  "counterfactual": {
+    "approved_qty": 12,
+    "binding_rule_id": null,
+    "changed_parameter": "sector_cap_pct (ALL_OR_NOTHING)",
+    "estimated_notional_inr": 40440.0,
+    "explanation": "At 35.0% sector cap, projected IT exposure 34.0% passes all gates for 12 shares. Original receipt remains STAY_OUT and immutable.",
+    "feasible": true,
+    "hypothetical_action": "BUY",
+    "hypothetical_value": "35.0% (ALL_OR_NOTHING)",
+    "original_ledger_untouched": true,
+    "original_value": "30.0% (ALL_OR_NOTHING)",
+    "other_veto_active": false,
+    "outcome_label": "HYPOTHETICAL_FULL_BUY",
+    "policy_mode": "ALL_OR_NOTHING",
+    "requested_qty": 12,
+    "risk_checks": [
+      {
+        "binding": false,
+        "detail": "Composite score passes BUY threshold.",
+        "label": "Composite score threshold",
+        "limit": "\u2265 +0.60",
+        "observed": "+0.72",
+        "passed": true,
+        "rule_id": "R-SIGNAL-THRESHOLD"
+      },
+      {
+        "binding": false,
+        "detail": "Projected IT exposure fits inside counterfactual cap.",
+        "label": "Sector exposure cap (IT)",
+        "limit": "35.0% (headroom 9.0 pp)",
+        "observed": "34.0% (26.0% + 8.0%)",
+        "passed": true,
+        "rule_id": "R-SECTOR-CAP"
+      },
+      {
+        "binding": false,
+        "detail": "Sufficient settled cash available.",
+        "label": "Settled cash / liquidity gate",
+        "limit": "\u20b91,88,689 available",
+        "observed": "\u20b940,480 needed",
+        "passed": true,
+        "rule_id": "R-CASH-SETTLED"
+      }
+    ]
+  },
+  "infeasible_alternative_note": "Sector cap \u2264 26.0% leaves 0.0 pp headroom (infeasible even under PARTIAL_CAP). Original receipt remains unchanged regardless of hypothetical rerun.",
+  "is_synthetic": true,
+  "mode": "success",
+  "model_output_separate_from_risk_veto": true,
+  "original_receipt": {
+    "buy_threshold": 0.6,
+    "composite_score": 0.72,
+    "current_sector_exposure_pct": 26.0,
+    "decision_id": "mr-2022-12-05-TCS",
+    "fill_qty": 0,
+    "final_action": "STAY_OUT",
+    "headroom_pct": 4.0,
+    "ledger_mutated": false,
+    "price_inr": 3370.0,
+    "projected_sector_exposure_pct": 34.0,
+    "proposed_addition_pct": 8.0,
+    "raw_signal": "BUY",
+    "reason_id": "RISK_SECTOR_CAP_30PCT",
+    "receipt_checksum": "9ad4b1e73cc9d3a30bfbf5317f898445847943937a6e411ae23172faf0132ebb",
+    "requested_qty": 12,
+    "sector": "IT",
+    "sector_cap_pct": 30.0,
+    "session_date": "2022-12-05",
+    "symbol": "TCS"
+  },
+  "original_receipt_immutable": true,
+  "report_id": "fx-str-024-counterfactual-success",
+  "schema_version": "1.0.0",
+  "title": "STR-024 Challenge Decision \u00b7 TCS Sector Veto Counterfactual & Attribution",
+  "warnings": [
+    "SYNTHETIC counterfactual simulation only; the historical ledger and receipt checksum are immutable."
+  ]
+}

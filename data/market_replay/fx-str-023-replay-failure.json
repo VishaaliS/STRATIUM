@@ -1,0 +1,1731 @@
+{
+  "all_claims_reconciled": true,
+  "causality_verified": true,
+  "data_available": false,
+  "ending_equity_inr": null,
+  "frames": [
+    {
+      "cash_inr": 500000.0,
+      "cash_reconciled": true,
+      "decisions": [
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-01-INFY",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-INFY",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-01",
+          "symbol": "INFY",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-01-TCS",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-TCS",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-01",
+          "symbol": "TCS",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-01-RELIANCE",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-RELIANCE",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-01",
+          "symbol": "RELIANCE",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-01-HDFCBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-HDFCBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-01",
+          "symbol": "HDFCBANK",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-01-ICICIBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-ICICIBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-01",
+          "symbol": "ICICIBANK",
+          "template_reconciled": true
+        }
+      ],
+      "drawdown_pct": 0.0,
+      "equity_inr": 500000.0,
+      "frame_index": 0,
+      "frame_warning": null,
+      "holdings": [],
+      "holdings_value_inr": 0.0,
+      "peak_equity_inr": 500000.0,
+      "session_date": "2022-12-01",
+      "tiles": [
+        {
+          "close_inr": 1542.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-INFY",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "Infosys Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "IT",
+          "signal": "STAY_OUT",
+          "symbol": "INFY",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 3320.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-TCS",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "Tata Consultancy Services",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "IT",
+          "signal": "STAY_OUT",
+          "symbol": "TCS",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 2590.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-RELIANCE",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "Reliance Industries",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Energy",
+          "signal": "STAY_OUT",
+          "symbol": "RELIANCE",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 1605.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-HDFCBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "HDFC Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "HDFCBANK",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 928.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-01-ICICIBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "ICICI Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "ICICIBANK",
+          "total_votes": 5
+        }
+      ],
+      "visible_events": [],
+      "visible_fills": []
+    },
+    {
+      "cash_inr": 500000.0,
+      "cash_reconciled": true,
+      "decisions": [
+        {
+          "allocation_status": "DATA_UNAVAILABLE",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-02-INFY",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "DATA_MISSING_OPEN_BAR",
+              "template_text": "Market bar unavailable; order blocked and no synthetic fill fabricated."
+            }
+          ],
+          "composite_score": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-02-INFY",
+          "factors": [
+            {
+              "available": false,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "Blocked pending valid market bar",
+          "primary_reason": "Market bar unavailable; order blocked and no synthetic fill fabricated.",
+          "prior_position_qty": 0,
+          "raw_signal": "UNAVAILABLE",
+          "reason_ids": [
+            "DATA_MISSING_OPEN_BAR"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [
+            {
+              "binding": true,
+              "detail": "Cannot price or fill security without a valid session bar.",
+              "label": "Tradable bar integrity",
+              "limit": "Valid OHLCV required",
+              "observed": "MISSING_BAR",
+              "passed": false,
+              "rule_id": "R-DATA-BAR"
+            }
+          ],
+          "session_date": "2022-12-02",
+          "symbol": "INFY",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-02-TCS",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-TCS",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-02",
+          "symbol": "TCS",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "DATA_UNAVAILABLE",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-02-RELIANCE",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "DATA_MISSING_OPEN_BAR",
+              "template_text": "Market bar unavailable; order blocked and no synthetic fill fabricated."
+            }
+          ],
+          "composite_score": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-02-RELIANCE",
+          "factors": [
+            {
+              "available": false,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "Blocked pending valid market bar",
+          "primary_reason": "Market bar unavailable; order blocked and no synthetic fill fabricated.",
+          "prior_position_qty": 0,
+          "raw_signal": "UNAVAILABLE",
+          "reason_ids": [
+            "DATA_MISSING_OPEN_BAR"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [
+            {
+              "binding": true,
+              "detail": "Cannot price or fill security without a valid session bar.",
+              "label": "Tradable bar integrity",
+              "limit": "Valid OHLCV required",
+              "observed": "MISSING_BAR",
+              "passed": false,
+              "rule_id": "R-DATA-BAR"
+            }
+          ],
+          "session_date": "2022-12-02",
+          "symbol": "RELIANCE",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-02-HDFCBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-HDFCBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-02",
+          "symbol": "HDFCBANK",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-02-ICICIBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-ICICIBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-02",
+          "symbol": "ICICIBANK",
+          "template_reconciled": true
+        }
+      ],
+      "drawdown_pct": null,
+      "equity_inr": null,
+      "frame_index": 1,
+      "frame_warning": "Missing OHLCV bars for INFY and RELIANCE; valuation and pending fills suspended honestly.",
+      "holdings": [],
+      "holdings_value_inr": null,
+      "peak_equity_inr": null,
+      "session_date": "2022-12-02",
+      "tiles": [
+        {
+          "close_inr": null,
+          "composite_score": null,
+          "daily_change_pct": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-02-INFY",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": null,
+          "name": "Infosys Ltd",
+          "position_qty": 0,
+          "positive_votes": 0,
+          "sector": "IT",
+          "signal": "UNAVAILABLE",
+          "symbol": "INFY",
+          "total_votes": 0
+        },
+        {
+          "close_inr": 3320.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-TCS",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "Tata Consultancy Services",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "IT",
+          "signal": "STAY_OUT",
+          "symbol": "TCS",
+          "total_votes": 5
+        },
+        {
+          "close_inr": null,
+          "composite_score": null,
+          "daily_change_pct": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-02-RELIANCE",
+          "event_kind": "DATA_GAP",
+          "final_action": "STAY_OUT",
+          "has_event_today": true,
+          "market_value_inr": null,
+          "name": "Reliance Industries",
+          "position_qty": 0,
+          "positive_votes": 0,
+          "sector": "Energy",
+          "signal": "UNAVAILABLE",
+          "symbol": "RELIANCE",
+          "total_votes": 0
+        },
+        {
+          "close_inr": 1605.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-HDFCBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "HDFC Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "HDFCBANK",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 928.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-02-ICICIBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "ICICI Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "ICICIBANK",
+          "total_votes": 5
+        }
+      ],
+      "visible_events": [
+        {
+          "decision_id": "mr-fail-2022-12-02-RELIANCE",
+          "detail": "Pending BUY could not execute: 2022-12-02 opening bar is missing. No price or fill invented.",
+          "event_id": "mr-fail-ev-0001",
+          "fill_id": null,
+          "kind": "DATA_GAP",
+          "label": "RELIANCE DATA GAP (missing open bar)",
+          "session_date": "2022-12-02",
+          "symbol": "RELIANCE"
+        }
+      ],
+      "visible_fills": []
+    },
+    {
+      "cash_inr": 500000.0,
+      "cash_reconciled": true,
+      "decisions": [
+        {
+          "allocation_status": "DATA_UNAVAILABLE",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-05-INFY",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "DATA_MISSING_OPEN_BAR",
+              "template_text": "Market bar unavailable; order blocked and no synthetic fill fabricated."
+            }
+          ],
+          "composite_score": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-05-INFY",
+          "factors": [
+            {
+              "available": false,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "Blocked pending valid market bar",
+          "primary_reason": "Market bar unavailable; order blocked and no synthetic fill fabricated.",
+          "prior_position_qty": 0,
+          "raw_signal": "UNAVAILABLE",
+          "reason_ids": [
+            "DATA_MISSING_OPEN_BAR"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [
+            {
+              "binding": true,
+              "detail": "Cannot price or fill security without a valid session bar.",
+              "label": "Tradable bar integrity",
+              "limit": "Valid OHLCV required",
+              "observed": "MISSING_BAR",
+              "passed": false,
+              "rule_id": "R-DATA-BAR"
+            }
+          ],
+          "session_date": "2022-12-05",
+          "symbol": "INFY",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-05-TCS",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-TCS",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-05",
+          "symbol": "TCS",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "DATA_UNAVAILABLE",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-05-RELIANCE",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "DATA_MISSING_OPEN_BAR",
+              "template_text": "Market bar unavailable; order blocked and no synthetic fill fabricated."
+            }
+          ],
+          "composite_score": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-05-RELIANCE",
+          "factors": [
+            {
+              "available": false,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            },
+            {
+              "available": false,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": null,
+              "note": "Missing bar prevents causal factor calculation.",
+              "raw_value": "UNAVAILABLE",
+              "weight": 0.2,
+              "weighted_contribution": null
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "Blocked pending valid market bar",
+          "primary_reason": "Market bar unavailable; order blocked and no synthetic fill fabricated.",
+          "prior_position_qty": 0,
+          "raw_signal": "UNAVAILABLE",
+          "reason_ids": [
+            "DATA_MISSING_OPEN_BAR"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [
+            {
+              "binding": true,
+              "detail": "Cannot price or fill security without a valid session bar.",
+              "label": "Tradable bar integrity",
+              "limit": "Valid OHLCV required",
+              "observed": "MISSING_BAR",
+              "passed": false,
+              "rule_id": "R-DATA-BAR"
+            }
+          ],
+          "session_date": "2022-12-05",
+          "symbol": "RELIANCE",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-05-HDFCBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-HDFCBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-05",
+          "symbol": "HDFCBANK",
+          "template_reconciled": true
+        },
+        {
+          "allocation_status": "NO_ORDER",
+          "approved_qty": 0,
+          "buy_threshold": 0.6,
+          "claims": [
+            {
+              "claim_id": "clm-fail-2022-12-05-ICICIBANK",
+              "linked_fill_id": null,
+              "matches_evidence": true,
+              "reason_id": "SIGNAL_BELOW_THRESHOLD",
+              "template_text": "Composite score +0.36 is below BUY threshold +0.60."
+            }
+          ],
+          "composite_score": 0.36,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-ICICIBANK",
+          "factors": [
+            {
+              "available": true,
+              "factor_id": "F1",
+              "label": "Direction (SMA50 vs SMA200)",
+              "normalized_score": 0.6,
+              "note": "Trend alignment",
+              "raw_value": "+0.60",
+              "weight": 0.2,
+              "weighted_contribution": 0.12
+            },
+            {
+              "available": true,
+              "factor_id": "F2",
+              "label": "Strength (20-day persistence)",
+              "normalized_score": 0.4,
+              "note": "Return sign mean",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            },
+            {
+              "available": true,
+              "factor_id": "F3",
+              "label": "Participation (volume confirm)",
+              "normalized_score": 0.2,
+              "note": "Volume vs SMA20",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F4",
+              "label": "Relative performance (vs NIFTY)",
+              "normalized_score": 0.2,
+              "note": "20-day excess return",
+              "raw_value": "+0.20",
+              "weight": 0.2,
+              "weighted_contribution": 0.04
+            },
+            {
+              "available": true,
+              "factor_id": "F5",
+              "label": "Market conditions (index regime)",
+              "normalized_score": 0.4,
+              "note": "NIFTY vs SMA100",
+              "raw_value": "+0.40",
+              "weight": 0.2,
+              "weighted_contribution": 0.08
+            }
+          ],
+          "fill_cost_inr": null,
+          "fill_id": null,
+          "fill_price_inr": null,
+          "fill_qty": 0,
+          "final_action": "STAY_OUT",
+          "portfolio_intent": "No new order",
+          "primary_reason": "Composite score +0.36 is below BUY threshold +0.60.",
+          "prior_position_qty": 0,
+          "raw_signal": "STAY_OUT",
+          "reason_ids": [
+            "SIGNAL_BELOW_THRESHOLD"
+          ],
+          "requested_qty": 0,
+          "risk_checks": [],
+          "session_date": "2022-12-05",
+          "symbol": "ICICIBANK",
+          "template_reconciled": true
+        }
+      ],
+      "drawdown_pct": null,
+      "equity_inr": null,
+      "frame_index": 2,
+      "frame_warning": "Missing OHLCV bars for INFY and RELIANCE; valuation and pending fills suspended honestly.",
+      "holdings": [],
+      "holdings_value_inr": null,
+      "peak_equity_inr": null,
+      "session_date": "2022-12-05",
+      "tiles": [
+        {
+          "close_inr": null,
+          "composite_score": null,
+          "daily_change_pct": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-05-INFY",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": null,
+          "name": "Infosys Ltd",
+          "position_qty": 0,
+          "positive_votes": 0,
+          "sector": "IT",
+          "signal": "UNAVAILABLE",
+          "symbol": "INFY",
+          "total_votes": 0
+        },
+        {
+          "close_inr": 3320.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-TCS",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "Tata Consultancy Services",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "IT",
+          "signal": "STAY_OUT",
+          "symbol": "TCS",
+          "total_votes": 5
+        },
+        {
+          "close_inr": null,
+          "composite_score": null,
+          "daily_change_pct": null,
+          "data_status": "MISSING_BAR",
+          "decision_id": "mr-fail-2022-12-05-RELIANCE",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": null,
+          "name": "Reliance Industries",
+          "position_qty": 0,
+          "positive_votes": 0,
+          "sector": "Energy",
+          "signal": "UNAVAILABLE",
+          "symbol": "RELIANCE",
+          "total_votes": 0
+        },
+        {
+          "close_inr": 1605.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-HDFCBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "HDFC Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "HDFCBANK",
+          "total_votes": 5
+        },
+        {
+          "close_inr": 928.0,
+          "composite_score": 0.36,
+          "daily_change_pct": 0.0,
+          "data_status": "OK",
+          "decision_id": "mr-fail-2022-12-05-ICICIBANK",
+          "event_kind": null,
+          "final_action": "STAY_OUT",
+          "has_event_today": false,
+          "market_value_inr": 0.0,
+          "name": "ICICI Bank Ltd",
+          "position_qty": 0,
+          "positive_votes": 5,
+          "sector": "Financials",
+          "signal": "STAY_OUT",
+          "symbol": "ICICIBANK",
+          "total_votes": 5
+        }
+      ],
+      "visible_events": [
+        {
+          "decision_id": "mr-fail-2022-12-02-RELIANCE",
+          "detail": "Pending BUY could not execute: 2022-12-02 opening bar is missing. No price or fill invented.",
+          "event_id": "mr-fail-ev-0001",
+          "fill_id": null,
+          "kind": "DATA_GAP",
+          "label": "RELIANCE DATA GAP (missing open bar)",
+          "session_date": "2022-12-02",
+          "symbol": "RELIANCE"
+        }
+      ],
+      "visible_fills": []
+    }
+  ],
+  "is_synthetic": true,
+  "mode": "failure",
+  "report_id": "fx-str-023-replay-failure",
+  "schema_version": "1.0.0",
+  "score_legend": [
+    {
+      "key": "strong_buy",
+      "label": "BUY eligible (\u2265 +0.60)",
+      "max_score": 1.0,
+      "min_score": 0.6,
+      "tone": "strong_buy"
+    },
+    {
+      "key": "neutral",
+      "label": "Neutral (0.00 to +0.59)",
+      "max_score": 0.5999,
+      "min_score": 0.0,
+      "tone": "neutral"
+    },
+    {
+      "key": "weak",
+      "label": "Weak / Exit (< 0.00)",
+      "max_score": -0.0001,
+      "min_score": -1.0,
+      "tone": "weak"
+    },
+    {
+      "key": "unavailable",
+      "label": "Unavailable / Missing bar",
+      "max_score": null,
+      "min_score": null,
+      "tone": "unavailable"
+    }
+  ],
+  "starting_cash_inr": 500000.0,
+  "symbols": [
+    "INFY",
+    "TCS",
+    "RELIANCE",
+    "HDFCBANK",
+    "ICICIBANK"
+  ],
+  "title": "STR-023 Market Replay \u00b7 Degraded Feed Failure Fixture",
+  "total_frames": 3,
+  "warnings": [
+    "Degraded feed simulation: missing bars suppress prices, factor scores, and fills instead of fabricating data."
+  ]
+}

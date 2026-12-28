@@ -13,7 +13,11 @@ function formatInr(value: number): string {
   }).format(value);
 }
 
-export function ScannerPanel() {
+export interface ScannerPanelProps {
+  onInspectInReplay?: (symbol: string) => void;
+}
+
+export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
   const [asOfDate, setAsOfDate] = useState("2022-12-30");
   const [sortBy, setSortBy] = useState<SortKey>("rank");
   const [scan, setScan] = useState<SessionScanResult | null>(null);
@@ -197,6 +201,16 @@ export function ScannerPanel() {
                       <td className="num">{row.existing_qty}</td>
                       <td className="muted">
                         {row.skipped_reason ? row.skipped_reason : row.decision_id}
+                        {onInspectInReplay ? (
+                          <button
+                            type="button"
+                            className="nav-tab"
+                            style={{ marginLeft: "0.5rem", fontSize: "0.72rem", padding: "0.15rem 0.45rem" }}
+                            onClick={() => onInspectInReplay(row.symbol)}
+                          >
+                            Replay
+                          </button>
+                        ) : null}
                       </td>
                     </tr>
                   ))}

@@ -12,6 +12,8 @@ import { LabelAuditSection } from "./components/LabelAuditSection";
 import { ValidationCentrePanel } from "./components/ValidationCentrePanel";
 import { NetWorthPanel } from "./components/NetWorthPanel";
 import { AllocationPanel } from "./components/AllocationPanel";
+import { MarketReplayPanel } from "./components/MarketReplayPanel";
+import { ChallengeDecisionPanel } from "./components/ChallengeDecisionPanel";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -2043,6 +2045,289 @@ describe("App", () => {
     await waitFor(() => {
       expect(screen.getByText("TARGETS: UNAVAILABLE")).toBeInTheDocument();
       expect(screen.getByText("Targets unavailable for 2022-12-30.")).toBeInTheDocument();
+    });
+  });
+
+  it("renders MarketReplayPanel with playback, seek causality, tile selection, keyboard, and failure fixture", async () => {
+    const makeFactors = (vals: (number | null)[]) =>
+      (["F1", "F2", "F3", "F4", "F5"] as const).map((fid, i) => ({
+        factor_id: fid,
+        label: `Factor ${fid}`,
+        raw_value: vals[i] === null ? "UNAVAILABLE" : vals[i]!.toFixed(2),
+        normalized_score: vals[i],
+        weight: 0.2,
+        weighted_contribution: vals[i] === null ? null : Number((vals[i]! * 0.2).toFixed(4)),
+        available: vals[i] !== null,
+        note: "test factor",
+      }));
+
+    const mockSuccess = {
+      schema_version: "1.0.0",
+      report_id: "fx-str-023-replay-success",
+      mode: "success",
+      title: "STR-023 Replay Test",
+      is_synthetic: true,
+      data_available: true,
+      starting_cash_inr: 500000,
+      ending_equity_inr: 504000,
+      total_frames: 3,
+      symbols: ["INFY", "TCS"],
+      score_legend: [
+        { key: "strong_buy", label: "BUY eligible (≥ +0.60)", min_score: 0.6, max_score: 1.0, tone: "strong_buy" },
+      ],
+      all_claims_reconciled: true,
+      causality_verified: true,
+      warnings: [],
+      frames: [
+        {
+          frame_index: 0,
+          session_date: "2022-12-01",
+          cash_inr: 500000,
+          holdings_value_inr: 0,
+          equity_inr: 500000,
+          peak_equity_inr: 500000,
+          drawdown_pct: 0,
+          cash_reconciled: true,
+          tiles: [
+            { symbol: "INFY", name: "Infosys", sector: "IT", close_inr: 1542, daily_change_pct: 0, composite_score: 0.76, positive_votes: 5, total_votes: 5, signal: "BUY", final_action: "STAY_OUT", position_qty: 0, market_value_inr: 0, decision_id: "d0-INFY", has_event_today: false, event_kind: null, data_status: "OK" },
+            { symbol: "TCS", name: "TCS", sector: "IT", close_inr: 3320, daily_change_pct: 0, composite_score: 0.36, positive_votes: 4, total_votes: 5, signal: "STAY_OUT", final_action: "STAY_OUT", position_qty: 0, market_value_inr: 0, decision_id: "d0-TCS", has_event_today: false, event_kind: null, data_status: "OK" },
+          ],
+          holdings: [],
+          visible_fills: [],
+          visible_events: [],
+          decisions: [
+            { decision_id: "d0-INFY", symbol: "INFY", session_date: "2022-12-01", prior_position_qty: 0, raw_signal: "BUY", composite_score: 0.76, buy_threshold: 0.6, portfolio_intent: "Queue next open", final_action: "STAY_OUT", allocation_status: "NO_ORDER", requested_qty: 0, approved_qty: 0, fill_qty: 0, fill_id: null, fill_price_inr: null, fill_cost_inr: null, reason_ids: ["ENTRY_QUEUED_NEXT_OPEN"], primary_reason: "Queued for next open.", factors: makeFactors([1, 0.8, 1, 0.6, 0.4]), risk_checks: [], claims: [{ claim_id: "c0", template_text: "Queued for next open.", reason_id: "ENTRY_QUEUED_NEXT_OPEN", linked_fill_id: null, matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+            { decision_id: "d0-TCS", symbol: "TCS", session_date: "2022-12-01", prior_position_qty: 0, raw_signal: "STAY_OUT", composite_score: 0.36, buy_threshold: 0.6, portfolio_intent: "None", final_action: "STAY_OUT", allocation_status: "NO_ORDER", requested_qty: 0, approved_qty: 0, fill_qty: 0, fill_id: null, fill_price_inr: null, fill_cost_inr: null, reason_ids: ["SIGNAL_BELOW_THRESHOLD"], primary_reason: "Below threshold.", factors: makeFactors([0.6, 0.4, 0.2, 0.2, 0.4]), risk_checks: [], claims: [{ claim_id: "c0t", template_text: "Below threshold.", reason_id: "SIGNAL_BELOW_THRESHOLD", linked_fill_id: null, matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+          ],
+          frame_warning: null,
+        },
+        {
+          frame_index: 1,
+          session_date: "2022-12-02",
+          cash_inr: 344845,
+          holdings_value_inr: 155800,
+          equity_inr: 500645,
+          peak_equity_inr: 500645,
+          drawdown_pct: 0,
+          cash_reconciled: true,
+          tiles: [
+            { symbol: "INFY", name: "Infosys", sector: "IT", close_inr: 1558, daily_change_pct: 1.04, composite_score: 0.68, positive_votes: 5, total_votes: 5, signal: "HOLD", final_action: "BUY", position_qty: 100, market_value_inr: 155800, decision_id: "d1-INFY", has_event_today: true, event_kind: "BUY_FILL", data_status: "OK" },
+            { symbol: "TCS", name: "TCS", sector: "IT", close_inr: 3355, daily_change_pct: 1.05, composite_score: 0.72, positive_votes: 5, total_votes: 5, signal: "BUY", final_action: "STAY_OUT", position_qty: 0, market_value_inr: 0, decision_id: "d1-TCS", has_event_today: true, event_kind: "RISK_VETO", data_status: "OK" },
+          ],
+          holdings: [{ symbol: "INFY", quantity: 100, avg_cost_inr: 1550, close_inr: 1558, market_value_inr: 155800, unrealized_pnl_inr: 800, weight_pct: 31.1 }],
+          visible_fills: [{ fill_id: "mr-fill-0001", decision_id: "d1-INFY", symbol: "INFY", side: "BUY", signal_date: "2022-12-01", execution_date: "2022-12-02", quantity: 100, price_inr: 1550, cost_inr: 155, net_cash_flow_inr: -155155, reason_id: "ENTRY_SIGNAL_BUY" }],
+          visible_events: [{ event_id: "ev1", session_date: "2022-12-02", symbol: "TCS", kind: "RISK_VETO", label: "TCS VETOED (IT sector 34% > 30%)", detail: "Sector cap.", decision_id: "d1-TCS", fill_id: null }],
+          decisions: [
+            { decision_id: "d1-INFY", symbol: "INFY", session_date: "2022-12-02", prior_position_qty: 0, raw_signal: "BUY", composite_score: 0.68, buy_threshold: 0.6, portfolio_intent: "BUY 100", final_action: "BUY", allocation_status: "FUNDED", requested_qty: 100, approved_qty: 100, fill_qty: 100, fill_id: "mr-fill-0001", fill_price_inr: 1550, fill_cost_inr: 155, reason_ids: ["ENTRY_SIGNAL_BUY"], primary_reason: "Funded 100 shares.", factors: makeFactors([1, 0.8, 0.6, 0.6, 0.4]), risk_checks: [], claims: [{ claim_id: "c1", template_text: "Executed BUY 100.", reason_id: "ENTRY_SIGNAL_BUY", linked_fill_id: "mr-fill-0001", matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+            { decision_id: "d1-TCS", symbol: "TCS", session_date: "2022-12-02", prior_position_qty: 0, raw_signal: "BUY", composite_score: 0.72, buy_threshold: 0.6, portfolio_intent: "Blocked", final_action: "STAY_OUT", allocation_status: "VETOED_RISK", requested_qty: 12, approved_qty: 0, fill_qty: 0, fill_id: null, fill_price_inr: null, fill_cost_inr: null, reason_ids: ["RISK_SECTOR_CAP_30PCT"], primary_reason: "IT sector cap 34% > 30%.", factors: makeFactors([1, 0.8, 0.8, 0.6, 0.4]), risk_checks: [{ rule_id: "R-SECTOR-30", label: "Sector cap", observed: "34.0%", limit: "30.0%", passed: false, binding: true, detail: "Exceeds cap." }], claims: [{ claim_id: "c1t", template_text: "Vetoed by sector cap.", reason_id: "RISK_SECTOR_CAP_30PCT", linked_fill_id: null, matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+          ],
+          frame_warning: null,
+        },
+        {
+          frame_index: 2,
+          session_date: "2022-12-05",
+          cash_inr: 344845,
+          holdings_value_inr: 159155,
+          equity_inr: 504000,
+          peak_equity_inr: 504000,
+          drawdown_pct: 0,
+          cash_reconciled: true,
+          tiles: [
+            { symbol: "INFY", name: "Infosys", sector: "IT", close_inr: 1572, daily_change_pct: 0.9, composite_score: 0.68, positive_votes: 5, total_votes: 5, signal: "HOLD", final_action: "HOLD", position_qty: 100, market_value_inr: 157200, decision_id: "d2-INFY", has_event_today: false, event_kind: null, data_status: "OK" },
+            { symbol: "TCS", name: "TCS", sector: "IT", close_inr: 3370, daily_change_pct: 0.45, composite_score: 0.36, positive_votes: 4, total_votes: 5, signal: "STAY_OUT", final_action: "STAY_OUT", position_qty: 0, market_value_inr: 0, decision_id: "d2-TCS", has_event_today: false, event_kind: null, data_status: "OK" },
+          ],
+          holdings: [{ symbol: "INFY", quantity: 100, avg_cost_inr: 1550, close_inr: 1572, market_value_inr: 157200, unrealized_pnl_inr: 2200, weight_pct: 31.2 }],
+          visible_fills: [
+            { fill_id: "mr-fill-0001", decision_id: "d1-INFY", symbol: "INFY", side: "BUY", signal_date: "2022-12-01", execution_date: "2022-12-02", quantity: 100, price_inr: 1550, cost_inr: 155, net_cash_flow_inr: -155155, reason_id: "ENTRY_SIGNAL_BUY" },
+            { fill_id: "mr-fill-0009", decision_id: "d2-INFY", symbol: "INFY", side: "SELL", signal_date: "2022-12-02", execution_date: "2022-12-05", quantity: 10, price_inr: 1572, cost_inr: 15, net_cash_flow_inr: 15705, reason_id: "EXIT_TEST" },
+          ],
+          visible_events: [],
+          decisions: [
+            { decision_id: "d2-INFY", symbol: "INFY", session_date: "2022-12-05", prior_position_qty: 100, raw_signal: "HOLD", composite_score: 0.68, buy_threshold: 0.6, portfolio_intent: "Retain", final_action: "HOLD", allocation_status: "NO_ORDER", requested_qty: 0, approved_qty: 0, fill_qty: 0, fill_id: null, fill_price_inr: null, fill_cost_inr: null, reason_ids: ["HOLD_SCORE_POSITIVE"], primary_reason: "Holding.", factors: makeFactors([1, 0.8, 0.6, 0.6, 0.4]), risk_checks: [], claims: [{ claim_id: "c2", template_text: "Holding.", reason_id: "HOLD_SCORE_POSITIVE", linked_fill_id: null, matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+            { decision_id: "d2-TCS", symbol: "TCS", session_date: "2022-12-05", prior_position_qty: 0, raw_signal: "STAY_OUT", composite_score: 0.36, buy_threshold: 0.6, portfolio_intent: "None", final_action: "STAY_OUT", allocation_status: "NO_ORDER", requested_qty: 0, approved_qty: 0, fill_qty: 0, fill_id: null, fill_price_inr: null, fill_cost_inr: null, reason_ids: ["SIGNAL_BELOW_THRESHOLD"], primary_reason: "Below.", factors: makeFactors([0.6, 0.4, 0.2, 0.2, 0.4]), risk_checks: [], claims: [{ claim_id: "c2t", template_text: "Below.", reason_id: "SIGNAL_BELOW_THRESHOLD", linked_fill_id: null, matches_evidence: true }], template_reconciled: true, data_status: "OK" },
+          ],
+          frame_warning: null,
+        },
+      ],
+    };
+
+    const mockFailure = {
+      ...mockSuccess,
+      report_id: "fx-str-023-replay-failure",
+      mode: "failure",
+      data_available: false,
+      ending_equity_inr: null,
+      total_frames: 1,
+      warnings: ["Missing OHLCV bars."],
+      frames: [
+        {
+          ...mockSuccess.frames[0],
+          equity_inr: null,
+          holdings_value_inr: null,
+          frame_warning: "Missing OHLCV bars for INFY; fills suspended.",
+        },
+      ],
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("mode=failure")) {
+          return new Response(JSON.stringify(mockFailure), { status: 200 });
+        }
+        return new Response(JSON.stringify(mockSuccess), { status: 200 });
+      })
+    );
+
+    render(<MarketReplayPanel />);
+    await waitFor(() => {
+      expect(screen.getByText("Market Replay")).toBeInTheDocument();
+    });
+
+    // At frame 0 (2022-12-01), no later fills are visible.
+    expect(screen.queryByText("mr-fill-0001")).not.toBeInTheDocument();
+    expect(screen.queryByText("mr-fill-0009")).not.toBeInTheDocument();
+
+    // Start playback and seek backward/forward: at frame 1, mr-fill-0009 must NOT be visible.
+    fireEvent.click(screen.getByRole("button", { name: "Play replay" }));
+    fireEvent.change(screen.getByLabelText("Seek replay session"), { target: { value: "1" } });
+    expect(screen.getAllByText("mr-fill-0001").length).toBeGreaterThan(0);
+    expect(screen.queryByText("mr-fill-0009")).not.toBeInTheDocument();
+
+    // Select TCS tile to inspect the sector risk veto end to end.
+    fireEvent.click(screen.getByRole("button", { name: /TCS/i }));
+    expect(screen.getByText(/RISK_SECTOR_CAP_30PCT/i)).toBeInTheDocument();
+    expect(screen.getByText("BINDING BLOCK")).toBeInTheDocument();
+
+    // Keyboard End jumps to final frame and shows end-of-history status.
+    const tabpanel = screen.getByRole("tabpanel");
+    fireEvent.keyDown(tabpanel, { key: "End" });
+    expect(screen.getByRole("status")).toHaveTextContent("End of history reached (2022-12-05)");
+    expect(screen.getByText("mr-fill-0009")).toBeInTheDocument();
+
+    // Keyboard ArrowLeft steps back and hides the later fill again.
+    fireEvent.keyDown(tabpanel, { key: "ArrowLeft" });
+    expect(screen.queryByText("mr-fill-0009")).not.toBeInTheDocument();
+
+    // Switch to failure fixture and confirm degraded state banner.
+    fireEvent.click(screen.getByRole("button", { name: "Failure fixture" }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("Missing OHLCV bars for INFY");
+    });
+  });
+
+  it("renders ChallengeDecisionPanel with counterfactual rerun, other veto isolation, and unavailable attribution", async () => {
+    const baseReceipt = {
+      decision_id: "mr-2022-12-05-TCS",
+      symbol: "TCS",
+      session_date: "2022-12-05",
+      sector: "IT",
+      current_sector_exposure_pct: 26,
+      proposed_addition_pct: 8,
+      projected_sector_exposure_pct: 34,
+      sector_cap_pct: 30,
+      headroom_pct: 4,
+      requested_qty: 12,
+      price_inr: 3370,
+      composite_score: 0.72,
+      buy_threshold: 0.6,
+      raw_signal: "BUY",
+      final_action: "STAY_OUT",
+      fill_qty: 0,
+      reason_id: "RISK_SECTOR_CAP_30PCT",
+      receipt_checksum: "deadbeef1234",
+      ledger_mutated: false,
+    };
+
+    const makeReport = (url: string) => {
+      const isFailure = url.includes("mode=failure");
+      const otherVeto = url.includes("other_veto_active=true");
+      return {
+        schema_version: "1.0.0",
+        report_id: isFailure ? "fx-str-024-counterfactual-failure" : "fx-str-024-counterfactual-success",
+        mode: isFailure ? "failure" : "success",
+        is_synthetic: true,
+        title: "STR-024 Test",
+        original_receipt: baseReceipt,
+        counterfactual: {
+          changed_parameter: "sector_cap_pct (ALL_OR_NOTHING)",
+          original_value: "30.0% (ALL_OR_NOTHING)",
+          hypothetical_value: "35.0% (ALL_OR_NOTHING)",
+          policy_mode: "ALL_OR_NOTHING",
+          other_veto_active: otherVeto,
+          hypothetical_action: otherVeto || isFailure ? "STAY_OUT" : "BUY",
+          approved_qty: otherVeto || isFailure ? 0 : 12,
+          requested_qty: 12,
+          estimated_notional_inr: otherVeto || isFailure ? 0 : 40440,
+          outcome_label: otherVeto || isFailure ? "BLOCKED_BY_OTHER_VETO" : "HYPOTHETICAL_FULL_BUY",
+          explanation: otherVeto ? "Blocked by R-CASH-SETTLED." : "Hypothetical BUY passes gates.",
+          feasible: true,
+          binding_rule_id: otherVeto ? "R-CASH-SETTLED" : null,
+          risk_checks: [
+            {
+              rule_id: "R-CASH-SETTLED",
+              label: "Settled cash gate",
+              observed: "₹40,480",
+              limit: "₹25,000",
+              passed: !otherVeto,
+              binding: otherVeto,
+              detail: otherVeto ? "Separate veto active." : "OK",
+            },
+          ],
+          original_ledger_untouched: true,
+        },
+        infeasible_alternative_note: "Cap <= 26% is infeasible.",
+        attribution: {
+          model_id: isFailure ? "v3-fallback" : "v3-logistic-h5d",
+          forecast_horizon_sessions: 5,
+          attribution_available: !isFailure,
+          unavailable_reason: isFailure ? "Explainer unavailable in rule-only fallback." : null,
+          output_space: "log_odds",
+          output_unit: "log-odds",
+          baseline_value: isFailure ? null : 0.08,
+          attribution_sum: isFailure ? null : 0.68,
+          model_output_value: isFailure ? null : 0.76,
+          implied_probability: isFailure ? null : 0.6814,
+          additive_reconciled: true,
+          reconciliation_diff: isFailure ? null : 0,
+          space_integrity_note: "Additive in log-odds.",
+          separate_from_risk_veto_note: "Separate from IT sector veto.",
+          attributions: isFailure
+            ? []
+            : [{ feature_id: "F1", label: "Direction", feature_value: "+1.00", contribution: 0.28, direction: "positive", unit: "log-odds" }],
+        },
+        original_receipt_immutable: true,
+        model_output_separate_from_risk_veto: true,
+        warnings: [],
+      };
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => new Response(JSON.stringify(makeReport(String(input))), { status: 200 }))
+    );
+
+    render(<ChallengeDecisionPanel />);
+    await waitFor(() => {
+      expect(screen.getByText("Challenge Explained Decision")).toBeInTheDocument();
+    });
+    expect(screen.getByText("Receipt immutable")).toBeInTheDocument();
+    expect(screen.getByText("HYPOTHETICAL_FULL_BUY")).toBeInTheDocument();
+    expect(screen.getByText("Additive reconciled")).toBeInTheDocument();
+
+    // Toggle separate cash veto: relaxed sector cap must NOT bypass it.
+    fireEvent.click(screen.getByLabelText("Simulate separate cash veto"));
+    await waitFor(() => {
+      expect(screen.getByText("BLOCKED_BY_OTHER_VETO")).toBeInTheDocument();
+      expect(screen.getByText("BINDING BLOCK")).toBeInTheDocument();
+    });
+
+    // Switch to failure fixture: unavailable attribution shown honestly.
+    fireEvent.click(screen.getByRole("button", { name: "Failure fixture" }));
+    await waitFor(() => {
+      expect(screen.getByText("Attribution unavailable")).toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent("Explainer unavailable in rule-only fallback.");
     });
   });
 });

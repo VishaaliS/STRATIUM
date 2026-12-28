@@ -59,6 +59,7 @@ from stratium.reporting import (
 )
 from stratium.research import (
     DEFAULT_ADAPTATION_DIR,
+    DEFAULT_COUNTERFACTUAL_DIR,
     DEFAULT_FLAGSHIP_DIR,
     DEFAULT_FORECASTS_DIR,
     DEFAULT_LAB_DIR,
@@ -68,6 +69,7 @@ from stratium.research import (
     DEFAULT_VALIDATION_DIR,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
+    build_challenge_decision_report,
     build_external_signals_failure_fixture,
     build_external_signals_success_fixture,
     build_flagship_success_fixture,
@@ -87,6 +89,7 @@ from stratium.research import (
     run_controlled_comparison,
     save_adaptation_report,
     save_comparison_report,
+    save_counterfactual_report,
     save_external_signals_report,
     save_flagship_report,
     save_substitutions_report,
@@ -96,15 +99,18 @@ from stratium.research import (
 )
 from stratium.simulation import (
     DEFAULT_EXITS_SIZING_DIR,
+    DEFAULT_MARKET_REPLAY_DIR,
     DEFAULT_RISK_DIR,
     DEFAULT_STRESS_DIR,
     build_execution_stress_failure_fixture,
     build_execution_stress_success_fixture,
     build_exit_sizing_failure_fixture,
     build_exit_sizing_success_fixture,
+    build_market_replay_report,
     build_risk_halt_fixture,
     save_execution_stress_report,
     save_exit_sizing_report,
+    save_market_replay_report,
     build_risk_veto_fixture,
     build_s5_gap_overshoot_timeline,
     build_s5_halt_timeline,
@@ -451,6 +457,26 @@ def build_parser() -> argparse.ArgumentParser:
     av_fx.add_argument("--save", action="store_true")
     av_fx.add_argument("--json", dest="as_json", action="store_true")
     av_fx.add_argument("--target-allocation-dir", type=Path, default=DEFAULT_TARGET_ALLOCATION_DIR)
+
+    mr_p = sub.add_parser("market-replay", help="Replay market decisions through time (STR-023).")
+    mr_sub = mr_p.add_subparsers(dest="market_replay_command", required=True)
+    mr_fx = mr_sub.add_parser("fixture", help="Build or save deterministic market replay fixtures.")
+    mr_fx.add_argument("--mode", choices=["success", "failure"], default="success")
+    mr_fx.add_argument("--save", action="store_true")
+    mr_fx.add_argument("--json", dest="as_json", action="store_true")
+    mr_fx.add_argument("--market-replay-dir", type=Path, default=DEFAULT_MARKET_REPLAY_DIR)
+
+    cf_p = sub.add_parser("counterfactual", help="Challenge an explained decision (STR-024).")
+    cf_sub = cf_p.add_subparsers(dest="counterfactual_command", required=True)
+    cf_fx = cf_sub.add_parser("fixture", help="Build or save deterministic counterfactual fixtures.")
+    cf_fx.add_argument("--mode", choices=["success", "failure"], default="success")
+    cf_fx.add_argument("--sector-cap-pct", type=float, default=35.0)
+    cf_fx.add_argument("--policy-mode", choices=["ALL_OR_NOTHING", "PARTIAL_CAP"], default="ALL_OR_NOTHING")
+    cf_fx.add_argument("--buy-threshold", type=float, default=0.60)
+    cf_fx.add_argument("--other-veto-active", action="store_true")
+    cf_fx.add_argument("--save", action="store_true")
+    cf_fx.add_argument("--json", dest="as_json", action="store_true")
+    cf_fx.add_argument("--counterfactual-dir", type=Path, default=DEFAULT_COUNTERFACTUAL_DIR)
     val_fx.add_argument("--save", action="store_true")
     val_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
@@ -1260,6 +1286,55 @@ def main(argv: list[str] | None = None) -> int:
                     f"cost={av_report.book_cost_inr:,.2f}, unrl_pnl={av_report.unrealized_pnl_inr:+,.2f}) | "
                     f"gauges={len(av_report.gauges)} area_total={av_report.area_total_weight:.4f} "
                     f"cash_ok={av_report.cash_reconciled}"
+                )
+            return 0
+
+        if args.command == "market-replay" and args.market_replay_command == "fixture":
+            mr_report = build_market_replay_report(args.mode)
+            if args.save:
+                save_market_replay_report(mr_report, directory=args.market_replay_dir)
+            if args.as_json:
+                print(json.dumps(mr_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                ending = (
+                    "UNAVAILABLE"
+                    if mr_report.ending_equity_inr is None
+                    else f"INR {mr_report.ending_equity_inr:,.2f}"
+                )
+                print(
+                    f"MARKET-REPLAY {mr_report.report_id} | mode={mr_report.mode} | "
+                    f"frames={mr_report.total_frames} symbols={len(mr_report.symbols)} | "
+                    f"data_available={mr_report.data_available}"
+                )
+                print(
+                    f"  START INR {mr_report.starting_cash_inr:,.2f} -> END {ending} | "
+                    f"causality={mr_report.causality_verified} claims_ok={mr_report.all_claims_reconciled}"
+                )
+            return 0
+
+        if args.command == "counterfactual" and args.counterfactual_command == "fixture":
+            cf_report = build_challenge_decision_report(
+                args.mode,
+                sector_cap_pct=args.sector_cap_pct,
+                policy_mode=args.policy_mode,
+                buy_threshold=args.buy_threshold,
+                other_veto_active=args.other_veto_active,
+            )
+            if args.save:
+                save_counterfactual_report(cf_report, directory=args.counterfactual_dir)
+            if args.as_json:
+                print(json.dumps(cf_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"COUNTERFACTUAL {cf_report.report_id} | mode={cf_report.mode} | "
+                    f"orig={cf_report.original_receipt.final_action} -> "
+                    f"hyp={cf_report.counterfactual.hypothetical_action} ({cf_report.counterfactual.outcome_label})"
+                )
+                print(
+                    f"  IMMUTABLE={cf_report.original_receipt_immutable} | "
+                    f"ATTR_AVAIL={cf_report.attribution.attribution_available} | "
+                    f"ADDITIVE_OK={cf_report.attribution.additive_reconciled} "
+                    f"SPACE={cf_report.attribution.output_space}"
                 )
             return 0
 
