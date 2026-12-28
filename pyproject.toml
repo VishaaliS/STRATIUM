@@ -25,3 +25,9 @@ stratium = "stratium.cli:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["stratium*"]
+
+[tool.vercel]
+entrypoint = "stratium.api:app"
