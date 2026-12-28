@@ -1663,3 +1663,219 @@ export interface ValidationCentreReport {
   evidence_registry: EvidenceRegistryItem[];
   summary_notes: string[];
 }
+
+export interface HoldingSnapshot {
+  symbol: string;
+  sector: string;
+  quantity: number;
+  market_price_inr: number;
+  market_value_inr: number;
+  weight: number;
+  as_of_date: string;
+}
+
+export interface NetWorthDayPoint {
+  session_date: string;
+  equity_inr: number;
+  cash_inr: number;
+  holdings_inr: number;
+  velocity_inr_per_day: number | null;
+  momentum_pct: number | null;
+  holdings: HoldingSnapshot[];
+}
+
+export interface PriorWindowComparison {
+  window_label: string;
+  current_start: string;
+  current_end: string;
+  current_start_equity_inr: number;
+  current_end_equity_inr: number;
+  current_change_inr: number;
+  current_change_pct: number;
+  prior_start: string | null;
+  prior_end: string | null;
+  prior_change_inr: number | null;
+  prior_change_pct: number | null;
+  delta_change_inr: number | null;
+  delta_change_pct: number | null;
+  supported: boolean;
+  note: string;
+}
+
+export interface FlowRibbon {
+  ribbon_id: string;
+  symbol: string;
+  label: string;
+  category: "EQUITY" | "CASH";
+  sector: string;
+  amount_inr: number;
+  weight_of_total: number;
+  stage_holding_to_sector_inr: number;
+  stage_sector_to_total_inr: number;
+  stage_total_to_net_worth_inr: number;
+}
+
+export interface SectorFlowTotal {
+  sector: string;
+  amount_inr: number;
+  weight_of_total: number;
+  member_symbols: string[];
+}
+
+export interface NetWorthFlow {
+  as_of_date: string;
+  total_assets_inr: number;
+  total_liabilities_inr: number;
+  net_worth_inr: number;
+  cash_inr: number;
+  invested_inr: number;
+  reconciled: boolean;
+  reconciliation_diff_inr: number;
+  ribbons: FlowRibbon[];
+  sector_totals: SectorFlowTotal[];
+}
+
+export interface DividendSourceRow {
+  distribution_id: string;
+  session_date: string;
+  year_month: string;
+  symbol: string;
+  sector: string;
+  shares_entitled: number;
+  dividend_per_share_inr: number;
+  gross_amount_inr: number;
+  withholding_inr: number;
+  net_amount_inr: number;
+  entitlement_policy: string;
+  source_ref: string;
+}
+
+export type IncomeRowStatus = "REPORTED" | "ZERO_CONFIRMED" | "UNAVAILABLE";
+
+export interface MonthlyIncomeRow {
+  year_month: string;
+  dividend_net_inr: number | null;
+  realized_gain_inr: number;
+  total_cash_distribution_inr: number | null;
+  dividend_rows_count: number;
+  status: IncomeRowStatus;
+  note: string;
+}
+
+export interface HoldingIncomeRow {
+  symbol: string;
+  sector: string;
+  dividend_net_inr: number | null;
+  realized_gain_inr: number;
+  dividend_rows_count: number;
+  status: IncomeRowStatus;
+}
+
+export interface IncomeSummary {
+  availability_status: "AVAILABLE" | "ZERO_CONFIRMED" | "UNAVAILABLE";
+  unavailable_reason: string | null;
+  total_dividends_inr: number | null;
+  total_realized_gains_inr: number;
+  double_count_prevented: boolean;
+  entitlement_note: string;
+  source_rows: DividendSourceRow[];
+  by_month: MonthlyIncomeRow[];
+  by_holding: HoldingIncomeRow[];
+  reconciled_to_source_rows: boolean;
+}
+
+export interface NetWorthReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  partition: string;
+  universe_id: string;
+  as_of_date: string;
+  start_date: string;
+  end_date: string;
+  available_dates: string[];
+  available_range_presets: string[];
+  series: NetWorthDayPoint[];
+  selected_holdings: HoldingSnapshot[];
+  current_equity_inr: number;
+  current_cash_inr: number;
+  current_invested_inr: number;
+  period_change_inr: number;
+  period_change_pct: number;
+  prior_comparison: PriorWindowComparison;
+  velocity_supported: boolean;
+  momentum_supported: boolean;
+  flow: NetWorthFlow;
+  income: IncomeSummary;
+  warnings: string[];
+}
+
+export interface AllocationHolding {
+  symbol: string;
+  sector: string;
+  risk_band: "LOW_VOL" | "MODERATE" | "HIGH_BETA";
+  quantity: number;
+  avg_cost_inr: number;
+  market_price_inr: number;
+  book_cost_inr: number;
+  market_value_inr: number;
+  unrealized_pnl_inr: number;
+  unrealized_pnl_pct: number;
+  daily_move_pct: number;
+  period_return_pct: number;
+  actual_weight: number;
+  target_weight: number | null;
+  weight_gap_pp: number | null;
+  deviation_inr: number | null;
+}
+
+export interface GaugeSegment {
+  label: string;
+  amount_inr: number;
+  weight: number;
+  color: string;
+}
+
+export interface AllocationGauge {
+  gauge_id: string;
+  title: string;
+  subtitle: string;
+  centre_label: string;
+  centre_amount_inr: number;
+  single_account_fallback: boolean;
+  segments: GaugeSegment[];
+  total_amount_inr: number;
+  total_weight: number;
+}
+
+export interface TargetAllocationReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  partition: string;
+  universe_id: string;
+  portfolio_label: string;
+  as_of_date: string;
+  allocator_policy: "EQUAL_WEIGHT" | "UNAVAILABLE";
+  targets_available: boolean;
+  unavailable_targets_reason: string | null;
+  portfolio_value_inr: number;
+  cash_balance_inr: number;
+  invested_value_inr: number;
+  book_cost_inr: number;
+  unrealized_pnl_inr: number;
+  unrealized_pnl_pct: number;
+  holding_count: number;
+  cash_actual_weight: number;
+  cash_target_weight: number | null;
+  cash_gap_pp: number | null;
+  cash_deviation_inr: number | null;
+  cash_reconciled: boolean;
+  area_total_weight: number;
+  area_reconciled: boolean;
+  target_weight_sum: number | null;
+  reconciliation_diff_inr: number;
+  gauges: AllocationGauge[];
+  holdings: AllocationHolding[];
+  warnings: string[];
+}

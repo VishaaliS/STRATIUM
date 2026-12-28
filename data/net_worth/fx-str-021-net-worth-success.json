@@ -1,0 +1,4371 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "fx-str-021-net-worth-success",
+  "mode": "success",
+  "partition": "SYNTHETIC",
+  "universe_id": "NIFTY50-DEV-2022-12-30",
+  "as_of_date": "2022-12-30",
+  "start_date": "2022-08-19",
+  "end_date": "2022-12-30",
+  "available_dates": [
+    "2022-08-19",
+    "2022-08-22",
+    "2022-08-23",
+    "2022-08-24",
+    "2022-08-25",
+    "2022-08-26",
+    "2022-08-29",
+    "2022-08-30",
+    "2022-08-31",
+    "2022-09-01",
+    "2022-09-02",
+    "2022-09-05",
+    "2022-09-06",
+    "2022-09-07",
+    "2022-09-08",
+    "2022-09-09",
+    "2022-09-12",
+    "2022-09-13",
+    "2022-09-14",
+    "2022-09-15",
+    "2022-09-16",
+    "2022-09-19",
+    "2022-09-20",
+    "2022-09-21",
+    "2022-09-22",
+    "2022-09-23",
+    "2022-09-26",
+    "2022-09-27",
+    "2022-09-28",
+    "2022-09-29",
+    "2022-09-30",
+    "2022-10-03",
+    "2022-10-04",
+    "2022-10-05",
+    "2022-10-06",
+    "2022-10-07",
+    "2022-10-10",
+    "2022-10-11",
+    "2022-10-12",
+    "2022-10-13",
+    "2022-10-14",
+    "2022-10-17",
+    "2022-10-18",
+    "2022-10-19",
+    "2022-10-20",
+    "2022-10-21",
+    "2022-10-24",
+    "2022-10-25",
+    "2022-10-26",
+    "2022-10-27",
+    "2022-10-28",
+    "2022-10-31",
+    "2022-11-01",
+    "2022-11-02",
+    "2022-11-03",
+    "2022-11-04",
+    "2022-11-07",
+    "2022-11-08",
+    "2022-11-09",
+    "2022-11-10",
+    "2022-11-11",
+    "2022-11-14",
+    "2022-11-15",
+    "2022-11-16",
+    "2022-11-17",
+    "2022-11-18",
+    "2022-11-21",
+    "2022-11-22",
+    "2022-11-23",
+    "2022-11-24",
+    "2022-11-25",
+    "2022-11-28",
+    "2022-11-29",
+    "2022-11-30",
+    "2022-12-01",
+    "2022-12-02",
+    "2022-12-05",
+    "2022-12-06",
+    "2022-12-07",
+    "2022-12-08",
+    "2022-12-09",
+    "2022-12-12",
+    "2022-12-13",
+    "2022-12-14",
+    "2022-12-15",
+    "2022-12-16",
+    "2022-12-19",
+    "2022-12-20",
+    "2022-12-21",
+    "2022-12-22",
+    "2022-12-23",
+    "2022-12-26",
+    "2022-12-27",
+    "2022-12-28",
+    "2022-12-29",
+    "2022-12-30"
+  ],
+  "available_range_presets": [
+    "1W",
+    "1M",
+    "3M",
+    "ALL"
+  ],
+  "series": [
+    {
+      "session_date": "2022-08-19",
+      "equity_inr": 104205.52,
+      "cash_inr": 26450.0,
+      "holdings_inr": 77755.52,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1520.0,
+          "market_value_inr": 27360.0,
+          "weight": 0.262558,
+          "as_of_date": "2022-08-19"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3345.0,
+          "market_value_inr": 26760.0,
+          "weight": 0.2568,
+          "as_of_date": "2022-08-19"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1477.22,
+          "market_value_inr": 23635.52,
+          "weight": 0.226816,
+          "as_of_date": "2022-08-19"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-22",
+      "equity_inr": 104437.64,
+      "cash_inr": 26492.0,
+      "holdings_inr": 77945.64,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1525.74,
+          "market_value_inr": 27463.32,
+          "weight": 0.262964,
+          "as_of_date": "2022-08-22"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3346.59,
+          "market_value_inr": 26772.72,
+          "weight": 0.256351,
+          "as_of_date": "2022-08-22"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1481.85,
+          "market_value_inr": 23709.6,
+          "weight": 0.227022,
+          "as_of_date": "2022-08-22"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-23",
+      "equity_inr": 104650.04,
+      "cash_inr": 26534.0,
+      "holdings_inr": 78116.04,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1531.38,
+          "market_value_inr": 27564.84,
+          "weight": 0.2634,
+          "as_of_date": "2022-08-23"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3347.56,
+          "market_value_inr": 26780.48,
+          "weight": 0.255905,
+          "as_of_date": "2022-08-23"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1485.67,
+          "market_value_inr": 23770.72,
+          "weight": 0.227145,
+          "as_of_date": "2022-08-23"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-24",
+      "equity_inr": 104839.88,
+      "cash_inr": 26576.0,
+      "holdings_inr": 78263.88,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1536.82,
+          "market_value_inr": 27662.76,
+          "weight": 0.263857,
+          "as_of_date": "2022-08-24"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3347.94,
+          "market_value_inr": 26783.52,
+          "weight": 0.255471,
+          "as_of_date": "2022-08-24"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1488.6,
+          "market_value_inr": 23817.6,
+          "weight": 0.227181,
+          "as_of_date": "2022-08-24"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-25",
+      "equity_inr": 105004.64,
+      "cash_inr": 26618.0,
+      "holdings_inr": 78386.64,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1541.96,
+          "market_value_inr": 27755.28,
+          "weight": 0.264324,
+          "as_of_date": "2022-08-25"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3347.74,
+          "market_value_inr": 26781.92,
+          "weight": 0.255055,
+          "as_of_date": "2022-08-25"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1490.59,
+          "market_value_inr": 23849.44,
+          "weight": 0.227127,
+          "as_of_date": "2022-08-25"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-26",
+      "equity_inr": 105143.14,
+      "cash_inr": 26660.0,
+      "holdings_inr": 78483.14,
+      "velocity_inr_per_day": 187.52,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1546.73,
+          "market_value_inr": 27841.14,
+          "weight": 0.264793,
+          "as_of_date": "2022-08-26"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3347.01,
+          "market_value_inr": 26776.08,
+          "weight": 0.254663,
+          "as_of_date": "2022-08-26"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1491.62,
+          "market_value_inr": 23865.92,
+          "weight": 0.226985,
+          "as_of_date": "2022-08-26"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-29",
+      "equity_inr": 105254.3,
+      "cash_inr": 26702.0,
+      "holdings_inr": 78552.3,
+      "velocity_inr_per_day": 163.33,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1551.03,
+          "market_value_inr": 27918.54,
+          "weight": 0.265248,
+          "as_of_date": "2022-08-29"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3345.78,
+          "market_value_inr": 26766.24,
+          "weight": 0.254301,
+          "as_of_date": "2022-08-29"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1491.72,
+          "market_value_inr": 23867.52,
+          "weight": 0.226761,
+          "as_of_date": "2022-08-29"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-30",
+      "equity_inr": 105338.64,
+      "cash_inr": 26744.0,
+      "holdings_inr": 78594.64,
+      "velocity_inr_per_day": 137.72,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1554.8,
+          "market_value_inr": 27986.4,
+          "weight": 0.26568,
+          "as_of_date": "2022-08-30"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3344.13,
+          "market_value_inr": 26753.04,
+          "weight": 0.253972,
+          "as_of_date": "2022-08-30"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1490.95,
+          "market_value_inr": 23855.2,
+          "weight": 0.226462,
+          "as_of_date": "2022-08-30"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-08-31",
+      "equity_inr": 105397.44,
+      "cash_inr": 26786.0,
+      "holdings_inr": 78611.44,
+      "velocity_inr_per_day": 111.51,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1558.0,
+          "market_value_inr": 28044.0,
+          "weight": 0.266079,
+          "as_of_date": "2022-08-31"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3342.11,
+          "market_value_inr": 26736.88,
+          "weight": 0.253677,
+          "as_of_date": "2022-08-31"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1489.41,
+          "market_value_inr": 23830.56,
+          "weight": 0.226102,
+          "as_of_date": "2022-08-31"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-01",
+      "equity_inr": 105432.02,
+      "cash_inr": 26828.0,
+      "holdings_inr": 78604.02,
+      "velocity_inr_per_day": 85.48,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1560.57,
+          "market_value_inr": 28090.26,
+          "weight": 0.26643,
+          "as_of_date": "2022-09-01"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3339.78,
+          "market_value_inr": 26718.24,
+          "weight": 0.253417,
+          "as_of_date": "2022-09-01"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1487.22,
+          "market_value_inr": 23795.52,
+          "weight": 0.225695,
+          "as_of_date": "2022-09-01"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-02",
+      "equity_inr": 105445.3,
+      "cash_inr": 26870.0,
+      "holdings_inr": 78575.3,
+      "velocity_inr_per_day": 60.43,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1562.49,
+          "market_value_inr": 28124.82,
+          "weight": 0.266724,
+          "as_of_date": "2022-09-02"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3337.23,
+          "market_value_inr": 26697.84,
+          "weight": 0.253191,
+          "as_of_date": "2022-09-02"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1484.54,
+          "market_value_inr": 23752.64,
+          "weight": 0.22526,
+          "as_of_date": "2022-09-02"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-05",
+      "equity_inr": 105440.28,
+      "cash_inr": 26912.0,
+      "holdings_inr": 78528.28,
+      "velocity_inr_per_day": 37.2,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1563.74,
+          "market_value_inr": 28147.32,
+          "weight": 0.26695,
+          "as_of_date": "2022-09-05"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3334.54,
+          "market_value_inr": 26676.32,
+          "weight": 0.252999,
+          "as_of_date": "2022-09-05"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1481.54,
+          "market_value_inr": 23704.64,
+          "weight": 0.224816,
+          "as_of_date": "2022-09-05"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-06",
+      "equity_inr": 105420.94,
+      "cash_inr": 26954.0,
+      "holdings_inr": 78466.94,
+      "velocity_inr_per_day": 16.46,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1564.35,
+          "market_value_inr": 28158.3,
+          "weight": 0.267103,
+          "as_of_date": "2022-09-06"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3331.78,
+          "market_value_inr": 26654.24,
+          "weight": 0.252836,
+          "as_of_date": "2022-09-06"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1478.4,
+          "market_value_inr": 23654.4,
+          "weight": 0.22438,
+          "as_of_date": "2022-09-06"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-07",
+      "equity_inr": 105391.02,
+      "cash_inr": 26996.0,
+      "holdings_inr": 78395.02,
+      "velocity_inr_per_day": -1.28,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1564.31,
+          "market_value_inr": 28157.58,
+          "weight": 0.267172,
+          "as_of_date": "2022-09-07"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3329.04,
+          "market_value_inr": 26632.32,
+          "weight": 0.2527,
+          "as_of_date": "2022-09-07"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1475.32,
+          "market_value_inr": 23605.12,
+          "weight": 0.223977,
+          "as_of_date": "2022-09-07"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-08",
+      "equity_inr": 105354.86,
+      "cash_inr": 27038.0,
+      "holdings_inr": 78316.86,
+      "velocity_inr_per_day": -15.43,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1563.67,
+          "market_value_inr": 28146.06,
+          "weight": 0.267155,
+          "as_of_date": "2022-09-08"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3326.39,
+          "market_value_inr": 26611.12,
+          "weight": 0.252586,
+          "as_of_date": "2022-09-08"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1472.48,
+          "market_value_inr": 23559.68,
+          "weight": 0.223622,
+          "as_of_date": "2022-09-08"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-09",
+      "equity_inr": 105317.38,
+      "cash_inr": 27080.0,
+      "holdings_inr": 78237.38,
+      "velocity_inr_per_day": -25.58,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1562.49,
+          "market_value_inr": 28124.82,
+          "weight": 0.267048,
+          "as_of_date": "2022-09-09"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3323.93,
+          "market_value_inr": 26591.44,
+          "weight": 0.252489,
+          "as_of_date": "2022-09-09"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1470.07,
+          "market_value_inr": 23521.12,
+          "weight": 0.223336,
+          "as_of_date": "2022-09-09"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-12",
+      "equity_inr": 105282.26,
+      "cash_inr": 27122.0,
+      "holdings_inr": 78160.26,
+      "velocity_inr_per_day": -31.6,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1560.81,
+          "market_value_inr": 28094.58,
+          "weight": 0.26685,
+          "as_of_date": "2022-09-12"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3321.73,
+          "market_value_inr": 26573.84,
+          "weight": 0.252406,
+          "as_of_date": "2022-09-12"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1468.24,
+          "market_value_inr": 23491.84,
+          "weight": 0.223132,
+          "as_of_date": "2022-09-12"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-13",
+      "equity_inr": 105253.74,
+      "cash_inr": 27164.0,
+      "holdings_inr": 78089.74,
+      "velocity_inr_per_day": -33.44,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1558.71,
+          "market_value_inr": 28056.78,
+          "weight": 0.266563,
+          "as_of_date": "2022-09-13"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3319.86,
+          "market_value_inr": 26558.88,
+          "weight": 0.252332,
+          "as_of_date": "2022-09-13"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1467.13,
+          "market_value_inr": 23474.08,
+          "weight": 0.223024,
+          "as_of_date": "2022-09-13"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-14",
+      "equity_inr": 105236.1,
+      "cash_inr": 27206.0,
+      "holdings_inr": 78030.1,
+      "velocity_inr_per_day": -30.98,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1556.29,
+          "market_value_inr": 28013.22,
+          "weight": 0.266194,
+          "as_of_date": "2022-09-14"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3318.39,
+          "market_value_inr": 26547.12,
+          "weight": 0.252262,
+          "as_of_date": "2022-09-14"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1466.86,
+          "market_value_inr": 23469.76,
+          "weight": 0.22302,
+          "as_of_date": "2022-09-14"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-15",
+      "equity_inr": 105499.5,
+      "cash_inr": 27515.3,
+      "holdings_inr": 77984.2,
+      "velocity_inr_per_day": 28.93,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1553.62,
+          "market_value_inr": 27965.16,
+          "weight": 0.265074,
+          "as_of_date": "2022-09-15"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3317.38,
+          "market_value_inr": 26539.04,
+          "weight": 0.251556,
+          "as_of_date": "2022-09-15"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1467.5,
+          "market_value_inr": 23480.0,
+          "weight": 0.22256,
+          "as_of_date": "2022-09-15"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-16",
+      "equity_inr": 105512.28,
+      "cash_inr": 27557.3,
+      "holdings_inr": 77954.98,
+      "velocity_inr_per_day": 38.98,
+      "momentum_pct": 1.254,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1550.81,
+          "market_value_inr": 27914.58,
+          "weight": 0.264562,
+          "as_of_date": "2022-09-16"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3316.87,
+          "market_value_inr": 26534.96,
+          "weight": 0.251487,
+          "as_of_date": "2022-09-16"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1469.09,
+          "market_value_inr": 23505.44,
+          "weight": 0.222774,
+          "as_of_date": "2022-09-16"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-19",
+      "equity_inr": 105544.18,
+      "cash_inr": 27599.3,
+      "holdings_inr": 77944.88,
+      "velocity_inr_per_day": 52.38,
+      "momentum_pct": 1.06,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1547.96,
+          "market_value_inr": 27863.28,
+          "weight": 0.263996,
+          "as_of_date": "2022-09-19"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3316.92,
+          "market_value_inr": 26535.36,
+          "weight": 0.251415,
+          "as_of_date": "2022-09-19"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1471.64,
+          "market_value_inr": 23546.24,
+          "weight": 0.223094,
+          "as_of_date": "2022-09-19"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-20",
+      "equity_inr": 105596.26,
+      "cash_inr": 27641.3,
+      "holdings_inr": 77954.96,
+      "velocity_inr_per_day": 68.5,
+      "momentum_pct": 0.904,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1545.16,
+          "market_value_inr": 27812.88,
+          "weight": 0.263389,
+          "as_of_date": "2022-09-20"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3317.56,
+          "market_value_inr": 26540.48,
+          "weight": 0.251339,
+          "as_of_date": "2022-09-20"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1475.1,
+          "market_value_inr": 23601.6,
+          "weight": 0.223508,
+          "as_of_date": "2022-09-20"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-21",
+      "equity_inr": 105669.64,
+      "cash_inr": 27683.3,
+      "holdings_inr": 77986.34,
+      "velocity_inr_per_day": 86.71,
+      "momentum_pct": 0.791,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1542.53,
+          "market_value_inr": 27765.54,
+          "weight": 0.262758,
+          "as_of_date": "2022-09-21"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3318.8,
+          "market_value_inr": 26550.4,
+          "weight": 0.251259,
+          "as_of_date": "2022-09-21"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1479.4,
+          "market_value_inr": 23670.4,
+          "weight": 0.224004,
+          "as_of_date": "2022-09-21"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-22",
+      "equity_inr": 105764.48,
+      "cash_inr": 27725.3,
+      "holdings_inr": 78039.18,
+      "velocity_inr_per_day": 53.0,
+      "momentum_pct": 0.724,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1540.15,
+          "market_value_inr": 27722.7,
+          "weight": 0.262117,
+          "as_of_date": "2022-09-22"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3320.66,
+          "market_value_inr": 26565.28,
+          "weight": 0.251174,
+          "as_of_date": "2022-09-22"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1484.45,
+          "market_value_inr": 23751.2,
+          "weight": 0.224567,
+          "as_of_date": "2022-09-22"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-23",
+      "equity_inr": 105880.0,
+      "cash_inr": 27767.3,
+      "holdings_inr": 78112.7,
+      "velocity_inr_per_day": 73.54,
+      "momentum_pct": 0.701,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1538.11,
+          "market_value_inr": 27685.98,
+          "weight": 0.261485,
+          "as_of_date": "2022-09-23"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3323.14,
+          "market_value_inr": 26585.12,
+          "weight": 0.251087,
+          "as_of_date": "2022-09-23"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1490.1,
+          "market_value_inr": 23841.6,
+          "weight": 0.225176,
+          "as_of_date": "2022-09-23"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-26",
+      "equity_inr": 106015.36,
+      "cash_inr": 27809.3,
+      "holdings_inr": 78206.06,
+      "velocity_inr_per_day": 94.24,
+      "momentum_pct": 0.723,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1536.51,
+          "market_value_inr": 27657.18,
+          "weight": 0.260879,
+          "as_of_date": "2022-09-26"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3326.23,
+          "market_value_inr": 26609.84,
+          "weight": 0.251,
+          "as_of_date": "2022-09-26"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1496.19,
+          "market_value_inr": 23939.04,
+          "weight": 0.225807,
+          "as_of_date": "2022-09-26"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-27",
+      "equity_inr": 106168.92,
+      "cash_inr": 27851.3,
+      "holdings_inr": 78317.62,
+      "velocity_inr_per_day": 114.53,
+      "momentum_pct": 0.788,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1535.41,
+          "market_value_inr": 27637.38,
+          "weight": 0.260315,
+          "as_of_date": "2022-09-27"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3329.91,
+          "market_value_inr": 26639.28,
+          "weight": 0.250914,
+          "as_of_date": "2022-09-27"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1502.56,
+          "market_value_inr": 24040.96,
+          "weight": 0.226441,
+          "as_of_date": "2022-09-27"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-28",
+      "equity_inr": 106337.98,
+      "cash_inr": 27893.3,
+      "holdings_inr": 78444.68,
+      "velocity_inr_per_day": 133.67,
+      "momentum_pct": 0.892,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1534.86,
+          "market_value_inr": 27627.48,
+          "weight": 0.259808,
+          "as_of_date": "2022-09-28"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3334.15,
+          "market_value_inr": 26673.2,
+          "weight": 0.250834,
+          "as_of_date": "2022-09-28"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1509.0,
+          "market_value_inr": 24144.0,
+          "weight": 0.22705,
+          "as_of_date": "2022-09-28"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-29",
+      "equity_inr": 106520.52,
+      "cash_inr": 27935.3,
+      "holdings_inr": 78585.22,
+      "velocity_inr_per_day": 151.21,
+      "momentum_pct": 1.032,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1534.93,
+          "market_value_inr": 27628.74,
+          "weight": 0.259375,
+          "as_of_date": "2022-09-29"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3338.9,
+          "market_value_inr": 26711.2,
+          "weight": 0.250761,
+          "as_of_date": "2022-09-29"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1515.33,
+          "market_value_inr": 24245.28,
+          "weight": 0.227611,
+          "as_of_date": "2022-09-29"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-09-30",
+      "equity_inr": 106713.36,
+      "cash_inr": 27977.3,
+      "holdings_inr": 78736.06,
+      "velocity_inr_per_day": 166.67,
+      "momentum_pct": 1.203,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1535.63,
+          "market_value_inr": 27641.34,
+          "weight": 0.259024,
+          "as_of_date": "2022-09-30"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3344.12,
+          "market_value_inr": 26752.96,
+          "weight": 0.250699,
+          "as_of_date": "2022-09-30"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1521.36,
+          "market_value_inr": 24341.76,
+          "weight": 0.228104,
+          "as_of_date": "2022-09-30"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-03",
+      "equity_inr": 106914.02,
+      "cash_inr": 28019.3,
+      "holdings_inr": 78894.72,
+      "velocity_inr_per_day": 179.73,
+      "momentum_pct": 1.398,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1537.0,
+          "market_value_inr": 27666.0,
+          "weight": 0.258769,
+          "as_of_date": "2022-10-03"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3349.75,
+          "market_value_inr": 26798.0,
+          "weight": 0.25065,
+          "as_of_date": "2022-10-03"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1526.92,
+          "market_value_inr": 24430.72,
+          "weight": 0.228508,
+          "as_of_date": "2022-10-03"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-04",
+      "equity_inr": 107118.94,
+      "cash_inr": 28061.3,
+      "holdings_inr": 79057.64,
+      "velocity_inr_per_day": 190.0,
+      "momentum_pct": 1.611,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1539.02,
+          "market_value_inr": 27702.36,
+          "weight": 0.258613,
+          "as_of_date": "2022-10-04"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3355.71,
+          "market_value_inr": 26845.68,
+          "weight": 0.250616,
+          "as_of_date": "2022-10-04"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1531.85,
+          "market_value_inr": 24509.6,
+          "weight": 0.228807,
+          "as_of_date": "2022-10-04"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-05",
+      "equity_inr": 107325.56,
+      "cash_inr": 28103.3,
+      "holdings_inr": 79222.26,
+      "velocity_inr_per_day": 197.52,
+      "momentum_pct": 1.836,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1541.69,
+          "market_value_inr": 27750.42,
+          "weight": 0.258563,
+          "as_of_date": "2022-10-05"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3361.94,
+          "market_value_inr": 26895.52,
+          "weight": 0.250598,
+          "as_of_date": "2022-10-05"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1536.02,
+          "market_value_inr": 24576.32,
+          "weight": 0.228989,
+          "as_of_date": "2022-10-05"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-06",
+      "equity_inr": 107531.18,
+      "cash_inr": 28145.3,
+      "holdings_inr": 79385.88,
+      "velocity_inr_per_day": 202.13,
+      "momentum_pct": 2.066,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1544.98,
+          "market_value_inr": 27809.64,
+          "weight": 0.258619,
+          "as_of_date": "2022-10-06"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3368.37,
+          "market_value_inr": 26946.96,
+          "weight": 0.250597,
+          "as_of_date": "2022-10-06"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1539.33,
+          "market_value_inr": 24629.28,
+          "weight": 0.229043,
+          "as_of_date": "2022-10-06"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-07",
+      "equity_inr": 107733.14,
+      "cash_inr": 28187.3,
+      "holdings_inr": 79545.84,
+      "velocity_inr_per_day": 203.96,
+      "momentum_pct": 2.294,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1548.84,
+          "market_value_inr": 27879.12,
+          "weight": 0.258779,
+          "as_of_date": "2022-10-07"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3374.9,
+          "market_value_inr": 26999.2,
+          "weight": 0.250612,
+          "as_of_date": "2022-10-07"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1541.72,
+          "market_value_inr": 24667.52,
+          "weight": 0.228969,
+          "as_of_date": "2022-10-07"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-10",
+      "equity_inr": 107929.18,
+      "cash_inr": 28229.3,
+      "holdings_inr": 79699.88,
+      "velocity_inr_per_day": 203.03,
+      "momentum_pct": 2.514,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1553.22,
+          "market_value_inr": 27957.96,
+          "weight": 0.25904,
+          "as_of_date": "2022-10-10"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3381.46,
+          "market_value_inr": 27051.68,
+          "weight": 0.250643,
+          "as_of_date": "2022-10-10"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1543.14,
+          "market_value_inr": 24690.24,
+          "weight": 0.228763,
+          "as_of_date": "2022-10-10"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-11",
+      "equity_inr": 108118.04,
+      "cash_inr": 28271.3,
+      "holdings_inr": 79846.74,
+      "velocity_inr_per_day": 199.82,
+      "momentum_pct": 2.721,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1558.05,
+          "market_value_inr": 28044.9,
+          "weight": 0.259391,
+          "as_of_date": "2022-10-11"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3387.97,
+          "market_value_inr": 27103.76,
+          "weight": 0.250687,
+          "as_of_date": "2022-10-11"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1543.63,
+          "market_value_inr": 24698.08,
+          "weight": 0.228436,
+          "as_of_date": "2022-10-11"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-12",
+      "equity_inr": 108297.88,
+      "cash_inr": 28313.3,
+      "holdings_inr": 79984.58,
+      "velocity_inr_per_day": 194.46,
+      "momentum_pct": 2.909,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1563.25,
+          "market_value_inr": 28138.5,
+          "weight": 0.259825,
+          "as_of_date": "2022-10-12"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3394.34,
+          "market_value_inr": 27154.72,
+          "weight": 0.250741,
+          "as_of_date": "2022-10-12"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1543.21,
+          "market_value_inr": 24691.36,
+          "weight": 0.227995,
+          "as_of_date": "2022-10-12"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-13",
+      "equity_inr": 108468.12,
+      "cash_inr": 28355.3,
+      "holdings_inr": 80112.82,
+      "velocity_inr_per_day": 187.39,
+      "momentum_pct": 2.814,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1568.73,
+          "market_value_inr": 28237.14,
+          "weight": 0.260327,
+          "as_of_date": "2022-10-13"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3400.5,
+          "market_value_inr": 27204.0,
+          "weight": 0.250802,
+          "as_of_date": "2022-10-13"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1541.98,
+          "market_value_inr": 24671.68,
+          "weight": 0.227456,
+          "as_of_date": "2022-10-13"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-14",
+      "equity_inr": 108627.84,
+      "cash_inr": 28397.3,
+      "holdings_inr": 80230.54,
+      "velocity_inr_per_day": 178.94,
+      "momentum_pct": 2.953,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1574.39,
+          "market_value_inr": 28339.02,
+          "weight": 0.260882,
+          "as_of_date": "2022-10-14"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3406.36,
+          "market_value_inr": 27250.88,
+          "weight": 0.250865,
+          "as_of_date": "2022-10-14"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1540.04,
+          "market_value_inr": 24640.64,
+          "weight": 0.226835,
+          "as_of_date": "2022-10-14"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-17",
+      "equity_inr": 108777.42,
+      "cash_inr": 28439.3,
+      "holdings_inr": 80338.12,
+      "velocity_inr_per_day": 169.65,
+      "momentum_pct": 3.063,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1580.14,
+          "market_value_inr": 28442.52,
+          "weight": 0.261474,
+          "as_of_date": "2022-10-17"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3411.87,
+          "market_value_inr": 27294.96,
+          "weight": 0.250925,
+          "as_of_date": "2022-10-17"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1537.54,
+          "market_value_inr": 24600.64,
+          "weight": 0.226156,
+          "as_of_date": "2022-10-17"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-18",
+      "equity_inr": 108916.88,
+      "cash_inr": 28481.3,
+      "holdings_inr": 80435.58,
+      "velocity_inr_per_day": 159.77,
+      "momentum_pct": 3.145,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1585.87,
+          "market_value_inr": 28545.66,
+          "weight": 0.262087,
+          "as_of_date": "2022-10-18"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3416.94,
+          "market_value_inr": 27335.52,
+          "weight": 0.250976,
+          "as_of_date": "2022-10-18"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1534.65,
+          "market_value_inr": 24554.4,
+          "weight": 0.225442,
+          "as_of_date": "2022-10-18"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-19",
+      "equity_inr": 109046.9,
+      "cash_inr": 28523.3,
+      "holdings_inr": 80523.6,
+      "velocity_inr_per_day": 149.8,
+      "momentum_pct": 3.196,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1591.48,
+          "market_value_inr": 28646.64,
+          "weight": 0.2627,
+          "as_of_date": "2022-10-19"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3421.54,
+          "market_value_inr": 27372.32,
+          "weight": 0.251014,
+          "as_of_date": "2022-10-19"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1531.54,
+          "market_value_inr": 24504.64,
+          "weight": 0.224717,
+          "as_of_date": "2022-10-19"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-20",
+      "equity_inr": 109312.74,
+      "cash_inr": 28709.3,
+      "holdings_inr": 80603.44,
+      "velocity_inr_per_day": 168.92,
+      "momentum_pct": 3.355,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1596.88,
+          "market_value_inr": 28743.84,
+          "weight": 0.262951,
+          "as_of_date": "2022-10-20"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3425.61,
+          "market_value_inr": 27404.88,
+          "weight": 0.250702,
+          "as_of_date": "2022-10-20"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1528.42,
+          "market_value_inr": 24454.72,
+          "weight": 0.223713,
+          "as_of_date": "2022-10-20"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-21",
+      "equity_inr": 109426.84,
+      "cash_inr": 28751.3,
+      "holdings_inr": 80675.54,
+      "velocity_inr_per_day": 159.8,
+      "momentum_pct": 3.35,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1601.97,
+          "market_value_inr": 28835.46,
+          "weight": 0.263514,
+          "as_of_date": "2022-10-21"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3429.11,
+          "market_value_inr": 27432.88,
+          "weight": 0.250696,
+          "as_of_date": "2022-10-21"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1525.45,
+          "market_value_inr": 24407.2,
+          "weight": 0.223046,
+          "as_of_date": "2022-10-21"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-24",
+      "equity_inr": 109534.7,
+      "cash_inr": 28793.3,
+      "holdings_inr": 80741.4,
+      "velocity_inr_per_day": 151.46,
+      "momentum_pct": 3.32,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1606.66,
+          "market_value_inr": 28919.88,
+          "weight": 0.264025,
+          "as_of_date": "2022-10-24"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3432.01,
+          "market_value_inr": 27456.08,
+          "weight": 0.250661,
+          "as_of_date": "2022-10-24"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1522.84,
+          "market_value_inr": 24365.44,
+          "weight": 0.222445,
+          "as_of_date": "2022-10-24"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-25",
+      "equity_inr": 109637.72,
+      "cash_inr": 28835.3,
+      "holdings_inr": 80802.42,
+      "velocity_inr_per_day": 144.17,
+      "momentum_pct": 3.267,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1610.89,
+          "market_value_inr": 28996.02,
+          "weight": 0.264471,
+          "as_of_date": "2022-10-25"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3434.3,
+          "market_value_inr": 27474.4,
+          "weight": 0.250593,
+          "as_of_date": "2022-10-25"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1520.75,
+          "market_value_inr": 24332.0,
+          "weight": 0.221931,
+          "as_of_date": "2022-10-25"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-26",
+      "equity_inr": 109736.52,
+      "cash_inr": 28877.3,
+      "holdings_inr": 80859.22,
+      "velocity_inr_per_day": 137.92,
+      "momentum_pct": 3.196,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1614.57,
+          "market_value_inr": 29062.26,
+          "weight": 0.264837,
+          "as_of_date": "2022-10-26"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3435.96,
+          "market_value_inr": 27487.68,
+          "weight": 0.250488,
+          "as_of_date": "2022-10-26"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1519.33,
+          "market_value_inr": 24309.28,
+          "weight": 0.221524,
+          "as_of_date": "2022-10-26"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-27",
+      "equity_inr": 109832.64,
+      "cash_inr": 28919.3,
+      "holdings_inr": 80913.34,
+      "velocity_inr_per_day": 103.98,
+      "momentum_pct": 3.109,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1617.67,
+          "market_value_inr": 29118.06,
+          "weight": 0.265113,
+          "as_of_date": "2022-10-27"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3437.01,
+          "market_value_inr": 27496.08,
+          "weight": 0.250345,
+          "as_of_date": "2022-10-27"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1518.7,
+          "market_value_inr": 24299.2,
+          "weight": 0.221238,
+          "as_of_date": "2022-10-27"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-28",
+      "equity_inr": 109926.68,
+      "cash_inr": 28961.3,
+      "holdings_inr": 80965.38,
+      "velocity_inr_per_day": 99.97,
+      "momentum_pct": 3.011,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1620.13,
+          "market_value_inr": 29162.34,
+          "weight": 0.265289,
+          "as_of_date": "2022-10-28"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3437.46,
+          "market_value_inr": 27499.68,
+          "weight": 0.250164,
+          "as_of_date": "2022-10-28"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1518.96,
+          "market_value_inr": 24303.36,
+          "weight": 0.221087,
+          "as_of_date": "2022-10-28"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-10-31",
+      "equity_inr": 110019.44,
+      "cash_inr": 29003.3,
+      "holdings_inr": 81016.14,
+      "velocity_inr_per_day": 96.95,
+      "momentum_pct": 2.905,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1621.95,
+          "market_value_inr": 29195.1,
+          "weight": 0.265363,
+          "as_of_date": "2022-10-31"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3437.33,
+          "market_value_inr": 27498.64,
+          "weight": 0.249943,
+          "as_of_date": "2022-10-31"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1520.15,
+          "market_value_inr": 24322.4,
+          "weight": 0.221074,
+          "as_of_date": "2022-10-31"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-01",
+      "equity_inr": 110337.78,
+      "cash_inr": 13845.3,
+      "holdings_inr": 96492.48,
+      "velocity_inr_per_day": 140.01,
+      "momentum_pct": 3.005,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1623.1,
+          "market_value_inr": 29215.8,
+          "weight": 0.264785,
+          "as_of_date": "2022-11-01"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3436.66,
+          "market_value_inr": 27493.28,
+          "weight": 0.249174,
+          "as_of_date": "2022-11-01"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1522.3,
+          "market_value_inr": 24356.8,
+          "weight": 0.220748,
+          "as_of_date": "2022-11-01"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2571.1,
+          "market_value_inr": 15426.6,
+          "weight": 0.139812,
+          "as_of_date": "2022-11-01"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-02",
+      "equity_inr": 110433.44,
+      "cash_inr": 13887.3,
+      "holdings_inr": 96546.14,
+      "velocity_inr_per_day": 139.38,
+      "momentum_pct": 2.896,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1623.6,
+          "market_value_inr": 29224.8,
+          "weight": 0.264637,
+          "as_of_date": "2022-11-02"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3435.5,
+          "market_value_inr": 27484.0,
+          "weight": 0.248874,
+          "as_of_date": "2022-11-02"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1525.39,
+          "market_value_inr": 24406.24,
+          "weight": 0.221004,
+          "as_of_date": "2022-11-02"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2571.85,
+          "market_value_inr": 15431.1,
+          "weight": 0.139732,
+          "as_of_date": "2022-11-02"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-03",
+      "equity_inr": 110532.94,
+      "cash_inr": 13929.3,
+      "holdings_inr": 96603.64,
+      "velocity_inr_per_day": 140.06,
+      "momentum_pct": 2.792,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1623.47,
+          "market_value_inr": 29222.46,
+          "weight": 0.264378,
+          "as_of_date": "2022-11-03"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3433.89,
+          "market_value_inr": 27471.12,
+          "weight": 0.248533,
+          "as_of_date": "2022-11-03"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1529.35,
+          "market_value_inr": 24469.6,
+          "weight": 0.221378,
+          "as_of_date": "2022-11-03"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2573.41,
+          "market_value_inr": 15440.46,
+          "weight": 0.139691,
+          "as_of_date": "2022-11-03"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-04",
+      "equity_inr": 110636.46,
+      "cash_inr": 13971.3,
+      "holdings_inr": 96665.16,
+      "velocity_inr_per_day": 141.96,
+      "momentum_pct": 2.695,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1622.74,
+          "market_value_inr": 29209.32,
+          "weight": 0.264012,
+          "as_of_date": "2022-11-04"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3431.91,
+          "market_value_inr": 27455.28,
+          "weight": 0.248158,
+          "as_of_date": "2022-11-04"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1534.11,
+          "market_value_inr": 24545.76,
+          "weight": 0.22186,
+          "as_of_date": "2022-11-04"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2575.8,
+          "market_value_inr": 15454.8,
+          "weight": 0.13969,
+          "as_of_date": "2022-11-04"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-07",
+      "equity_inr": 110743.16,
+      "cash_inr": 14013.3,
+      "holdings_inr": 96729.86,
+      "velocity_inr_per_day": 144.74,
+      "momentum_pct": 2.607,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1621.47,
+          "market_value_inr": 29186.46,
+          "weight": 0.263551,
+          "as_of_date": "2022-11-07"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3429.62,
+          "market_value_inr": 27436.96,
+          "weight": 0.247753,
+          "as_of_date": "2022-11-07"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1539.52,
+          "market_value_inr": 24632.32,
+          "weight": 0.222427,
+          "as_of_date": "2022-11-07"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2579.02,
+          "market_value_inr": 15474.12,
+          "weight": 0.13973,
+          "as_of_date": "2022-11-07"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-08",
+      "equity_inr": 110852.3,
+      "cash_inr": 14055.3,
+      "holdings_inr": 96797.0,
+      "velocity_inr_per_day": 102.9,
+      "momentum_pct": 2.529,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1619.72,
+          "market_value_inr": 29154.96,
+          "weight": 0.263007,
+          "as_of_date": "2022-11-08"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3427.09,
+          "market_value_inr": 27416.72,
+          "weight": 0.247327,
+          "as_of_date": "2022-11-08"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1545.45,
+          "market_value_inr": 24727.2,
+          "weight": 0.223064,
+          "as_of_date": "2022-11-08"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2583.02,
+          "market_value_inr": 15498.12,
+          "weight": 0.139809,
+          "as_of_date": "2022-11-08"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-09",
+      "equity_inr": 110963.14,
+      "cash_inr": 14097.3,
+      "holdings_inr": 96865.84,
+      "velocity_inr_per_day": 105.94,
+      "momentum_pct": 2.461,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1617.57,
+          "market_value_inr": 29116.26,
+          "weight": 0.262396,
+          "as_of_date": "2022-11-09"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3424.41,
+          "market_value_inr": 27395.28,
+          "weight": 0.246886,
+          "as_of_date": "2022-11-09"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1551.73,
+          "market_value_inr": 24827.68,
+          "weight": 0.223747,
+          "as_of_date": "2022-11-09"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2587.77,
+          "market_value_inr": 15526.62,
+          "weight": 0.139926,
+          "as_of_date": "2022-11-09"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-10",
+      "equity_inr": 111073.84,
+      "cash_inr": 14139.3,
+      "holdings_inr": 96934.54,
+      "velocity_inr_per_day": 108.18,
+      "momentum_pct": 2.402,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1615.09,
+          "market_value_inr": 29071.62,
+          "weight": 0.261732,
+          "as_of_date": "2022-11-10"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3421.66,
+          "market_value_inr": 27373.28,
+          "weight": 0.246442,
+          "as_of_date": "2022-11-10"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1558.16,
+          "market_value_inr": 24930.56,
+          "weight": 0.22445,
+          "as_of_date": "2022-11-10"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2593.18,
+          "market_value_inr": 15559.08,
+          "weight": 0.140079,
+          "as_of_date": "2022-11-10"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-11",
+      "equity_inr": 111183.76,
+      "cash_inr": 14181.3,
+      "holdings_inr": 97002.46,
+      "velocity_inr_per_day": 109.46,
+      "momentum_pct": 2.353,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1612.4,
+          "market_value_inr": 29023.2,
+          "weight": 0.261038,
+          "as_of_date": "2022-11-11"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3418.91,
+          "market_value_inr": 27351.28,
+          "weight": 0.246001,
+          "as_of_date": "2022-11-11"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1564.56,
+          "market_value_inr": 25032.96,
+          "weight": 0.225149,
+          "as_of_date": "2022-11-11"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2599.17,
+          "market_value_inr": 15595.02,
+          "weight": 0.140263,
+          "as_of_date": "2022-11-11"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-14",
+      "equity_inr": 111290.96,
+      "cash_inr": 14223.3,
+      "holdings_inr": 97067.66,
+      "velocity_inr_per_day": 109.56,
+      "momentum_pct": 2.311,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1609.57,
+          "market_value_inr": 28972.26,
+          "weight": 0.260329,
+          "as_of_date": "2022-11-14"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3416.25,
+          "market_value_inr": 27330.0,
+          "weight": 0.245573,
+          "as_of_date": "2022-11-14"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1570.73,
+          "market_value_inr": 25131.68,
+          "weight": 0.22582,
+          "as_of_date": "2022-11-14"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2605.62,
+          "market_value_inr": 15633.72,
+          "weight": 0.140476,
+          "as_of_date": "2022-11-14"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-15",
+      "equity_inr": 111395.02,
+      "cash_inr": 14265.3,
+      "holdings_inr": 97129.72,
+      "velocity_inr_per_day": 108.54,
+      "momentum_pct": 2.275,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1606.72,
+          "market_value_inr": 28920.96,
+          "weight": 0.259625,
+          "as_of_date": "2022-11-15"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3413.76,
+          "market_value_inr": 27310.08,
+          "weight": 0.245164,
+          "as_of_date": "2022-11-15"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1576.51,
+          "market_value_inr": 25224.16,
+          "weight": 0.226439,
+          "as_of_date": "2022-11-15"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2612.42,
+          "market_value_inr": 15674.52,
+          "weight": 0.140711,
+          "as_of_date": "2022-11-15"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-16",
+      "equity_inr": 111494.72,
+      "cash_inr": 14307.3,
+      "holdings_inr": 97187.42,
+      "velocity_inr_per_day": 106.32,
+      "momentum_pct": 2.245,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1603.95,
+          "market_value_inr": 28871.1,
+          "weight": 0.258946,
+          "as_of_date": "2022-11-16"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3411.52,
+          "market_value_inr": 27292.16,
+          "weight": 0.244784,
+          "as_of_date": "2022-11-16"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1581.72,
+          "market_value_inr": 25307.52,
+          "weight": 0.226984,
+          "as_of_date": "2022-11-16"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2619.44,
+          "market_value_inr": 15716.64,
+          "weight": 0.140963,
+          "as_of_date": "2022-11-16"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-17",
+      "equity_inr": 111589.18,
+      "cash_inr": 14349.3,
+      "holdings_inr": 97239.88,
+      "velocity_inr_per_day": 103.07,
+      "momentum_pct": 2.083,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1601.35,
+          "market_value_inr": 28824.3,
+          "weight": 0.258307,
+          "as_of_date": "2022-11-17"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3409.61,
+          "market_value_inr": 27276.88,
+          "weight": 0.24444,
+          "as_of_date": "2022-11-17"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1586.22,
+          "market_value_inr": 25379.52,
+          "weight": 0.227437,
+          "as_of_date": "2022-11-17"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2626.53,
+          "market_value_inr": 15759.18,
+          "weight": 0.141225,
+          "as_of_date": "2022-11-17"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-18",
+      "equity_inr": 111678.2,
+      "cash_inr": 14391.3,
+      "holdings_inr": 97286.9,
+      "velocity_inr_per_day": 98.89,
+      "momentum_pct": 2.057,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1599.02,
+          "market_value_inr": 28782.36,
+          "weight": 0.257726,
+          "as_of_date": "2022-11-18"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3408.09,
+          "market_value_inr": 27264.72,
+          "weight": 0.244136,
+          "as_of_date": "2022-11-18"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1589.9,
+          "market_value_inr": 25438.4,
+          "weight": 0.227783,
+          "as_of_date": "2022-11-18"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2633.57,
+          "market_value_inr": 15801.42,
+          "weight": 0.141491,
+          "as_of_date": "2022-11-18"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-21",
+      "equity_inr": 111761.4,
+      "cash_inr": 14433.3,
+      "holdings_inr": 97328.1,
+      "velocity_inr_per_day": 94.09,
+      "momentum_pct": 2.033,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1597.05,
+          "market_value_inr": 28746.9,
+          "weight": 0.257217,
+          "as_of_date": "2022-11-21"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3407.01,
+          "market_value_inr": 27256.08,
+          "weight": 0.243877,
+          "as_of_date": "2022-11-21"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1592.67,
+          "market_value_inr": 25482.72,
+          "weight": 0.22801,
+          "as_of_date": "2022-11-21"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2640.4,
+          "market_value_inr": 15842.4,
+          "weight": 0.141752,
+          "as_of_date": "2022-11-21"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-22",
+      "equity_inr": 111839.7,
+      "cash_inr": 14475.3,
+      "holdings_inr": 97364.4,
+      "velocity_inr_per_day": 88.94,
+      "momentum_pct": 2.008,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1595.52,
+          "market_value_inr": 28719.36,
+          "weight": 0.25679,
+          "as_of_date": "2022-11-22"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3406.44,
+          "market_value_inr": 27251.52,
+          "weight": 0.243666,
+          "as_of_date": "2022-11-22"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1594.5,
+          "market_value_inr": 25512.0,
+          "weight": 0.228112,
+          "as_of_date": "2022-11-22"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2646.92,
+          "market_value_inr": 15881.52,
+          "weight": 0.142003,
+          "as_of_date": "2022-11-22"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-23",
+      "equity_inr": 111913.62,
+      "cash_inr": 14517.3,
+      "holdings_inr": 97396.32,
+      "velocity_inr_per_day": 83.78,
+      "momentum_pct": 1.984,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1594.5,
+          "market_value_inr": 28701.0,
+          "weight": 0.256457,
+          "as_of_date": "2022-11-23"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3406.42,
+          "market_value_inr": 27251.36,
+          "weight": 0.243504,
+          "as_of_date": "2022-11-23"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1595.38,
+          "market_value_inr": 25526.08,
+          "weight": 0.228087,
+          "as_of_date": "2022-11-23"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2652.98,
+          "market_value_inr": 15917.88,
+          "weight": 0.142234,
+          "as_of_date": "2022-11-23"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-24",
+      "equity_inr": 111984.04,
+      "cash_inr": 14559.3,
+      "holdings_inr": 97424.74,
+      "velocity_inr_per_day": 78.97,
+      "momentum_pct": 1.959,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1594.05,
+          "market_value_inr": 28692.9,
+          "weight": 0.256223,
+          "as_of_date": "2022-11-24"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3406.98,
+          "market_value_inr": 27255.84,
+          "weight": 0.24339,
+          "as_of_date": "2022-11-24"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1595.32,
+          "market_value_inr": 25525.12,
+          "weight": 0.227935,
+          "as_of_date": "2022-11-24"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2658.48,
+          "market_value_inr": 15950.88,
+          "weight": 0.142439,
+          "as_of_date": "2022-11-24"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-25",
+      "equity_inr": 112052.98,
+      "cash_inr": 14601.3,
+      "holdings_inr": 97451.68,
+      "velocity_inr_per_day": 74.96,
+      "momentum_pct": 1.934,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1594.21,
+          "market_value_inr": 28695.78,
+          "weight": 0.256091,
+          "as_of_date": "2022-11-25"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3408.15,
+          "market_value_inr": 27265.2,
+          "weight": 0.243324,
+          "as_of_date": "2022-11-25"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1594.42,
+          "market_value_inr": 25510.72,
+          "weight": 0.227667,
+          "as_of_date": "2022-11-25"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2663.33,
+          "market_value_inr": 15979.98,
+          "weight": 0.142611,
+          "as_of_date": "2022-11-25"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-28",
+      "equity_inr": 112121.96,
+      "cash_inr": 14643.3,
+      "holdings_inr": 97478.66,
+      "velocity_inr_per_day": 72.11,
+      "momentum_pct": 1.911,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1595.02,
+          "market_value_inr": 28710.36,
+          "weight": 0.256064,
+          "as_of_date": "2022-11-28"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3409.93,
+          "market_value_inr": 27279.44,
+          "weight": 0.243301,
+          "as_of_date": "2022-11-28"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1592.76,
+          "market_value_inr": 25484.16,
+          "weight": 0.22729,
+          "as_of_date": "2022-11-28"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2667.45,
+          "market_value_inr": 16004.7,
+          "weight": 0.142744,
+          "as_of_date": "2022-11-28"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-29",
+      "equity_inr": 112193.1,
+      "cash_inr": 14685.3,
+      "holdings_inr": 97507.8,
+      "velocity_inr_per_day": 70.68,
+      "momentum_pct": 1.681,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1596.49,
+          "market_value_inr": 28736.82,
+          "weight": 0.256137,
+          "as_of_date": "2022-11-29"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3412.34,
+          "market_value_inr": 27298.72,
+          "weight": 0.243319,
+          "as_of_date": "2022-11-29"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1590.47,
+          "market_value_inr": 25447.52,
+          "weight": 0.226819,
+          "as_of_date": "2022-11-29"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2670.79,
+          "market_value_inr": 16024.74,
+          "weight": 0.142832,
+          "as_of_date": "2022-11-29"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-11-30",
+      "equity_inr": 112268.58,
+      "cash_inr": 14727.3,
+      "holdings_inr": 97541.28,
+      "velocity_inr_per_day": 70.99,
+      "momentum_pct": 1.662,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1598.62,
+          "market_value_inr": 28775.16,
+          "weight": 0.256306,
+          "as_of_date": "2022-11-30"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3415.35,
+          "market_value_inr": 27322.8,
+          "weight": 0.24337,
+          "as_of_date": "2022-11-30"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1587.72,
+          "market_value_inr": 25403.52,
+          "weight": 0.226275,
+          "as_of_date": "2022-11-30"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2673.3,
+          "market_value_inr": 16039.8,
+          "weight": 0.14287,
+          "as_of_date": "2022-11-30"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-01",
+      "equity_inr": 112350.92,
+      "cash_inr": 14769.3,
+      "holdings_inr": 97581.62,
+      "velocity_inr_per_day": 73.38,
+      "momentum_pct": 1.645,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1601.39,
+          "market_value_inr": 28825.02,
+          "weight": 0.256562,
+          "as_of_date": "2022-12-01"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3418.96,
+          "market_value_inr": 27351.68,
+          "weight": 0.243449,
+          "as_of_date": "2022-12-01"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1584.69,
+          "market_value_inr": 25355.04,
+          "weight": 0.225677,
+          "as_of_date": "2022-12-01"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2674.98,
+          "market_value_inr": 16049.88,
+          "weight": 0.142855,
+          "as_of_date": "2022-12-01"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-02",
+      "equity_inr": 112442.12,
+      "cash_inr": 14811.3,
+      "holdings_inr": 97630.82,
+      "velocity_inr_per_day": 77.83,
+      "momentum_pct": 1.632,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1604.78,
+          "market_value_inr": 28886.04,
+          "weight": 0.256897,
+          "as_of_date": "2022-12-02"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3423.13,
+          "market_value_inr": 27385.04,
+          "weight": 0.243548,
+          "as_of_date": "2022-12-02"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1581.54,
+          "market_value_inr": 25304.64,
+          "weight": 0.225046,
+          "as_of_date": "2022-12-02"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2675.85,
+          "market_value_inr": 16055.1,
+          "weight": 0.142785,
+          "as_of_date": "2022-12-02"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-05",
+      "equity_inr": 112544.36,
+      "cash_inr": 14853.3,
+      "holdings_inr": 97691.06,
+      "velocity_inr_per_day": 84.48,
+      "momentum_pct": 1.626,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1608.73,
+          "market_value_inr": 28957.14,
+          "weight": 0.257295,
+          "as_of_date": "2022-12-05"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3427.82,
+          "market_value_inr": 27422.56,
+          "weight": 0.24366,
+          "as_of_date": "2022-12-05"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1578.49,
+          "market_value_inr": 25255.84,
+          "weight": 0.224408,
+          "as_of_date": "2022-12-05"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2675.92,
+          "market_value_inr": 16055.52,
+          "weight": 0.142659,
+          "as_of_date": "2022-12-05"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-06",
+      "equity_inr": 112659.44,
+      "cash_inr": 14895.3,
+      "holdings_inr": 97764.14,
+      "velocity_inr_per_day": 93.27,
+      "momentum_pct": 1.63,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1613.18,
+          "market_value_inr": 29037.24,
+          "weight": 0.257744,
+          "as_of_date": "2022-12-06"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3432.99,
+          "market_value_inr": 27463.92,
+          "weight": 0.243778,
+          "as_of_date": "2022-12-06"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1575.71,
+          "market_value_inr": 25211.36,
+          "weight": 0.223784,
+          "as_of_date": "2022-12-06"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2675.27,
+          "market_value_inr": 16051.62,
+          "weight": 0.142479,
+          "as_of_date": "2022-12-06"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-07",
+      "equity_inr": 112789.36,
+      "cash_inr": 14937.3,
+      "holdings_inr": 97852.06,
+      "velocity_inr_per_day": 104.16,
+      "momentum_pct": 1.646,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1618.08,
+          "market_value_inr": 29125.44,
+          "weight": 0.258229,
+          "as_of_date": "2022-12-07"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3438.57,
+          "market_value_inr": 27508.56,
+          "weight": 0.243893,
+          "as_of_date": "2022-12-07"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1573.39,
+          "market_value_inr": 25174.24,
+          "weight": 0.223197,
+          "as_of_date": "2022-12-07"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2673.97,
+          "market_value_inr": 16043.82,
+          "weight": 0.142246,
+          "as_of_date": "2022-12-07"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-08",
+      "equity_inr": 112934.3,
+      "cash_inr": 14979.3,
+      "holdings_inr": 97955.0,
+      "velocity_inr_per_day": 116.68,
+      "momentum_pct": 1.675,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1623.32,
+          "market_value_inr": 29219.76,
+          "weight": 0.258732,
+          "as_of_date": "2022-12-08"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3444.49,
+          "market_value_inr": 27555.92,
+          "weight": 0.244,
+          "as_of_date": "2022-12-08"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1571.67,
+          "market_value_inr": 25146.72,
+          "weight": 0.222667,
+          "as_of_date": "2022-12-08"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2672.1,
+          "market_value_inr": 16032.6,
+          "weight": 0.141964,
+          "as_of_date": "2022-12-08"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-09",
+      "equity_inr": 113095.88,
+      "cash_inr": 15021.3,
+      "holdings_inr": 98074.58,
+      "velocity_inr_per_day": 130.75,
+      "momentum_pct": 1.72,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1628.84,
+          "market_value_inr": 29319.12,
+          "weight": 0.259241,
+          "as_of_date": "2022-12-09"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3450.69,
+          "market_value_inr": 27605.52,
+          "weight": 0.24409,
+          "as_of_date": "2022-12-09"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1570.7,
+          "market_value_inr": 25131.2,
+          "weight": 0.222211,
+          "as_of_date": "2022-12-09"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2669.79,
+          "market_value_inr": 16018.74,
+          "weight": 0.141639,
+          "as_of_date": "2022-12-09"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-12",
+      "equity_inr": 113489.64,
+      "cash_inr": 15279.3,
+      "holdings_inr": 98210.34,
+      "velocity_inr_per_day": 189.06,
+      "momentum_pct": 1.976,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1634.52,
+          "market_value_inr": 29421.36,
+          "weight": 0.259243,
+          "as_of_date": "2022-12-12"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3457.1,
+          "market_value_inr": 27656.8,
+          "weight": 0.243694,
+          "as_of_date": "2022-12-12"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1570.58,
+          "market_value_inr": 25129.28,
+          "weight": 0.221424,
+          "as_of_date": "2022-12-12"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2667.15,
+          "market_value_inr": 16002.9,
+          "weight": 0.141008,
+          "as_of_date": "2022-12-12"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-13",
+      "equity_inr": 113682.9,
+      "cash_inr": 15321.3,
+      "holdings_inr": 98361.6,
+      "velocity_inr_per_day": 204.69,
+      "momentum_pct": 2.054,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1640.27,
+          "market_value_inr": 29524.86,
+          "weight": 0.259712,
+          "as_of_date": "2022-12-13"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3463.62,
+          "market_value_inr": 27708.96,
+          "weight": 0.243739,
+          "as_of_date": "2022-12-13"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1571.37,
+          "market_value_inr": 25141.92,
+          "weight": 0.221158,
+          "as_of_date": "2022-12-13"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2664.31,
+          "market_value_inr": 15985.86,
+          "weight": 0.140618,
+          "as_of_date": "2022-12-13"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-14",
+      "equity_inr": 113891.24,
+      "cash_inr": 15363.3,
+      "holdings_inr": 98527.94,
+      "velocity_inr_per_day": 220.38,
+      "momentum_pct": 2.149,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1645.99,
+          "market_value_inr": 29627.82,
+          "weight": 0.260141,
+          "as_of_date": "2022-12-14"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3470.19,
+          "market_value_inr": 27761.52,
+          "weight": 0.243755,
+          "as_of_date": "2022-12-14"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1573.13,
+          "market_value_inr": 25170.08,
+          "weight": 0.221001,
+          "as_of_date": "2022-12-14"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2661.42,
+          "market_value_inr": 15968.52,
+          "weight": 0.140209,
+          "as_of_date": "2022-12-14"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-15",
+      "equity_inr": 114112.36,
+      "cash_inr": 15405.3,
+      "holdings_inr": 98707.06,
+      "velocity_inr_per_day": 235.61,
+      "momentum_pct": 2.261,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1651.58,
+          "market_value_inr": 29728.44,
+          "weight": 0.260519,
+          "as_of_date": "2022-12-15"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3476.71,
+          "market_value_inr": 27813.68,
+          "weight": 0.243739,
+          "as_of_date": "2022-12-15"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1575.83,
+          "market_value_inr": 25213.28,
+          "weight": 0.220951,
+          "as_of_date": "2022-12-15"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2658.61,
+          "market_value_inr": 15951.66,
+          "weight": 0.139789,
+          "as_of_date": "2022-12-15"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-16",
+      "equity_inr": 114343.94,
+      "cash_inr": 15447.3,
+      "holdings_inr": 98896.64,
+      "velocity_inr_per_day": 249.61,
+      "momentum_pct": 2.387,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1656.93,
+          "market_value_inr": 29824.74,
+          "weight": 0.260834,
+          "as_of_date": "2022-12-16"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3483.1,
+          "market_value_inr": 27864.8,
+          "weight": 0.243693,
+          "as_of_date": "2022-12-16"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1579.44,
+          "market_value_inr": 25271.04,
+          "weight": 0.221009,
+          "as_of_date": "2022-12-16"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2656.01,
+          "market_value_inr": 15936.06,
+          "weight": 0.13937,
+          "as_of_date": "2022-12-16"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-19",
+      "equity_inr": 114583.54,
+      "cash_inr": 15489.3,
+      "holdings_inr": 99094.24,
+      "velocity_inr_per_day": 218.78,
+      "momentum_pct": 2.525,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1661.96,
+          "market_value_inr": 29915.28,
+          "weight": 0.261078,
+          "as_of_date": "2022-12-19"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3489.29,
+          "market_value_inr": 27914.32,
+          "weight": 0.243615,
+          "as_of_date": "2022-12-19"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1583.88,
+          "market_value_inr": 25342.08,
+          "weight": 0.221167,
+          "as_of_date": "2022-12-19"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2653.76,
+          "market_value_inr": 15922.56,
+          "weight": 0.13896,
+          "as_of_date": "2022-12-19"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-20",
+      "equity_inr": 114827.74,
+      "cash_inr": 15531.3,
+      "holdings_inr": 99296.44,
+      "velocity_inr_per_day": 228.97,
+      "momentum_pct": 2.672,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1666.59,
+          "market_value_inr": 29998.62,
+          "weight": 0.261249,
+          "as_of_date": "2022-12-20"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3495.19,
+          "market_value_inr": 27961.52,
+          "weight": 0.243508,
+          "as_of_date": "2022-12-20"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1589.03,
+          "market_value_inr": 25424.48,
+          "weight": 0.221414,
+          "as_of_date": "2022-12-20"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2651.97,
+          "market_value_inr": 15911.82,
+          "weight": 0.138571,
+          "as_of_date": "2022-12-20"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-21",
+      "equity_inr": 115073.24,
+      "cash_inr": 15573.3,
+      "holdings_inr": 99499.94,
+      "velocity_inr_per_day": 236.4,
+      "momentum_pct": 2.823,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1670.73,
+          "market_value_inr": 30073.14,
+          "weight": 0.261339,
+          "as_of_date": "2022-12-21"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3500.74,
+          "market_value_inr": 28005.92,
+          "weight": 0.243375,
+          "as_of_date": "2022-12-21"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1594.77,
+          "market_value_inr": 25516.32,
+          "weight": 0.22174,
+          "as_of_date": "2022-12-21"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2650.76,
+          "market_value_inr": 15904.56,
+          "weight": 0.138212,
+          "as_of_date": "2022-12-21"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-22",
+      "equity_inr": 115316.14,
+      "cash_inr": 15615.3,
+      "holdings_inr": 99700.84,
+      "velocity_inr_per_day": 240.76,
+      "momentum_pct": 2.976,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1674.32,
+          "market_value_inr": 30137.76,
+          "weight": 0.261349,
+          "as_of_date": "2022-12-22"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3505.88,
+          "market_value_inr": 28047.04,
+          "weight": 0.243219,
+          "as_of_date": "2022-12-22"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1600.92,
+          "market_value_inr": 25614.72,
+          "weight": 0.222126,
+          "as_of_date": "2022-12-22"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2650.22,
+          "market_value_inr": 15901.32,
+          "weight": 0.137893,
+          "as_of_date": "2022-12-22"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-23",
+      "equity_inr": 115552.72,
+      "cash_inr": 15657.3,
+      "holdings_inr": 99895.42,
+      "velocity_inr_per_day": 241.76,
+      "momentum_pct": 3.123,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1677.32,
+          "market_value_inr": 30191.76,
+          "weight": 0.261281,
+          "as_of_date": "2022-12-23"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3510.53,
+          "market_value_inr": 28084.24,
+          "weight": 0.243043,
+          "as_of_date": "2022-12-23"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1607.31,
+          "market_value_inr": 25716.96,
+          "weight": 0.222556,
+          "as_of_date": "2022-12-23"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2650.41,
+          "market_value_inr": 15902.46,
+          "weight": 0.137621,
+          "as_of_date": "2022-12-23"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-26",
+      "equity_inr": 115779.48,
+      "cash_inr": 15699.3,
+      "holdings_inr": 100080.18,
+      "velocity_inr_per_day": 239.19,
+      "momentum_pct": 3.262,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1679.69,
+          "market_value_inr": 30234.42,
+          "weight": 0.261138,
+          "as_of_date": "2022-12-26"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3514.67,
+          "market_value_inr": 28117.36,
+          "weight": 0.242853,
+          "as_of_date": "2022-12-26"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1613.75,
+          "market_value_inr": 25820.0,
+          "weight": 0.22301,
+          "as_of_date": "2022-12-26"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2651.4,
+          "market_value_inr": 15908.4,
+          "weight": 0.137403,
+          "as_of_date": "2022-12-26"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-27",
+      "equity_inr": 115992.32,
+      "cash_inr": 15741.3,
+      "holdings_inr": 100251.02,
+      "velocity_inr_per_day": 232.92,
+      "momentum_pct": 3.386,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1681.4,
+          "market_value_inr": 30265.2,
+          "weight": 0.260924,
+          "as_of_date": "2022-12-27"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3518.24,
+          "market_value_inr": 28145.92,
+          "weight": 0.242653,
+          "as_of_date": "2022-12-27"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1620.04,
+          "market_value_inr": 25920.64,
+          "weight": 0.223469,
+          "as_of_date": "2022-12-27"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2653.21,
+          "market_value_inr": 15919.26,
+          "weight": 0.137244,
+          "as_of_date": "2022-12-27"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-28",
+      "equity_inr": 116188.08,
+      "cash_inr": 15783.3,
+      "holdings_inr": 100404.78,
+      "velocity_inr_per_day": 222.97,
+      "momentum_pct": 3.491,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1682.44,
+          "market_value_inr": 30283.92,
+          "weight": 0.260646,
+          "as_of_date": "2022-12-28"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3521.22,
+          "market_value_inr": 28169.76,
+          "weight": 0.24245,
+          "as_of_date": "2022-12-28"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1626.0,
+          "market_value_inr": 26016.0,
+          "weight": 0.223913,
+          "as_of_date": "2022-12-28"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2655.85,
+          "market_value_inr": 15935.1,
+          "weight": 0.137149,
+          "as_of_date": "2022-12-28"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-29",
+      "equity_inr": 116364.44,
+      "cash_inr": 15825.3,
+      "holdings_inr": 100539.14,
+      "velocity_inr_per_day": 209.66,
+      "momentum_pct": 3.572,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1682.84,
+          "market_value_inr": 30291.12,
+          "weight": 0.260313,
+          "as_of_date": "2022-12-29"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3523.58,
+          "market_value_inr": 28188.64,
+          "weight": 0.242244,
+          "as_of_date": "2022-12-29"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1631.47,
+          "market_value_inr": 26103.52,
+          "weight": 0.224326,
+          "as_of_date": "2022-12-29"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2659.31,
+          "market_value_inr": 15955.86,
+          "weight": 0.13712,
+          "as_of_date": "2022-12-29"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-30",
+      "equity_inr": 116518.62,
+      "cash_inr": 15867.3,
+      "holdings_inr": 100651.32,
+      "velocity_inr_per_day": 193.18,
+      "momentum_pct": 3.625,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 18,
+          "market_price_inr": 1682.61,
+          "market_value_inr": 30286.98,
+          "weight": 0.259933,
+          "as_of_date": "2022-12-30"
+        },
+        {
+          "symbol": "TCS",
+          "sector": "IT",
+          "quantity": 8,
+          "market_price_inr": 3525.32,
+          "market_value_inr": 28202.56,
+          "weight": 0.242043,
+          "as_of_date": "2022-12-30"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 16,
+          "market_price_inr": 1636.28,
+          "market_value_inr": 26180.48,
+          "weight": 0.224689,
+          "as_of_date": "2022-12-30"
+        },
+        {
+          "symbol": "RELIANCE",
+          "sector": "Energy",
+          "quantity": 6,
+          "market_price_inr": 2663.55,
+          "market_value_inr": 15981.3,
+          "weight": 0.137157,
+          "as_of_date": "2022-12-30"
+        }
+      ]
+    }
+  ],
+  "selected_holdings": [
+    {
+      "symbol": "INFY",
+      "sector": "IT",
+      "quantity": 18,
+      "market_price_inr": 1682.61,
+      "market_value_inr": 30286.98,
+      "weight": 0.259933,
+      "as_of_date": "2022-12-30"
+    },
+    {
+      "symbol": "TCS",
+      "sector": "IT",
+      "quantity": 8,
+      "market_price_inr": 3525.32,
+      "market_value_inr": 28202.56,
+      "weight": 0.242043,
+      "as_of_date": "2022-12-30"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Financials",
+      "quantity": 16,
+      "market_price_inr": 1636.28,
+      "market_value_inr": 26180.48,
+      "weight": 0.224689,
+      "as_of_date": "2022-12-30"
+    },
+    {
+      "symbol": "RELIANCE",
+      "sector": "Energy",
+      "quantity": 6,
+      "market_price_inr": 2663.55,
+      "market_value_inr": 15981.3,
+      "weight": 0.137157,
+      "as_of_date": "2022-12-30"
+    }
+  ],
+  "current_equity_inr": 116518.62,
+  "current_cash_inr": 15867.3,
+  "current_invested_inr": 100651.32,
+  "period_change_inr": 12313.1,
+  "period_change_pct": 11.816,
+  "prior_comparison": {
+    "window_label": "96 sessions",
+    "current_start": "2022-08-19",
+    "current_end": "2022-12-30",
+    "current_start_equity_inr": 104205.52,
+    "current_end_equity_inr": 116518.62,
+    "current_change_inr": 12313.1,
+    "current_change_pct": 11.816,
+    "prior_start": null,
+    "prior_end": null,
+    "prior_change_inr": null,
+    "prior_change_pct": null,
+    "delta_change_inr": null,
+    "delta_change_pct": null,
+    "supported": false,
+    "note": "Prior-window comparison unavailable: need at least 96 prior sessions before 2022-08-19 (have 0)."
+  },
+  "velocity_supported": true,
+  "momentum_supported": true,
+  "flow": {
+    "as_of_date": "2022-12-30",
+    "total_assets_inr": 116518.62,
+    "total_liabilities_inr": 0.0,
+    "net_worth_inr": 116518.62,
+    "cash_inr": 15867.3,
+    "invested_inr": 100651.32,
+    "reconciled": true,
+    "reconciliation_diff_inr": 0.0,
+    "ribbons": [
+      {
+        "ribbon_id": "holding:INFY",
+        "symbol": "INFY",
+        "label": "INFY",
+        "category": "EQUITY",
+        "sector": "IT",
+        "amount_inr": 30286.98,
+        "weight_of_total": 0.259933,
+        "stage_holding_to_sector_inr": 30286.98,
+        "stage_sector_to_total_inr": 30286.98,
+        "stage_total_to_net_worth_inr": 30286.98
+      },
+      {
+        "ribbon_id": "holding:TCS",
+        "symbol": "TCS",
+        "label": "TCS",
+        "category": "EQUITY",
+        "sector": "IT",
+        "amount_inr": 28202.56,
+        "weight_of_total": 0.242043,
+        "stage_holding_to_sector_inr": 28202.56,
+        "stage_sector_to_total_inr": 28202.56,
+        "stage_total_to_net_worth_inr": 28202.56
+      },
+      {
+        "ribbon_id": "holding:HDFCBANK",
+        "symbol": "HDFCBANK",
+        "label": "HDFCBANK",
+        "category": "EQUITY",
+        "sector": "Financials",
+        "amount_inr": 26180.48,
+        "weight_of_total": 0.224689,
+        "stage_holding_to_sector_inr": 26180.48,
+        "stage_sector_to_total_inr": 26180.48,
+        "stage_total_to_net_worth_inr": 26180.48
+      },
+      {
+        "ribbon_id": "holding:RELIANCE",
+        "symbol": "RELIANCE",
+        "label": "RELIANCE",
+        "category": "EQUITY",
+        "sector": "Energy",
+        "amount_inr": 15981.3,
+        "weight_of_total": 0.137157,
+        "stage_holding_to_sector_inr": 15981.3,
+        "stage_sector_to_total_inr": 15981.3,
+        "stage_total_to_net_worth_inr": 15981.3
+      },
+      {
+        "ribbon_id": "cash:CASH",
+        "symbol": "CASH",
+        "label": "Cash Reserve",
+        "category": "CASH",
+        "sector": "Cash",
+        "amount_inr": 15867.3,
+        "weight_of_total": 0.136178,
+        "stage_holding_to_sector_inr": 15867.3,
+        "stage_sector_to_total_inr": 15867.3,
+        "stage_total_to_net_worth_inr": 15867.3
+      }
+    ],
+    "sector_totals": [
+      {
+        "sector": "IT",
+        "amount_inr": 58489.54,
+        "weight_of_total": 0.501976,
+        "member_symbols": [
+          "INFY",
+          "TCS"
+        ]
+      },
+      {
+        "sector": "Financials",
+        "amount_inr": 26180.48,
+        "weight_of_total": 0.224689,
+        "member_symbols": [
+          "HDFCBANK"
+        ]
+      },
+      {
+        "sector": "Energy",
+        "amount_inr": 15981.3,
+        "weight_of_total": 0.137157,
+        "member_symbols": [
+          "RELIANCE"
+        ]
+      },
+      {
+        "sector": "Cash",
+        "amount_inr": 15867.3,
+        "weight_of_total": 0.136178,
+        "member_symbols": [
+          "CASH"
+        ]
+      }
+    ]
+  },
+  "income": {
+    "availability_status": "AVAILABLE",
+    "unavailable_reason": null,
+    "total_dividends_inr": 627.3,
+    "total_realized_gains_inr": 1653.25,
+    "double_count_prevented": true,
+    "entitlement_note": "Dividends credited once on ex-date close entitlement and excluded from realized trade gains to prevent double counting.",
+    "source_rows": [
+      {
+        "distribution_id": "DIV-2022-09-INFY-01",
+        "session_date": "2022-09-15",
+        "year_month": "2022-09",
+        "symbol": "INFY",
+        "sector": "IT",
+        "shares_entitled": 18,
+        "dividend_per_share_inr": 16.5,
+        "gross_amount_inr": 297.0,
+        "withholding_inr": 29.7,
+        "net_amount_inr": 267.3,
+        "entitlement_policy": "ex-date close entitlement; credited once, no price double-count",
+        "source_ref": "SYNTHETIC:ledger/dividends/2022-09#INFY"
+      },
+      {
+        "distribution_id": "DIV-2022-10-TCS-01",
+        "session_date": "2022-10-20",
+        "year_month": "2022-10",
+        "symbol": "TCS",
+        "sector": "IT",
+        "shares_entitled": 8,
+        "dividend_per_share_inr": 20.0,
+        "gross_amount_inr": 160.0,
+        "withholding_inr": 16.0,
+        "net_amount_inr": 144.0,
+        "entitlement_policy": "ex-date close entitlement; credited once, no price double-count",
+        "source_ref": "SYNTHETIC:ledger/dividends/2022-10#TCS"
+      },
+      {
+        "distribution_id": "DIV-2022-12-HDFCBANK-01",
+        "session_date": "2022-12-12",
+        "year_month": "2022-12",
+        "symbol": "HDFCBANK",
+        "sector": "Financials",
+        "shares_entitled": 16,
+        "dividend_per_share_inr": 15.0,
+        "gross_amount_inr": 240.0,
+        "withholding_inr": 24.0,
+        "net_amount_inr": 216.0,
+        "entitlement_policy": "ex-date close entitlement; credited once, no price double-count",
+        "source_ref": "SYNTHETIC:ledger/dividends/2022-12#HDFCBANK"
+      }
+    ],
+    "by_month": [
+      {
+        "year_month": "2022-08",
+        "dividend_net_inr": 0.0,
+        "realized_gain_inr": 0.0,
+        "total_cash_distribution_inr": 0.0,
+        "dividend_rows_count": 0,
+        "status": "ZERO_CONFIRMED",
+        "note": "Confirmed zero dividend distributions in this month."
+      },
+      {
+        "year_month": "2022-09",
+        "dividend_net_inr": 267.3,
+        "realized_gain_inr": 845.5,
+        "total_cash_distribution_inr": 267.3,
+        "dividend_rows_count": 1,
+        "status": "REPORTED",
+        "note": "1 dividend distribution row(s) reconciled to source."
+      },
+      {
+        "year_month": "2022-10",
+        "dividend_net_inr": 144.0,
+        "realized_gain_inr": 0.0,
+        "total_cash_distribution_inr": 144.0,
+        "dividend_rows_count": 1,
+        "status": "REPORTED",
+        "note": "1 dividend distribution row(s) reconciled to source."
+      },
+      {
+        "year_month": "2022-11",
+        "dividend_net_inr": 0.0,
+        "realized_gain_inr": -312.25,
+        "total_cash_distribution_inr": 0.0,
+        "dividend_rows_count": 0,
+        "status": "ZERO_CONFIRMED",
+        "note": "Confirmed zero dividend distributions in this month."
+      },
+      {
+        "year_month": "2022-12",
+        "dividend_net_inr": 216.0,
+        "realized_gain_inr": 1120.0,
+        "total_cash_distribution_inr": 216.0,
+        "dividend_rows_count": 1,
+        "status": "REPORTED",
+        "note": "1 dividend distribution row(s) reconciled to source."
+      }
+    ],
+    "by_holding": [
+      {
+        "symbol": "HDFCBANK",
+        "sector": "Financials",
+        "dividend_net_inr": 216.0,
+        "realized_gain_inr": -312.25,
+        "dividend_rows_count": 1,
+        "status": "REPORTED"
+      },
+      {
+        "symbol": "INFY",
+        "sector": "IT",
+        "dividend_net_inr": 267.3,
+        "realized_gain_inr": 845.5,
+        "dividend_rows_count": 1,
+        "status": "REPORTED"
+      },
+      {
+        "symbol": "RELIANCE",
+        "sector": "Energy",
+        "dividend_net_inr": 0.0,
+        "realized_gain_inr": 1120.0,
+        "dividend_rows_count": 0,
+        "status": "ZERO_CONFIRMED"
+      },
+      {
+        "symbol": "TCS",
+        "sector": "IT",
+        "dividend_net_inr": 144.0,
+        "realized_gain_inr": 0.0,
+        "dividend_rows_count": 1,
+        "status": "REPORTED"
+      }
+    ],
+    "reconciled_to_source_rows": true
+  },
+  "warnings": [
+    "SYNTHETIC fixture: figures are deterministic development illustrations, not live advice.",
+    "No debt or margin leverage: Total Assets equal Net Worth."
+  ]
+}

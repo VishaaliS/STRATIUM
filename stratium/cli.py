@@ -25,12 +25,14 @@ from stratium.factors import compute_s3_daily_score
 from stratium.portfolio import (
     DEFAULT_ALLOCATION_DIR,
     DEFAULT_MEMBERSHIP_DIR,
+    DEFAULT_TARGET_ALLOCATION_DIR,
     build_allocation_failure_fixture,
     build_allocation_success_fixture,
     build_competing_buys_fixture,
     build_membership_failure_fixture,
     build_membership_intervals,
     build_membership_success_fixture,
+    build_target_allocation_report,
     compare_membership_sensitivity,
     get_symbol_aliases,
     get_verified_dev_events,
@@ -38,18 +40,22 @@ from stratium.portfolio import (
     persist_membership_intervals,
     replay_fixed_universe,
     save_allocation_report,
+    save_target_allocation_report,
     scan_session,
 )
 from stratium.reporting import (
     DEFAULT_ABLATIONS_DIR,
+    DEFAULT_NET_WORTH_DIR,
     build_ablation_fixture_report,
     build_e0_e1_report,
+    build_net_worth_report,
     build_performance_fixture_report,
     export_report_csv,
     list_ablation_trials,
     load_ablation_report,
     run_factor_ablation,
     save_ablation_report,
+    save_net_worth_report,
 )
 from stratium.research import (
     DEFAULT_ADAPTATION_DIR,
@@ -427,6 +433,24 @@ def build_parser() -> argparse.ArgumentParser:
     val_fx = val_sub.add_parser("fixture", help="Show and persist STR-020 Validation Centre fixture.")
     val_fx.add_argument("--mode", choices=("success", "failure"), default="success")
     val_fx.add_argument("--validation-dir", type=Path, default=DEFAULT_VALIDATION_DIR)
+
+    nw_p = sub.add_parser("networth", help="Explore net worth, flow Sankey and dividend income (STR-021).")
+    nw_sub = nw_p.add_subparsers(dest="networth_command", required=True)
+    nw_fx = nw_sub.add_parser("fixture", help="Build or save deterministic net worth and income fixtures.")
+    nw_fx.add_argument("--mode", choices=["success", "failure"], default="success")
+    nw_fx.add_argument("--start", dest="start_date", default=None, help="Optional YYYY-MM-DD start date.")
+    nw_fx.add_argument("--as-of", dest="as_of_date", default=None, help="Optional YYYY-MM-DD as-of date.")
+    nw_fx.add_argument("--save", action="store_true")
+    nw_fx.add_argument("--json", dest="as_json", action="store_true")
+    nw_fx.add_argument("--net-worth-dir", type=Path, default=DEFAULT_NET_WORTH_DIR)
+
+    av_p = sub.add_parser("allocation-view", help="Compare holdings to target allocation (STR-022).")
+    av_sub = av_p.add_subparsers(dest="allocation_view_command", required=True)
+    av_fx = av_sub.add_parser("fixture", help="Build or save deterministic target allocation fixtures.")
+    av_fx.add_argument("--mode", choices=["success", "failure"], default="success")
+    av_fx.add_argument("--save", action="store_true")
+    av_fx.add_argument("--json", dest="as_json", action="store_true")
+    av_fx.add_argument("--target-allocation-dir", type=Path, default=DEFAULT_TARGET_ALLOCATION_DIR)
     val_fx.add_argument("--save", action="store_true")
     val_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
@@ -1180,6 +1204,63 @@ def main(argv: list[str] | None = None) -> int:
                 unavail = sum(1 for e in vc_report.evidence_registry if e.status == "UNAVAILABLE")
                 locked = sum(1 for e in vc_report.evidence_registry if e.status == "LOCKED_SEALED")
                 print(f"  REGISTRY available={avail} unavailable={unavail} locked_sealed={locked}")
+            return 0
+
+        if args.command == "networth" and args.networth_command == "fixture":
+            from datetime import date as _date
+
+            parsed_start = _date.fromisoformat(args.start_date) if args.start_date else None
+            parsed_as_of = _date.fromisoformat(args.as_of_date) if args.as_of_date else None
+            nw_report = build_net_worth_report(
+                args.mode,
+                start_date=parsed_start,
+                as_of_date=parsed_as_of,
+            )
+            if args.save:
+                save_net_worth_report(nw_report, directory=args.net_worth_dir)
+            if args.as_json:
+                print(json.dumps(nw_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                div_label = (
+                    "UNAVAILABLE"
+                    if nw_report.income.total_dividends_inr is None
+                    else f"INR {nw_report.income.total_dividends_inr:,.2f}"
+                )
+                print(
+                    f"NETWORTH {nw_report.report_id} | mode={nw_report.mode} | "
+                    f"range={nw_report.start_date}->{nw_report.as_of_date} | "
+                    f"sessions={len(nw_report.series)} holdings={len(nw_report.selected_holdings)}"
+                )
+                print(
+                    f"  EQUITY INR {nw_report.current_equity_inr:,.2f} "
+                    f"(cash={nw_report.current_cash_inr:,.2f}, invested={nw_report.current_invested_inr:,.2f}) | "
+                    f"flow_reconciled={nw_report.flow.reconciled} diff={nw_report.flow.reconciliation_diff_inr:.2f}"
+                )
+                print(
+                    f"  INCOME status={nw_report.income.availability_status} dividends={div_label} | "
+                    f"realized_gains_separate=INR {nw_report.income.total_realized_gains_inr:,.2f} | "
+                    f"reconciled={nw_report.income.reconciled_to_source_rows}"
+                )
+            return 0
+
+        if args.command == "allocation-view" and args.allocation_view_command == "fixture":
+            av_report = build_target_allocation_report(args.mode)
+            if args.save:
+                save_target_allocation_report(av_report, directory=args.target_allocation_dir)
+            if args.as_json:
+                print(json.dumps(av_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"ALLOCATION-VIEW {av_report.report_id} | mode={av_report.mode} | "
+                    f"policy={av_report.allocator_policy} | targets_available={av_report.targets_available}"
+                )
+                print(
+                    f"  VALUE INR {av_report.portfolio_value_inr:,.2f} "
+                    f"(cash={av_report.cash_balance_inr:,.2f}, invested={av_report.invested_value_inr:,.2f}, "
+                    f"cost={av_report.book_cost_inr:,.2f}, unrl_pnl={av_report.unrealized_pnl_inr:+,.2f}) | "
+                    f"gauges={len(av_report.gauges)} area_total={av_report.area_total_weight:.4f} "
+                    f"cash_ok={av_report.cash_reconciled}"
+                )
             return 0
 
     except StratiumError as exc:

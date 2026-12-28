@@ -30,12 +30,14 @@ from stratium.portfolio import (
     MembershipSensitivityReport,
     PortfolioReplayResult,
     SessionScanResult,
+    TargetAllocationReport,
     build_allocation_failure_fixture,
     build_allocation_success_fixture,
     build_competing_buys_fixture,
     build_membership_failure_fixture,
     build_membership_intervals,
     build_membership_success_fixture,
+    build_target_allocation_report,
     compare_membership_sensitivity,
     get_symbol_aliases,
     get_verified_dev_events,
@@ -46,8 +48,10 @@ from stratium.portfolio import (
 from stratium.reporting import (
     DEFAULT_ABLATIONS_DIR,
     AblationReport,
+    NetWorthReport,
     build_ablation_fixture_report,
     build_e0_e1_report,
+    build_net_worth_report,
     build_performance_fixture_report,
     export_report_csv,
     list_ablation_trials,
@@ -575,6 +579,33 @@ def create_app(
         if mode == "failure":
             return build_validation_failure_fixture()
         return build_validation_success_fixture()
+
+    @service.get("/api/v1/net-worth/fixture", response_model=NetWorthReport)
+    def get_net_worth_fixture(
+        mode: str = "success",
+        start_date: str | None = None,
+        as_of_date: str | None = None,
+    ) -> NetWorthReport:
+        from datetime import date as _date
+
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        try:
+            parsed_start = _date.fromisoformat(start_date) if start_date else None
+            parsed_as_of = _date.fromisoformat(as_of_date) if as_of_date else None
+            return build_net_worth_report(
+                mode,  # type: ignore[arg-type]
+                start_date=parsed_start,
+                as_of_date=parsed_as_of,
+            )
+        except (ValueError, InvalidConfigError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+
+    @service.get("/api/v1/allocation-view/fixture", response_model=TargetAllocationReport)
+    def get_allocation_view_fixture(mode: str = "success") -> TargetAllocationReport:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        return build_target_allocation_report(mode)  # type: ignore[arg-type]
 
     @service.get("/api/v1/validation/sealed")
     def get_validation_sealed() -> dict[str, str]:

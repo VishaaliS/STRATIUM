@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError, fetchReceipt, fetchRuns } from "./api";
 import { AblationPanel } from "./components/AblationPanel";
 import { FloatingNav, type NavTab } from "./components/FloatingNav";
+import { AllocationPanel } from "./components/AllocationPanel";
 import { FactorLabPanel } from "./components/FactorLabPanel";
+import { NetWorthPanel } from "./components/NetWorthPanel";
 import { PerformancePanel } from "./components/PerformancePanel";
 import { ReceiptView } from "./components/ReceiptView";
 import { ResearchLabPanel } from "./components/ResearchLabPanel";
@@ -151,6 +153,10 @@ export function App() {
 
         {activeTab === "sources" ? (
           <SourcesPanel />
+        ) : activeTab === "allocation" ? (
+          <AllocationPanel />
+        ) : activeTab === "networth" ? (
+          <NetWorthPanel />
         ) : activeTab === "lab" ? (
           <FactorLabPanel />
         ) : activeTab === "timeline" ? (

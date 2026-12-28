@@ -10,6 +10,8 @@ import { FactorSubstitutionsSection } from "./components/FactorSubstitutionsSect
 import { ForecastAuditSection } from "./components/ForecastAuditSection";
 import { LabelAuditSection } from "./components/LabelAuditSection";
 import { ValidationCentrePanel } from "./components/ValidationCentrePanel";
+import { NetWorthPanel } from "./components/NetWorthPanel";
+import { AllocationPanel } from "./components/AllocationPanel";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -1629,6 +1631,418 @@ describe("App", () => {
     await waitFor(() => {
       expect(screen.getByText("INCONCLUSIVE_SMALL_SAMPLE")).toBeInTheDocument();
       expect(screen.getByText("SMALL SAMPLE · SUPPRESSED")).toBeInTheDocument();
+    });
+  });
+
+  it("renders NetWorthPanel with privacy toggle, expandable Sankey, and unavailable income", async () => {
+    const mockSuccess = {
+      schema_version: "1.0.0",
+      report_id: "fx-str-021-net-worth-success",
+      mode: "success",
+      partition: "SYNTHETIC",
+      universe_id: "NIFTY50-DEV-2022-12-30",
+      as_of_date: "2022-10-14",
+      start_date: "2022-08-19",
+      end_date: "2022-10-14",
+      available_dates: ["2022-08-19", "2022-10-14"],
+      available_range_presets: ["1W", "1M", "3M", "ALL"],
+      series: [
+        {
+          session_date: "2022-08-19",
+          equity_inr: 100000,
+          cash_inr: 25000,
+          holdings_inr: 75000,
+          velocity_inr_per_day: null,
+          momentum_pct: null,
+          holdings: [
+            {
+              symbol: "INFY",
+              sector: "IT",
+              quantity: 50,
+              market_price_inr: 1500,
+              market_value_inr: 75000,
+              weight: 0.75,
+              as_of_date: "2022-08-19",
+            },
+          ],
+        },
+        {
+          session_date: "2022-10-14",
+          equity_inr: 102000,
+          cash_inr: 25500,
+          holdings_inr: 76500,
+          velocity_inr_per_day: 250,
+          momentum_pct: 2.0,
+          holdings: [
+            {
+              symbol: "INFY",
+              sector: "IT",
+              quantity: 50,
+              market_price_inr: 1530,
+              market_value_inr: 76500,
+              weight: 0.75,
+              as_of_date: "2022-10-14",
+            },
+          ],
+        },
+      ],
+      selected_holdings: [
+        {
+          symbol: "INFY",
+          sector: "IT",
+          quantity: 50,
+          market_price_inr: 1530,
+          market_value_inr: 76500,
+          weight: 0.75,
+          as_of_date: "2022-10-14",
+        },
+      ],
+      current_equity_inr: 102000,
+      current_cash_inr: 25500,
+      current_invested_inr: 76500,
+      period_change_inr: 2000,
+      period_change_pct: 2.0,
+      prior_comparison: {
+        window_label: "2 sessions",
+        current_start: "2022-08-19",
+        current_end: "2022-10-14",
+        current_start_equity_inr: 100000,
+        current_end_equity_inr: 102000,
+        current_change_inr: 2000,
+        current_change_pct: 2.0,
+        prior_start: null,
+        prior_end: null,
+        prior_change_inr: null,
+        prior_change_pct: null,
+        delta_change_inr: null,
+        delta_change_pct: null,
+        supported: false,
+        note: "Need more history.",
+      },
+      velocity_supported: true,
+      momentum_supported: true,
+      flow: {
+        as_of_date: "2022-10-14",
+        total_assets_inr: 102000,
+        total_liabilities_inr: 0,
+        net_worth_inr: 102000,
+        cash_inr: 25500,
+        invested_inr: 76500,
+        reconciled: true,
+        reconciliation_diff_inr: 0,
+        ribbons: [
+          {
+            ribbon_id: "holding:INFY",
+            symbol: "INFY",
+            label: "INFY",
+            category: "EQUITY",
+            sector: "IT",
+            amount_inr: 76500,
+            weight_of_total: 0.75,
+            stage_holding_to_sector_inr: 76500,
+            stage_sector_to_total_inr: 76500,
+            stage_total_to_net_worth_inr: 76500,
+          },
+          {
+            ribbon_id: "cash:CASH",
+            symbol: "CASH",
+            label: "Cash Reserve",
+            category: "CASH",
+            sector: "Cash",
+            amount_inr: 25500,
+            weight_of_total: 0.25,
+            stage_holding_to_sector_inr: 25500,
+            stage_sector_to_total_inr: 25500,
+            stage_total_to_net_worth_inr: 25500,
+          },
+        ],
+        sector_totals: [
+          { sector: "IT", amount_inr: 76500, weight_of_total: 0.75, member_symbols: ["INFY"] },
+          { sector: "Cash", amount_inr: 25500, weight_of_total: 0.25, member_symbols: ["CASH"] },
+        ],
+      },
+      income: {
+        availability_status: "AVAILABLE",
+        unavailable_reason: null,
+        total_dividends_inr: 267.3,
+        total_realized_gains_inr: 845.5,
+        double_count_prevented: true,
+        entitlement_note: "Credited once.",
+        source_rows: [
+          {
+            distribution_id: "DIV-1",
+            session_date: "2022-09-15",
+            year_month: "2022-09",
+            symbol: "INFY",
+            sector: "IT",
+            shares_entitled: 18,
+            dividend_per_share_inr: 16.5,
+            gross_amount_inr: 297,
+            withholding_inr: 29.7,
+            net_amount_inr: 267.3,
+            entitlement_policy: "ex-date",
+            source_ref: "SYNTHETIC:div#1",
+          },
+        ],
+        by_month: [
+          {
+            year_month: "2022-09",
+            dividend_net_inr: 267.3,
+            realized_gain_inr: 845.5,
+            total_cash_distribution_inr: 267.3,
+            dividend_rows_count: 1,
+            status: "REPORTED",
+            note: "1 row reconciled.",
+          },
+        ],
+        by_holding: [
+          {
+            symbol: "INFY",
+            sector: "IT",
+            dividend_net_inr: 267.3,
+            realized_gain_inr: 845.5,
+            dividend_rows_count: 1,
+            status: "REPORTED",
+          },
+        ],
+        reconciled_to_source_rows: true,
+      },
+      warnings: [],
+    };
+
+    const mockFailure = {
+      ...mockSuccess,
+      report_id: "fx-str-021-net-worth-failure",
+      mode: "failure",
+      income: {
+        ...mockSuccess.income,
+        availability_status: "UNAVAILABLE",
+        unavailable_reason: "Feed missing.",
+        total_dividends_inr: null,
+        source_rows: [],
+        by_month: [
+          {
+            year_month: "2022-12",
+            dividend_net_inr: null,
+            realized_gain_inr: -240,
+            total_cash_distribution_inr: null,
+            dividend_rows_count: 0,
+            status: "UNAVAILABLE",
+            note: "Missing feed.",
+          },
+        ],
+        by_holding: [],
+      },
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("mode=failure")) {
+          return new Response(JSON.stringify(mockFailure), { status: 200 });
+        }
+        return new Response(JSON.stringify(mockSuccess), { status: 200 });
+      })
+    );
+
+    render(<NetWorthPanel />);
+    await waitFor(() => {
+      expect(screen.getByText("Net Worth, Flow & Income (STR-021)")).toBeInTheDocument();
+    });
+
+    // Privacy toggle masks rupee values
+    fireEvent.click(screen.getByRole("button", { name: "Hide amounts" }));
+    expect(screen.getByText("PRIVACY MASK ON")).toBeInTheDocument();
+    expect(screen.getAllByText("₹••••••").length).toBeGreaterThan(0);
+
+    // Expand Sankey flow and select Cash Reserve ribbon
+    fireEvent.click(screen.getByRole("button", { name: /Expand proportional Sankey flow/i }));
+    await waitFor(() => {
+      expect(
+        screen.getByRole("table", { name: "Accessible net worth flow reconciliation table" })
+      ).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Cash Reserve" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Cash Reserve → Cash → Total Assets → Net Worth");
+
+    // Switch to failure mode: unavailable income is distinct from zero
+    fireEvent.change(screen.getByLabelText("Net worth fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("INCOME: UNAVAILABLE")).toBeInTheDocument();
+      expect(screen.getByText("Unavailable (not zero)")).toBeInTheDocument();
+    });
+  });
+
+  it("renders AllocationPanel with 4 gauges, treemap modes, selection, and unavailable targets", async () => {
+    const mockSuccess = {
+      schema_version: "1.0.0",
+      report_id: "fx-str-022-allocation-success",
+      mode: "success",
+      partition: "SYNTHETIC",
+      universe_id: "NIFTY50-DEV-2022-12-30",
+      portfolio_label: "STRATIUM NSE Simulation",
+      as_of_date: "2022-12-30",
+      allocator_policy: "EQUAL_WEIGHT",
+      targets_available: true,
+      unavailable_targets_reason: null,
+      portfolio_value_inr: 100000,
+      cash_balance_inr: 20000,
+      invested_value_inr: 80000,
+      book_cost_inr: 76000,
+      unrealized_pnl_inr: 4000,
+      unrealized_pnl_pct: 5.26,
+      holding_count: 2,
+      cash_actual_weight: 0.2,
+      cash_target_weight: 0.2,
+      cash_gap_pp: 0,
+      cash_deviation_inr: 0,
+      cash_reconciled: true,
+      area_total_weight: 1.0,
+      area_reconciled: true,
+      target_weight_sum: 1.0,
+      reconciliation_diff_inr: 0,
+      gauges: [
+        {
+          gauge_id: "holdings",
+          title: "Holdings",
+          subtitle: "Single NSE account fallback",
+          centre_label: "2 stocks",
+          centre_amount_inr: 100000,
+          single_account_fallback: true,
+          segments: [{ label: "INFY", amount_inr: 50000, weight: 0.5, color: "#b08b3e" }],
+          total_amount_inr: 100000,
+          total_weight: 1.0,
+        },
+        {
+          gauge_id: "equity_cash",
+          title: "Equity / Cash",
+          subtitle: "Asset class mix",
+          centre_label: "80% eq",
+          centre_amount_inr: 80000,
+          single_account_fallback: false,
+          segments: [{ label: "NSE Equity", amount_inr: 80000, weight: 0.8, color: "#b08b3e" }],
+          total_amount_inr: 100000,
+          total_weight: 1.0,
+        },
+        {
+          gauge_id: "risk_bands",
+          title: "Risk Bands",
+          subtitle: "Domestic NSE volatility tiers",
+          centre_label: "Single market",
+          centre_amount_inr: 100000,
+          single_account_fallback: true,
+          segments: [{ label: "Low Vol", amount_inr: 50000, weight: 0.5, color: "#4f7c66" }],
+          total_amount_inr: 100000,
+          total_weight: 1.0,
+        },
+        {
+          gauge_id: "sectors",
+          title: "Sectors",
+          subtitle: "NSE sector exposure",
+          centre_label: "IT",
+          centre_amount_inr: 50000,
+          single_account_fallback: false,
+          segments: [{ label: "IT", amount_inr: 50000, weight: 0.5, color: "#b08b3e" }],
+          total_amount_inr: 100000,
+          total_weight: 1.0,
+        },
+      ],
+      holdings: [
+        {
+          symbol: "INFY",
+          sector: "IT",
+          risk_band: "LOW_VOL",
+          quantity: 30,
+          avg_cost_inr: 1500,
+          market_price_inr: 1666.67,
+          book_cost_inr: 45000,
+          market_value_inr: 50000,
+          unrealized_pnl_inr: 5000,
+          unrealized_pnl_pct: 11.11,
+          daily_move_pct: 1.25,
+          period_return_pct: 9.5,
+          actual_weight: 0.5,
+          target_weight: 0.4,
+          weight_gap_pp: 10.0,
+          deviation_inr: 10000,
+        },
+        {
+          symbol: "RELIANCE",
+          sector: "Energy",
+          risk_band: "HIGH_BETA",
+          quantity: 12,
+          avg_cost_inr: 2583.33,
+          market_price_inr: 2500,
+          book_cost_inr: 31000,
+          market_value_inr: 30000,
+          unrealized_pnl_inr: -1000,
+          unrealized_pnl_pct: -3.23,
+          daily_move_pct: -1.4,
+          period_return_pct: -2.8,
+          actual_weight: 0.3,
+          target_weight: 0.4,
+          weight_gap_pp: -10.0,
+          deviation_inr: -10000,
+        },
+      ],
+      warnings: [],
+    };
+
+    const mockFailure = {
+      ...mockSuccess,
+      mode: "failure",
+      allocator_policy: "UNAVAILABLE",
+      targets_available: false,
+      unavailable_targets_reason: "Targets unavailable for 2022-12-30.",
+      cash_target_weight: null,
+      cash_gap_pp: null,
+      cash_deviation_inr: null,
+      target_weight_sum: null,
+      holdings: mockSuccess.holdings.map((h) => ({
+        ...h,
+        target_weight: null,
+        weight_gap_pp: null,
+        deviation_inr: null,
+      })),
+    };
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("mode=failure")) {
+          return new Response(JSON.stringify(mockFailure), { status: 200 });
+        }
+        return new Response(JSON.stringify(mockSuccess), { status: 200 });
+      })
+    );
+
+    render(<AllocationPanel />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Portfolio Intelligence & Target Allocation (STR-022)")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("CASH RECONCILED")).toBeInTheDocument();
+    expect(screen.getByText("AREA TOTAL 100.00%")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Holdings segmented gauge" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Risk Bands segmented gauge" })).toBeInTheDocument();
+
+    // Switch treemap metric to Profit / Loss and select RELIANCE
+    fireEvent.click(screen.getByRole("button", { name: "Profit / Loss" }));
+    fireEvent.click(screen.getByRole("button", { name: /RELIANCE 30.0%/i }));
+    expect(screen.getByRole("status")).toHaveTextContent("Selected position: RELIANCE");
+
+    // Switch to failure mode: unavailable targets shown distinctly
+    fireEvent.change(screen.getByLabelText("Target allocation fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("TARGETS: UNAVAILABLE")).toBeInTheDocument();
+      expect(screen.getByText("Targets unavailable for 2022-12-30.")).toBeInTheDocument();
     });
   });
 });

@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "fx-str-022-allocation-success",
+  "mode": "success",
+  "partition": "SYNTHETIC",
+  "universe_id": "NIFTY50-DEV-2022-12-30",
+  "portfolio_label": "STRATIUM NSE Simulation (Single Account)",
+  "as_of_date": "2022-12-30",
+  "allocator_policy": "EQUAL_WEIGHT",
+  "targets_available": true,
+  "unavailable_targets_reason": null,
+  "portfolio_value_inr": 114053.0,
+  "cash_balance_inr": 16500.0,
+  "invested_value_inr": 97553.0,
+  "book_cost_inr": 92440.0,
+  "unrealized_pnl_inr": 5113.0,
+  "unrealized_pnl_pct": 5.53,
+  "holding_count": 4,
+  "cash_actual_weight": 0.14467,
+  "cash_target_weight": 0.2,
+  "cash_gap_pp": -5.53,
+  "cash_deviation_inr": -6310.55,
+  "cash_reconciled": true,
+  "area_total_weight": 1.0,
+  "area_reconciled": true,
+  "target_weight_sum": 1.0,
+  "reconciliation_diff_inr": 0.0,
+  "gauges": [
+    {
+      "gauge_id": "holdings",
+      "title": "Holdings",
+      "subtitle": "Single NSE account fallback",
+      "centre_label": "4 stocks",
+      "centre_amount_inr": 114053.0,
+      "single_account_fallback": true,
+      "segments": [
+        {
+          "label": "INFY",
+          "amount_inr": 29241.0,
+          "weight": 0.256381,
+          "color": "#b08b3e"
+        },
+        {
+          "label": "TCS",
+          "amount_inr": 27520.0,
+          "weight": 0.241291,
+          "color": "#c7a860"
+        },
+        {
+          "label": "HDFCBANK",
+          "amount_inr": 25732.0,
+          "weight": 0.225614,
+          "color": "#4f7c66"
+        },
+        {
+          "label": "RELIANCE",
+          "amount_inr": 15060.0,
+          "weight": 0.132044,
+          "color": "#6f658e"
+        },
+        {
+          "label": "Cash",
+          "amount_inr": 16500.0,
+          "weight": 0.14467,
+          "color": "#526478"
+        }
+      ],
+      "total_amount_inr": 114053.0,
+      "total_weight": 1.0
+    },
+    {
+      "gauge_id": "equity_cash",
+      "title": "Equity / Cash",
+      "subtitle": "Asset class mix",
+      "centre_label": "85.5% eq",
+      "centre_amount_inr": 97553.0,
+      "single_account_fallback": false,
+      "segments": [
+        {
+          "label": "NSE Equity",
+          "amount_inr": 97553.0,
+          "weight": 0.85533,
+          "color": "#b08b3e"
+        },
+        {
+          "label": "Cash Reserve",
+          "amount_inr": 16500.0,
+          "weight": 0.14467,
+          "color": "#526478"
+        }
+      ],
+      "total_amount_inr": 114053.0,
+      "total_weight": 1.0
+    },
+    {
+      "gauge_id": "risk_bands",
+      "title": "Risk Bands",
+      "subtitle": "Domestic NSE volatility tiers",
+      "centre_label": "Single market",
+      "centre_amount_inr": 114053.0,
+      "single_account_fallback": true,
+      "segments": [
+        {
+          "label": "Low Vol",
+          "amount_inr": 56761.0,
+          "weight": 0.497672,
+          "color": "#4f7c66"
+        },
+        {
+          "label": "Moderate",
+          "amount_inr": 25732.0,
+          "weight": 0.225614,
+          "color": "#b08b3e"
+        },
+        {
+          "label": "High Beta",
+          "amount_inr": 15060.0,
+          "weight": 0.132044,
+          "color": "#b86357"
+        },
+        {
+          "label": "Cash",
+          "amount_inr": 16500.0,
+          "weight": 0.14467,
+          "color": "#526478"
+        }
+      ],
+      "total_amount_inr": 114053.0,
+      "total_weight": 1.0
+    },
+    {
+      "gauge_id": "sectors",
+      "title": "Sectors",
+      "subtitle": "NSE sector exposure",
+      "centre_label": "IT",
+      "centre_amount_inr": 56761.0,
+      "single_account_fallback": false,
+      "segments": [
+        {
+          "label": "IT",
+          "amount_inr": 56761.0,
+          "weight": 0.497672,
+          "color": "#b08b3e"
+        },
+        {
+          "label": "Financials",
+          "amount_inr": 25732.0,
+          "weight": 0.225614,
+          "color": "#4f7c66"
+        },
+        {
+          "label": "Cash",
+          "amount_inr": 16500.0,
+          "weight": 0.14467,
+          "color": "#526478"
+        },
+        {
+          "label": "Energy",
+          "amount_inr": 15060.0,
+          "weight": 0.132044,
+          "color": "#6f658e"
+        }
+      ],
+      "total_amount_inr": 114053.0,
+      "total_weight": 1.0
+    }
+  ],
+  "holdings": [
+    {
+      "symbol": "INFY",
+      "sector": "IT",
+      "risk_band": "LOW_VOL",
+      "quantity": 18,
+      "avg_cost_inr": 1480.0,
+      "market_price_inr": 1624.5,
+      "book_cost_inr": 26640.0,
+      "market_value_inr": 29241.0,
+      "unrealized_pnl_inr": 2601.0,
+      "unrealized_pnl_pct": 9.76,
+      "daily_move_pct": 1.15,
+      "period_return_pct": 9.76,
+      "actual_weight": 0.256381,
+      "target_weight": 0.2,
+      "weight_gap_pp": 5.64,
+      "deviation_inr": 6430.42
+    },
+    {
+      "symbol": "TCS",
+      "sector": "IT",
+      "risk_band": "LOW_VOL",
+      "quantity": 8,
+      "avg_cost_inr": 3260.0,
+      "market_price_inr": 3440.0,
+      "book_cost_inr": 26080.0,
+      "market_value_inr": 27520.0,
+      "unrealized_pnl_inr": 1440.0,
+      "unrealized_pnl_pct": 5.52,
+      "daily_move_pct": 0.42,
+      "period_return_pct": 5.52,
+      "actual_weight": 0.241291,
+      "target_weight": 0.2,
+      "weight_gap_pp": 4.13,
+      "deviation_inr": 4709.36
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Financials",
+      "risk_band": "MODERATE",
+      "quantity": 16,
+      "avg_cost_inr": 1515.0,
+      "market_price_inr": 1608.25,
+      "book_cost_inr": 24240.0,
+      "market_value_inr": 25732.0,
+      "unrealized_pnl_inr": 1492.0,
+      "unrealized_pnl_pct": 6.16,
+      "daily_move_pct": -0.68,
+      "period_return_pct": 6.16,
+      "actual_weight": 0.225614,
+      "target_weight": 0.2,
+      "weight_gap_pp": 2.56,
+      "deviation_inr": 2921.35
+    },
+    {
+      "symbol": "RELIANCE",
+      "sector": "Energy",
+      "risk_band": "HIGH_BETA",
+      "quantity": 6,
+      "avg_cost_inr": 2580.0,
+      "market_price_inr": 2510.0,
+      "book_cost_inr": 15480.0,
+      "market_value_inr": 15060.0,
+      "unrealized_pnl_inr": -420.0,
+      "unrealized_pnl_pct": -2.71,
+      "daily_move_pct": -1.45,
+      "period_return_pct": -2.71,
+      "actual_weight": 0.132044,
+      "target_weight": 0.2,
+      "weight_gap_pp": -6.8,
+      "deviation_inr": -7750.59
+    }
+  ],
+  "warnings": [
+    "SYNTHETIC fixture: single NSE portfolio; Holdings and Risk Bands substitute for multi-account/region cards.",
+    "Targets come from the active equal-weight allocator (20% per holding, 20% cash reserve)."
+  ]
+}

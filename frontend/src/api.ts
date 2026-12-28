@@ -13,6 +13,7 @@ import type {
   SizingAttribution,
   FlagshipDecisionReport,
   MembershipSensitivityReport,
+  NetWorthReport,
   PairedComparisonReport,
   RiskCentreReport,
   DailyScoreExplanation,
@@ -24,6 +25,7 @@ import type {
   ReconciliationReport,
   RunManifest,
   SessionScanResult,
+  TargetAllocationReport,
   TradeReceipt,
   ValidationCentreReport,
 } from "./types";
@@ -421,6 +423,34 @@ export function fetchValidationFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<ValidationCentreReport>(
     `/api/v1/validation/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchNetWorthFixture(
+  params: {
+    mode?: "success" | "failure";
+    startDate?: string;
+    asOfDate?: string;
+  } = {},
+  signal?: AbortSignal
+): Promise<NetWorthReport> {
+  const query = new URLSearchParams({ mode: params.mode ?? "success" });
+  if (params.startDate) query.set("start_date", params.startDate);
+  if (params.asOfDate) query.set("as_of_date", params.asOfDate);
+  return requestJson<NetWorthReport>(
+    `/api/v1/net-worth/fixture?${query.toString()}`,
+    signal
+  );
+}
+
+export function fetchTargetAllocationFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<TargetAllocationReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<TargetAllocationReport>(
+    `/api/v1/allocation-view/fixture?${params.toString()}`,
     signal
   );
 }

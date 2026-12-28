@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "fx-str-021-net-worth-failure",
+  "mode": "failure",
+  "partition": "SYNTHETIC",
+  "universe_id": "NIFTY50-DEV-2022-12-30",
+  "as_of_date": "2022-12-30",
+  "start_date": "2022-12-16",
+  "end_date": "2022-12-30",
+  "available_dates": [
+    "2022-12-16",
+    "2022-12-19",
+    "2022-12-20",
+    "2022-12-21",
+    "2022-12-22",
+    "2022-12-23",
+    "2022-12-26",
+    "2022-12-27",
+    "2022-12-28",
+    "2022-12-29",
+    "2022-12-30"
+  ],
+  "available_range_presets": [
+    "1W",
+    "1M",
+    "3M",
+    "ALL"
+  ],
+  "series": [
+    {
+      "session_date": "2022-12-16",
+      "equity_inr": 64800.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32800.0,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1500.0,
+          "market_value_inr": 18000.0,
+          "weight": 0.277778,
+          "as_of_date": "2022-12-16"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1480.0,
+          "market_value_inr": 14800.0,
+          "weight": 0.228395,
+          "as_of_date": "2022-12-16"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-19",
+      "equity_inr": 64738.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32738.0,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1496.5,
+          "market_value_inr": 17958.0,
+          "weight": 0.277395,
+          "as_of_date": "2022-12-19"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1478.0,
+          "market_value_inr": 14780.0,
+          "weight": 0.228305,
+          "as_of_date": "2022-12-19"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-20",
+      "equity_inr": 64676.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32676.0,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1493.0,
+          "market_value_inr": 17916.0,
+          "weight": 0.277012,
+          "as_of_date": "2022-12-20"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1476.0,
+          "market_value_inr": 14760.0,
+          "weight": 0.228214,
+          "as_of_date": "2022-12-20"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-21",
+      "equity_inr": 64614.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32614.0,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1489.5,
+          "market_value_inr": 17874.0,
+          "weight": 0.276627,
+          "as_of_date": "2022-12-21"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1474.0,
+          "market_value_inr": 14740.0,
+          "weight": 0.228124,
+          "as_of_date": "2022-12-21"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-22",
+      "equity_inr": 64552.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32552.0,
+      "velocity_inr_per_day": null,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1486.0,
+          "market_value_inr": 17832.0,
+          "weight": 0.276242,
+          "as_of_date": "2022-12-22"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1472.0,
+          "market_value_inr": 14720.0,
+          "weight": 0.228033,
+          "as_of_date": "2022-12-22"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-23",
+      "equity_inr": 64490.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32490.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1482.5,
+          "market_value_inr": 17790.0,
+          "weight": 0.275857,
+          "as_of_date": "2022-12-23"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1470.0,
+          "market_value_inr": 14700.0,
+          "weight": 0.227942,
+          "as_of_date": "2022-12-23"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-26",
+      "equity_inr": 64428.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32428.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1479.0,
+          "market_value_inr": 17748.0,
+          "weight": 0.27547,
+          "as_of_date": "2022-12-26"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1468.0,
+          "market_value_inr": 14680.0,
+          "weight": 0.227851,
+          "as_of_date": "2022-12-26"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-27",
+      "equity_inr": 64366.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32366.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1475.5,
+          "market_value_inr": 17706.0,
+          "weight": 0.275083,
+          "as_of_date": "2022-12-27"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1466.0,
+          "market_value_inr": 14660.0,
+          "weight": 0.22776,
+          "as_of_date": "2022-12-27"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-28",
+      "equity_inr": 64304.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32304.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1472.0,
+          "market_value_inr": 17664.0,
+          "weight": 0.274695,
+          "as_of_date": "2022-12-28"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1464.0,
+          "market_value_inr": 14640.0,
+          "weight": 0.227669,
+          "as_of_date": "2022-12-28"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-29",
+      "equity_inr": 64242.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32242.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1468.5,
+          "market_value_inr": 17622.0,
+          "weight": 0.274307,
+          "as_of_date": "2022-12-29"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1462.0,
+          "market_value_inr": 14620.0,
+          "weight": 0.227577,
+          "as_of_date": "2022-12-29"
+        }
+      ]
+    },
+    {
+      "session_date": "2022-12-30",
+      "equity_inr": 64180.0,
+      "cash_inr": 32000.0,
+      "holdings_inr": 32180.0,
+      "velocity_inr_per_day": -62.0,
+      "momentum_pct": null,
+      "holdings": [
+        {
+          "symbol": "INFY",
+          "sector": "IT",
+          "quantity": 12,
+          "market_price_inr": 1465.0,
+          "market_value_inr": 17580.0,
+          "weight": 0.273917,
+          "as_of_date": "2022-12-30"
+        },
+        {
+          "symbol": "HDFCBANK",
+          "sector": "Financials",
+          "quantity": 10,
+          "market_price_inr": 1460.0,
+          "market_value_inr": 14600.0,
+          "weight": 0.227485,
+          "as_of_date": "2022-12-30"
+        }
+      ]
+    }
+  ],
+  "selected_holdings": [
+    {
+      "symbol": "INFY",
+      "sector": "IT",
+      "quantity": 12,
+      "market_price_inr": 1465.0,
+      "market_value_inr": 17580.0,
+      "weight": 0.273917,
+      "as_of_date": "2022-12-30"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Financials",
+      "quantity": 10,
+      "market_price_inr": 1460.0,
+      "market_value_inr": 14600.0,
+      "weight": 0.227485,
+      "as_of_date": "2022-12-30"
+    }
+  ],
+  "current_equity_inr": 64180.0,
+  "current_cash_inr": 32000.0,
+  "current_invested_inr": 32180.0,
+  "period_change_inr": -620.0,
+  "period_change_pct": -0.957,
+  "prior_comparison": {
+    "window_label": "11 sessions",
+    "current_start": "2022-12-16",
+    "current_end": "2022-12-30",
+    "current_start_equity_inr": 64800.0,
+    "current_end_equity_inr": 64180.0,
+    "current_change_inr": -620.0,
+    "current_change_pct": -0.957,
+    "prior_start": null,
+    "prior_end": null,
+    "prior_change_inr": null,
+    "prior_change_pct": null,
+    "delta_change_inr": null,
+    "delta_change_pct": null,
+    "supported": false,
+    "note": "Prior-window comparison unavailable: need at least 11 prior sessions before 2022-12-16 (have 0)."
+  },
+  "velocity_supported": true,
+  "momentum_supported": false,
+  "flow": {
+    "as_of_date": "2022-12-30",
+    "total_assets_inr": 64180.0,
+    "total_liabilities_inr": 0.0,
+    "net_worth_inr": 64180.0,
+    "cash_inr": 32000.0,
+    "invested_inr": 32180.0,
+    "reconciled": true,
+    "reconciliation_diff_inr": 0.0,
+    "ribbons": [
+      {
+        "ribbon_id": "holding:INFY",
+        "symbol": "INFY",
+        "label": "INFY",
+        "category": "EQUITY",
+        "sector": "IT",
+        "amount_inr": 17580.0,
+        "weight_of_total": 0.273917,
+        "stage_holding_to_sector_inr": 17580.0,
+        "stage_sector_to_total_inr": 17580.0,
+        "stage_total_to_net_worth_inr": 17580.0
+      },
+      {
+        "ribbon_id": "holding:HDFCBANK",
+        "symbol": "HDFCBANK",
+        "label": "HDFCBANK",
+        "category": "EQUITY",
+        "sector": "Financials",
+        "amount_inr": 14600.0,
+        "weight_of_total": 0.227485,
+        "stage_holding_to_sector_inr": 14600.0,
+        "stage_sector_to_total_inr": 14600.0,
+        "stage_total_to_net_worth_inr": 14600.0
+      },
+      {
+        "ribbon_id": "cash:CASH",
+        "symbol": "CASH",
+        "label": "Cash Reserve",
+        "category": "CASH",
+        "sector": "Cash",
+        "amount_inr": 32000.0,
+        "weight_of_total": 0.498598,
+        "stage_holding_to_sector_inr": 32000.0,
+        "stage_sector_to_total_inr": 32000.0,
+        "stage_total_to_net_worth_inr": 32000.0
+      }
+    ],
+    "sector_totals": [
+      {
+        "sector": "Cash",
+        "amount_inr": 32000.0,
+        "weight_of_total": 0.498598,
+        "member_symbols": [
+          "CASH"
+        ]
+      },
+      {
+        "sector": "IT",
+        "amount_inr": 17580.0,
+        "weight_of_total": 0.273917,
+        "member_symbols": [
+          "INFY"
+        ]
+      },
+      {
+        "sector": "Financials",
+        "amount_inr": 14600.0,
+        "weight_of_total": 0.227485,
+        "member_symbols": [
+          "HDFCBANK"
+        ]
+      }
+    ]
+  },
+  "income": {
+    "availability_status": "UNAVAILABLE",
+    "unavailable_reason": "Dividend distribution feed is missing for this fixture window; value is shown as Unavailable (null) rather than \u20b90.00.",
+    "total_dividends_inr": null,
+    "total_realized_gains_inr": -240.0,
+    "double_count_prevented": true,
+    "entitlement_note": "Unadjusted cash prices only; no dividends assumed when feed is absent.",
+    "source_rows": [],
+    "by_month": [
+      {
+        "year_month": "2022-12",
+        "dividend_net_inr": null,
+        "realized_gain_inr": -240.0,
+        "total_cash_distribution_inr": null,
+        "dividend_rows_count": 0,
+        "status": "UNAVAILABLE",
+        "note": "Corporate-action dividend feed unavailable; not reported as zero."
+      }
+    ],
+    "by_holding": [
+      {
+        "symbol": "HDFCBANK",
+        "sector": "Financials",
+        "dividend_net_inr": null,
+        "realized_gain_inr": 0.0,
+        "dividend_rows_count": 0,
+        "status": "UNAVAILABLE"
+      },
+      {
+        "symbol": "INFY",
+        "sector": "IT",
+        "dividend_net_inr": null,
+        "realized_gain_inr": -240.0,
+        "dividend_rows_count": 0,
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "reconciled_to_source_rows": true
+  },
+  "warnings": [
+    "SYNTHETIC degraded fixture: short history disables prior-window comparison and momentum.",
+    "Dividend feed unavailable: income is reported as UNAVAILABLE (distinct from \u20b90.00)."
+  ]
+}
