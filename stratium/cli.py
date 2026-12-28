@@ -57,9 +57,13 @@ from stratium.research import (
     DEFAULT_FORECASTS_DIR,
     DEFAULT_LAB_DIR,
     DEFAULT_LABELS_DIR,
+    DEFAULT_EXTERNAL_SIGNALS_DIR,
     DEFAULT_SUBSTITUTIONS_DIR,
+    DEFAULT_VALIDATION_DIR,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
+    build_external_signals_failure_fixture,
+    build_external_signals_success_fixture,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
     build_forecast_failure_fixture,
@@ -69,14 +73,18 @@ from stratium.research import (
     build_label_audit_success_fixture,
     build_substitutions_failure_fixture,
     build_substitutions_success_fixture,
+    build_validation_failure_fixture,
+    build_validation_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
     run_controlled_comparison,
     save_adaptation_report,
     save_comparison_report,
+    save_external_signals_report,
     save_flagship_report,
     save_substitutions_report,
+    save_validation_report,
     save_forecast_report,
     save_label_audit_report,
 )
@@ -405,6 +413,22 @@ def build_parser() -> argparse.ArgumentParser:
     sub_fx.add_argument("--substitutions-dir", type=Path, default=DEFAULT_SUBSTITUTIONS_DIR)
     sub_fx.add_argument("--save", action="store_true")
     sub_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    ext_p = sub.add_parser("external-signals", help="Evaluate point-in-time external signals (STR-019).")
+    ext_sub = ext_p.add_subparsers(dest="external_signals_command", required=True)
+    ext_fx = ext_sub.add_parser("fixture", help="Show and persist STR-019 external signals fixture.")
+    ext_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    ext_fx.add_argument("--external-signals-dir", type=Path, default=DEFAULT_EXTERNAL_SIGNALS_DIR)
+    ext_fx.add_argument("--save", action="store_true")
+    ext_fx.add_argument("--json", action="store_true", dest="as_json")
+
+    val_p = sub.add_parser("validation", help="Review integrated evidence and uncertainty (STR-020).")
+    val_sub = val_p.add_subparsers(dest="validation_command", required=True)
+    val_fx = val_sub.add_parser("fixture", help="Show and persist STR-020 Validation Centre fixture.")
+    val_fx.add_argument("--mode", choices=("success", "failure"), default="success")
+    val_fx.add_argument("--validation-dir", type=Path, default=DEFAULT_VALIDATION_DIR)
+    val_fx.add_argument("--save", action="store_true")
+    val_fx.add_argument("--json", action="store_true", dest="as_json")
     return parser
 
 
@@ -1100,6 +1124,62 @@ def main(argv: list[str] | None = None) -> int:
                         f"overlap={row.vote_overlap_pct:.1%} dRet={row.delta_net_return_pct:+.2%} "
                         f"fb={row.missing_or_fallback_count} verdict={row.verdict}"
                     )
+            return 0
+
+        if args.command == "external-signals" and args.external_signals_command == "fixture":
+            es_report = (
+                build_external_signals_failure_fixture()
+                if args.mode == "failure"
+                else build_external_signals_success_fixture()
+            )
+            if args.save:
+                save_external_signals_report(es_report, out_dir=args.external_signals_dir)
+            if args.as_json:
+                print(json.dumps(es_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                print(
+                    f"EXTERNAL-SIGNALS {es_report.report_id} | mode={es_report.mode} | "
+                    f"five_slot_ok={es_report.five_slot_invariant_verified} | "
+                    f"rejected_sources={len(es_report.rejected_sources)}"
+                )
+                for v in es_report.variants:
+                    print(
+                        f"  [{v.signal_type:<12} -> {v.replaced_slot:<20}] cov={v.coverage_pct:.1%} "
+                        f"fb={v.fallback_count} late={v.late_releases_blocked} rev={v.revisions_superseded} "
+                        f"dup={v.duplicates_dropped} rights_rej={v.rights_rejected} status={v.status}"
+                    )
+            return 0
+
+        if args.command == "validation" and args.validation_command == "fixture":
+            vc_report = (
+                build_validation_failure_fixture()
+                if args.mode == "failure"
+                else build_validation_success_fixture()
+            )
+            if args.save:
+                save_validation_report(vc_report, out_dir=args.validation_dir)
+            if args.as_json:
+                print(json.dumps(vc_report.model_dump(mode="json"), indent=2, sort_keys=True))
+            else:
+                pu = vc_report.paired_uncertainty
+                print(
+                    f"VALIDATION {vc_report.report_id} | mode={vc_report.mode} | "
+                    f"recommended={vc_report.recommended_engine} | verdict={vc_report.selection_verdict} | "
+                    f"sealed_blocked={vc_report.sealed_access_blocked}"
+                )
+                print(
+                    f"  BOOTSTRAP n={pu.n_shared_dates} dropped={pu.n_dropped_unaligned} "
+                    f"small_sample={pu.small_sample_warning} suppressed={pu.conclusion_suppressed}"
+                )
+                for ci in pu.intervals_by_block_length:
+                    print(
+                        f"    block={ci.block_length:<2} mean_diff={ci.mean_diff_bps:+.2f}bps "
+                        f"CI95=[{ci.ci95_low_bps:+.2f}, {ci.ci95_high_bps:+.2f}] spans_zero={ci.spans_zero}"
+                    )
+                avail = sum(1 for e in vc_report.evidence_registry if e.status == "AVAILABLE")
+                unavail = sum(1 for e in vc_report.evidence_registry if e.status == "UNAVAILABLE")
+                locked = sum(1 for e in vc_report.evidence_registry if e.status == "LOCKED_SEALED")
+                print(f"  REGISTRY available={avail} unavailable={unavail} locked_sealed={locked}")
             return 0
 
     except StratiumError as exc:

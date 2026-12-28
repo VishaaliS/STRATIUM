@@ -11,6 +11,7 @@ import { ScannerPanel } from "./components/ScannerPanel";
 import { SourcesPanel } from "./components/SourcesPanel";
 import { StatePanel } from "./components/StatePanel";
 import { TimelinePanel } from "./components/TimelinePanel";
+import { ValidationCentrePanel } from "./components/ValidationCentrePanel";
 import type { RunManifest, TradeReceipt } from "./types";
 
 function initialRunIdFromUrl(): string {
@@ -162,6 +163,8 @@ export function App() {
           <AblationPanel />
         ) : activeTab === "research" ? (
           <ResearchLabPanel />
+        ) : activeTab === "validation" ? (
+          <ValidationCentrePanel />
         ) : activeTab === "risk" ? (
           <RiskCentrePanel />
         ) : loadingRuns || loadingReceipt ? (

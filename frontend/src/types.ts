@@ -1472,3 +1472,194 @@ export interface FactorSubstitutionReport {
   changed_vote_samples: VoteChangeSample[];
   summary_notes: string[];
 }
+
+export type ExternalSignalType = "fundamentals" | "macro" | "sentiment";
+
+export type ExternalEligibilityStatus =
+  | "ELIGIBLE"
+  | "SUPERSEDED_REVISION"
+  | "DEDUP_DROPPED"
+  | "REJECTED_LATE_RELEASE"
+  | "REJECTED_RIGHTS"
+  | "REJECTED_MISSING_VALUE";
+
+export type ExternalVariantStatus =
+  | "EVALUATED"
+  | "DISABLED_FALLBACK"
+  | "REJECTED_SOURCE";
+
+export interface ReleaseAuditEntry {
+  record_id: string;
+  source_id: string;
+  signal_type: ExternalSignalType;
+  symbol: string | null;
+  event_date: string;
+  cutoff_utc: string;
+  available_at_utc: string;
+  vintage_seq: number;
+  status: ExternalEligibilityStatus;
+  reason: string;
+}
+
+export interface RejectedSourceRecord {
+  source_id: string;
+  signal_type: ExternalSignalType;
+  reason_code: string;
+  license_note: string;
+  reproducible_note: string;
+}
+
+export interface ExternalSignalVariantResult {
+  signal_type: ExternalSignalType;
+  source_id: string;
+  series_name: string;
+  replaced_slot: string;
+  active_slot_count: number;
+  sixth_vote_blocked: boolean;
+  original_timezone: string;
+  license_and_rights: string;
+  release_lag_summary: string;
+  revision_policy: string;
+  total_observations: number;
+  covered_observations: number;
+  coverage_pct: number;
+  fallback_count: number;
+  late_releases_blocked: number;
+  revisions_superseded: number;
+  duplicates_dropped: number;
+  rights_rejected: number;
+  changed_votes_count: number;
+  net_return_control_pct: number;
+  net_return_variant_pct: number;
+  delta_net_return_pct: number;
+  costs_control_inr: number;
+  costs_variant_inr: number;
+  status: ExternalVariantStatus;
+  verdict_note: string;
+}
+
+export interface ExternalSignalsReport {
+  schema_version: string;
+  report_id: string;
+  partition: string;
+  mode: "success" | "failure";
+  adapter_id: string;
+  buy_threshold: number;
+  one_way_cost_bps: number;
+  capital_inr: number;
+  five_slot_invariant_verified: boolean;
+  no_invented_coverage_verified: boolean;
+  variants: ExternalSignalVariantResult[];
+  rejected_sources: RejectedSourceRecord[];
+  release_audit: ReleaseAuditEntry[];
+  summary_notes: string[];
+}
+
+export type ValidationStudyStatus =
+  | "AVAILABLE"
+  | "PENDING"
+  | "UNAVAILABLE"
+  | "LOCKED_SEALED";
+
+export type ValidationSelectionVerdict =
+  | "RETAIN_SIMPLER_E1"
+  | "CANDIDATE_E6"
+  | "CANDIDATE_E7"
+  | "INCONCLUSIVE_SMALL_SAMPLE";
+
+export interface BlockBootstrapInterval {
+  block_length: number;
+  repetitions: number;
+  seed: number;
+  n_shared_dates: number;
+  mean_diff_bps: number;
+  ci95_low_bps: number;
+  ci95_high_bps: number;
+  sharpe_diff: number | null;
+  sharpe_ci95_low: number | null;
+  sharpe_ci95_high: number | null;
+  spans_zero: boolean;
+  small_sample_warning: boolean;
+  conclusion_suppressed: boolean;
+  note: string;
+}
+
+export interface PairedUncertaintyResult {
+  comparison_label: string;
+  series_a_id: string;
+  series_b_id: string;
+  shared_start_date: string | null;
+  shared_end_date: string | null;
+  n_shared_dates: number;
+  n_dropped_unaligned: number;
+  synchronized_resampling_verified: boolean;
+  small_sample_warning: boolean;
+  conclusion_suppressed: boolean;
+  primary_block_length: number;
+  intervals_by_block_length: BlockBootstrapInterval[];
+  summary_note: string;
+}
+
+export interface EngineComparisonRow {
+  engine_id: string;
+  label: string;
+  net_return_pct: number;
+  max_drawdown_pct: number;
+  sharpe: number | null;
+  turnover_x: number;
+  avg_exposure_pct: number;
+  costs_inr: number;
+  hard_risk_passed: boolean;
+  adverse_note: string | null;
+}
+
+export interface InteractionMatrixRow {
+  pair_id: string;
+  treatment_label: string;
+  control_label: string;
+  delta_return_pct: number;
+  delta_max_drawdown_pct: number;
+  delta_sharpe: number | null;
+  ci95_spans_zero: boolean;
+  interaction_type: "ADDITIVE" | "SUBADDITIVE_REDUNDANT" | "ADVERSE" | "INCONCLUSIVE";
+  note: string;
+}
+
+export interface ParameterSensitivityRow {
+  parameter: string;
+  setting: string;
+  net_return_pct: number;
+  max_drawdown_pct: number;
+  sharpe: number | null;
+  note: string;
+}
+
+export interface EvidenceRegistryItem {
+  study_id: string;
+  ticket_id: string;
+  title: string;
+  category: string;
+  partition: string;
+  status: ValidationStudyStatus;
+  artifact_path: string | null;
+  summary: string;
+}
+
+export interface ValidationCentreReport {
+  schema_version: string;
+  report_id: string;
+  partition: string;
+  mode: "success" | "failure";
+  sealed_access_blocked: boolean;
+  sealed_gate_note: string;
+  selection_hierarchy: string[];
+  recommended_engine: string;
+  selection_verdict: ValidationSelectionVerdict;
+  selection_rationale: string;
+  paired_uncertainty: PairedUncertaintyResult;
+  engine_comparison: EngineComparisonRow[];
+  interaction_matrix: InteractionMatrixRow[];
+  sensitivity_matrix: ParameterSensitivityRow[];
+  evidence_registry: EvidenceRegistryItem[];
+  summary_notes: string[];
+}

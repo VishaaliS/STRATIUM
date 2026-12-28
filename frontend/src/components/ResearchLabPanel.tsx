@@ -10,6 +10,7 @@ import { AdaptationReplaySection } from "./AdaptationReplaySection";
 import { AllocationComparisonSection } from "./AllocationComparisonSection";
 import { ExecutionStressSection } from "./ExecutionStressSection";
 import { ExitsSizingSection } from "./ExitsSizingSection";
+import { ExternalSignalsSection } from "./ExternalSignalsSection";
 import { FactorSubstitutionsSection } from "./FactorSubstitutionsSection";
 import { FlagshipDecisionSection } from "./FlagshipDecisionSection";
 import { ForecastAuditSection } from "./ForecastAuditSection";
@@ -322,6 +323,7 @@ export function ResearchLabPanel() {
       <AdaptationReplaySection />
       <AllocationComparisonSection />
       <FactorSubstitutionsSection />
+      <ExternalSignalsSection />
     </div>
   );
 }

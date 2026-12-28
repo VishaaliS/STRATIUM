@@ -5,9 +5,11 @@ import { AdaptationReplaySection } from "./components/AdaptationReplaySection";
 import { AllocationComparisonSection } from "./components/AllocationComparisonSection";
 import { ExecutionStressSection } from "./components/ExecutionStressSection";
 import { ExitsSizingSection } from "./components/ExitsSizingSection";
+import { ExternalSignalsSection } from "./components/ExternalSignalsSection";
 import { FactorSubstitutionsSection } from "./components/FactorSubstitutionsSection";
 import { ForecastAuditSection } from "./components/ForecastAuditSection";
 import { LabelAuditSection } from "./components/LabelAuditSection";
+import { ValidationCentrePanel } from "./components/ValidationCentrePanel";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -1422,6 +1424,211 @@ describe("App", () => {
     });
     await waitFor(() => {
       expect(screen.getByText("UNAVAILABLE_FALLBACK")).toBeInTheDocument();
+    });
+  });
+
+  it("renders ExternalSignalsSection and switches between success and failure fixtures", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/external-signals/fixture")) {
+          const isFailure = url.includes("mode=failure");
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: isFailure
+                ? "fx-str-019-external-signals-failure"
+                : "fx-str-019-external-signals-success",
+              partition: "SYNTHETIC",
+              mode: isFailure ? "failure" : "success",
+              adapter_id: "as-of-vintage-adapter-v1",
+              buy_threshold: 0.6,
+              one_way_cost_bps: 10,
+              capital_inr: 1000000,
+              five_slot_invariant_verified: true,
+              no_invented_coverage_verified: true,
+              variants: [
+                {
+                  signal_type: "macro",
+                  source_id: "mospi-india-cpi-yoy-vintage",
+                  series_name: "India CPI YoY % (release vintages)",
+                  replaced_slot: "conditions",
+                  active_slot_count: 5,
+                  sixth_vote_blocked: true,
+                  original_timezone: "Asia/Kolkata (17:30 IST → 12:00 UTC)",
+                  license_and_rights: "Public statistical release",
+                  release_lag_summary: "12–15 day lag",
+                  revision_policy: "Latest vintage as-of cutoff",
+                  total_observations: 12,
+                  covered_observations: isFailure ? 0 : 10,
+                  coverage_pct: isFailure ? 0.0 : 0.833,
+                  fallback_count: isFailure ? 12 : 2,
+                  late_releases_blocked: isFailure ? 0 : 2,
+                  revisions_superseded: isFailure ? 0 : 1,
+                  duplicates_dropped: 0,
+                  rights_rejected: isFailure ? 1 : 0,
+                  changed_votes_count: isFailure ? 0 : 4,
+                  net_return_control_pct: 0.01,
+                  net_return_variant_pct: isFailure ? 0.01 : 0.015,
+                  delta_net_return_pct: isFailure ? 0 : 0.005,
+                  costs_control_inr: 200,
+                  costs_variant_inr: 220,
+                  status: isFailure ? "REJECTED_SOURCE" : "EVALUATED",
+                  verdict_note: isFailure ? "Unpermitted rights" : "Evaluated cleanly",
+                },
+              ],
+              rejected_sources: isFailure
+                ? [
+                    {
+                      source_id: "mospi-india-cpi-yoy-vintage",
+                      signal_type: "macro",
+                      reason_code: "UNPERMITTED_RIGHTS",
+                      license_note: "Restricted",
+                      reproducible_note: "Blocked before join.",
+                    },
+                  ]
+                : [],
+              release_audit: [],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<ExternalSignalsSection />);
+    await waitFor(() => {
+      expect(
+        screen.getByText("Point-in-Time External Signals (STR-019)")
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("FIVE-SLOT ONLY · NO 6TH VOTE")).toBeInTheDocument();
+    expect(screen.getByText("EVALUATED")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("External signals fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("REJECTED_SOURCE")).toBeInTheDocument();
+      expect(screen.getByText("UNPERMITTED_RIGHTS")).toBeInTheDocument();
+    });
+  });
+
+  it("renders ValidationCentrePanel and switches to tiny-sample failure fixture", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("/api/v1/validation/fixture")) {
+          const isFailure = url.includes("mode=failure");
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: isFailure
+                ? "fx-str-020-validation-failure"
+                : "fx-str-020-validation-success",
+              partition: "SYNTHETIC",
+              mode: isFailure ? "failure" : "success",
+              sealed_access_blocked: true,
+              sealed_gate_note: "Locked until STR-026.",
+              selection_hierarchy: ["1. Hard risk limits"],
+              recommended_engine: "E1",
+              selection_verdict: isFailure
+                ? "INCONCLUSIVE_SMALL_SAMPLE"
+                : "RETAIN_SIMPLER_E1",
+              selection_rationale: isFailure
+                ? "Tiny sample; suppressed."
+                : "CI spans zero; retain E1.",
+              paired_uncertainty: {
+                comparison_label: "E7 vs E1",
+                series_a_id: "E1",
+                series_b_id: "E7",
+                shared_start_date: "2022-01-03",
+                shared_end_date: "2022-09-09",
+                n_shared_dates: isFailure ? 18 : 180,
+                n_dropped_unaligned: 1,
+                synchronized_resampling_verified: true,
+                small_sample_warning: isFailure,
+                conclusion_suppressed: isFailure,
+                primary_block_length: 10,
+                intervals_by_block_length: [
+                  {
+                    block_length: 10,
+                    repetitions: 400,
+                    seed: 42,
+                    n_shared_dates: isFailure ? 18 : 180,
+                    mean_diff_bps: isFailure ? -3.82 : 1.98,
+                    ci95_low_bps: isFailure ? -7.23 : -1.72,
+                    ci95_high_bps: isFailure ? 2.31 : 5.87,
+                    sharpe_diff: null,
+                    sharpe_ci95_low: null,
+                    sharpe_ci95_high: null,
+                    spans_zero: true,
+                    small_sample_warning: isFailure,
+                    conclusion_suppressed: isFailure,
+                    note: isFailure ? "Suppressed." : "Spans zero.",
+                  },
+                ],
+                summary_note: "Synchronized.",
+              },
+              engine_comparison: [
+                {
+                  engine_id: "E1",
+                  label: "Fixed control",
+                  net_return_pct: 0.0808,
+                  max_drawdown_pct: 0.0568,
+                  sharpe: 0.7471,
+                  turnover_x: 1.74,
+                  avg_exposure_pct: 0.1495,
+                  costs_inr: 1747.18,
+                  hard_risk_passed: true,
+                  adverse_note: null,
+                },
+              ],
+              interaction_matrix: [],
+              sensitivity_matrix: [],
+              evidence_registry: [
+                {
+                  study_id: "str-026-final-sealed",
+                  ticket_id: "STR-026",
+                  title: "Final sealed evaluation",
+                  category: "sealed",
+                  partition: "FINAL_SEALED",
+                  status: "LOCKED_SEALED",
+                  artifact_path: null,
+                  summary: "Locked.",
+                },
+              ],
+              summary_notes: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(MOCK_RECEIPT), { status: 200 });
+      })
+    );
+
+    render(<ValidationCentrePanel />);
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          "Validation Centre · Integrated Evidence & Uncertainty (STR-020)"
+        )
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText("FINAL_SEALED LOCKED")).toBeInTheDocument();
+    expect(screen.getByText("RETAIN_SIMPLER_E1")).toBeInTheDocument();
+    expect(screen.getByText("LOCKED_SEALED")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Validation Centre fixture mode"), {
+      target: { value: "failure" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("INCONCLUSIVE_SMALL_SAMPLE")).toBeInTheDocument();
+      expect(screen.getByText("SMALL SAMPLE · SUPPRESSED")).toBeInTheDocument();
     });
   });
 });

@@ -80,13 +80,18 @@ from stratium.research import (
     DEFAULT_LAB_DIR,
     AdaptationReplayReport,
     ExperimentConfig,
+    ExternalSignalsReport,
     FactorSubstitutionReport,
     FlagshipDecisionReport,
     ForecastComparisonReport,
     LabelAuditReport,
     PairedComparisonReport,
+    ValidationCentreReport,
+    assert_sealed_report_locked,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
+    build_external_signals_failure_fixture,
+    build_external_signals_success_fixture,
     build_flagship_success_fixture,
     build_flagship_zero_change_fixture,
     build_forecast_failure_fixture,
@@ -96,6 +101,8 @@ from stratium.research import (
     build_label_audit_success_fixture,
     build_substitutions_failure_fixture,
     build_substitutions_success_fixture,
+    build_validation_failure_fixture,
+    build_validation_success_fixture,
     evaluate_flagship_hypothesis,
     list_allowed_configs,
     list_cached_comparisons,
@@ -556,6 +563,26 @@ def create_app(
         if mode == "failure":
             return build_substitutions_failure_fixture()
         return build_substitutions_success_fixture()
+
+    @service.get("/api/v1/external-signals/fixture", response_model=ExternalSignalsReport)
+    def get_external_signals_fixture(mode: str = "success") -> ExternalSignalsReport:
+        if mode == "failure":
+            return build_external_signals_failure_fixture()
+        return build_external_signals_success_fixture()
+
+    @service.get("/api/v1/validation/fixture", response_model=ValidationCentreReport)
+    def get_validation_fixture(mode: str = "success") -> ValidationCentreReport:
+        if mode == "failure":
+            return build_validation_failure_fixture()
+        return build_validation_success_fixture()
+
+    @service.get("/api/v1/validation/sealed")
+    def get_validation_sealed() -> dict[str, str]:
+        try:
+            assert_sealed_report_locked(owner_released=False)
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        return {"status": "released"}
 
     @service.get("/api/v1/lab/compare", response_model=PairedComparisonReport)
     def get_lab_compare(

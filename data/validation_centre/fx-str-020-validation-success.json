@@ -1,0 +1,329 @@
+{
+  "engine_comparison": [
+    {
+      "adverse_note": "Market beta benchmark; unhedged drawdown.",
+      "avg_exposure_pct": 1.0,
+      "costs_inr": 0.0,
+      "engine_id": "E0",
+      "hard_risk_passed": true,
+      "label": "NIFTY 50 passive benchmark",
+      "max_drawdown_pct": 0.142,
+      "net_return_pct": 0.094,
+      "sharpe": 0.61,
+      "turnover_x": 0.0
+    },
+    {
+      "adverse_note": "Simpler baseline; low exposure limits upside in strong rallies.",
+      "avg_exposure_pct": 0.1495,
+      "costs_inr": 1747.18,
+      "engine_id": "E1",
+      "hard_risk_passed": true,
+      "label": "Five fixed weights (control)",
+      "max_drawdown_pct": 0.0568,
+      "net_return_pct": 0.0808,
+      "sharpe": 0.7471,
+      "turnover_x": 1.74
+    },
+    {
+      "adverse_note": "Higher turnover and deeper drawdown than E1.",
+      "avg_exposure_pct": 0.22,
+      "costs_inr": 2490.0,
+      "engine_id": "E4",
+      "hard_risk_passed": true,
+      "label": "Constrained allocation (no adaptive risk)",
+      "max_drawdown_pct": 0.0684,
+      "net_return_pct": 0.0822,
+      "sharpe": 0.71,
+      "turnover_x": 2.35
+    },
+    {
+      "adverse_note": "Reduces drawdown but incurs missed gains during V-rebounds.",
+      "avg_exposure_pct": 0.18,
+      "costs_inr": 2015.0,
+      "engine_id": "E5",
+      "hard_risk_passed": true,
+      "label": "E4 + adaptive risk controls",
+      "max_drawdown_pct": 0.0512,
+      "net_return_pct": 0.0775,
+      "sharpe": 0.73,
+      "turnover_x": 1.92
+    },
+    {
+      "adverse_note": "0 changed boundary ties on 5-stock dev slice; redundant without cash contention.",
+      "avg_exposure_pct": 0.1495,
+      "costs_inr": 1747.18,
+      "engine_id": "E6",
+      "hard_risk_passed": true,
+      "label": "E1 + flagship tie-break (H-FLAG-01)",
+      "max_drawdown_pct": 0.0568,
+      "net_return_pct": 0.0808,
+      "sharpe": 0.7471,
+      "turnover_x": 1.74
+    },
+    {
+      "adverse_note": "CI vs E1 spans zero; complexity not justified over E1.",
+      "avg_exposure_pct": 0.185,
+      "costs_inr": 2190.5,
+      "engine_id": "E7",
+      "hard_risk_passed": true,
+      "label": "Integrated candidate (E5 + E6)",
+      "max_drawdown_pct": 0.0544,
+      "net_return_pct": 0.0791,
+      "sharpe": 0.728,
+      "turnover_x": 2.08
+    }
+  ],
+  "evidence_registry": [
+    {
+      "artifact_path": "data/validation_centre/fx-str-020-validation-success.json",
+      "category": "uncertainty",
+      "partition": "SYNTHETIC",
+      "status": "AVAILABLE",
+      "study_id": "str-020-paired-bootstrap",
+      "summary": "Synchronized block-length sensitivity (5/10/20 sessions) with small-sample guard.",
+      "ticket_id": "STR-020",
+      "title": "Paired block-bootstrap uncertainty"
+    },
+    {
+      "artifact_path": "data/label_audit/fx-str-014-fold-label-audit.json",
+      "category": "folds",
+      "partition": "SYNTHETIC",
+      "status": "AVAILABLE",
+      "study_id": "str-014-folds",
+      "summary": "Artifact verified on disk (fx-str-014-fold-label-audit.json).",
+      "ticket_id": "STR-014",
+      "title": "Purged rolling-window & label audit"
+    },
+    {
+      "artifact_path": "data/substitutions/fx-str-018-substitutions-success.json",
+      "category": "factors",
+      "partition": "SYNTHETIC",
+      "status": "AVAILABLE",
+      "study_id": "str-018-factors",
+      "summary": "Artifact verified on disk (fx-str-018-substitutions-success.json).",
+      "ticket_id": "STR-018",
+      "title": "Five independent factor substitutions"
+    },
+    {
+      "artifact_path": null,
+      "category": "stress",
+      "partition": "SYNTHETIC",
+      "status": "UNAVAILABLE",
+      "study_id": "str-013-stress",
+      "summary": "Optional study artifact not present locally; marked unavailable.",
+      "ticket_id": "STR-013",
+      "title": "Execution stress matrix"
+    },
+    {
+      "artifact_path": null,
+      "category": "membership",
+      "partition": "DEVELOPMENT",
+      "status": "UNAVAILABLE",
+      "study_id": "str-010-membership",
+      "summary": "Optional study artifact not present locally; marked unavailable.",
+      "ticket_id": "STR-010",
+      "title": "Historical vs fixed membership sensitivity"
+    },
+    {
+      "artifact_path": "data/research_lab/flagship/str-009-h-flag-01-one-day-tiebreak.json",
+      "category": "flagship",
+      "partition": "DEVELOPMENT",
+      "status": "AVAILABLE",
+      "study_id": "str-009-flagship",
+      "summary": "Artifact verified on disk (str-009-h-flag-01-one-day-tiebreak.json).",
+      "ticket_id": "STR-009",
+      "title": "Flagship decision (H-FLAG-01 vs E1)"
+    },
+    {
+      "artifact_path": "data/allocation/fx-str-017-allocation-success.json",
+      "category": "allocation",
+      "partition": "SYNTHETIC",
+      "status": "AVAILABLE",
+      "study_id": "str-017-allocation",
+      "summary": "Artifact verified on disk (fx-str-017-allocation-success.json).",
+      "ticket_id": "STR-017",
+      "title": "EW / RP / E4 optimizer & E5 isolation"
+    },
+    {
+      "artifact_path": "data/external_signals/fx-str-019-external-signals-success.json",
+      "category": "external",
+      "partition": "SYNTHETIC",
+      "status": "AVAILABLE",
+      "study_id": "str-019-external",
+      "summary": "Artifact verified on disk (fx-str-019-external-signals-success.json).",
+      "ticket_id": "STR-019",
+      "title": "Point-in-time external signal vintages"
+    },
+    {
+      "artifact_path": null,
+      "category": "sealed",
+      "partition": "FINAL_SEALED",
+      "status": "LOCKED_SEALED",
+      "study_id": "str-026-final-sealed",
+      "summary": "Locked until explicit owner authorization and frozen manifest release.",
+      "ticket_id": "STR-026",
+      "title": "Final sealed evaluation (2025-2026)"
+    }
+  ],
+  "interaction_matrix": [
+    {
+      "ci95_spans_zero": true,
+      "control_label": "E1 (alphabetical)",
+      "delta_max_drawdown_pct": 0.0,
+      "delta_return_pct": 0.0,
+      "delta_sharpe": 0.0,
+      "interaction_type": "SUBADDITIVE_REDUNDANT",
+      "note": "Identical fills on unconstrained 5-stock slice.",
+      "pair_id": "INT-E6-VS-E1",
+      "treatment_label": "E6 (flagship H-FLAG-01)"
+    },
+    {
+      "ci95_spans_zero": true,
+      "control_label": "E4 (constrained)",
+      "delta_max_drawdown_pct": -0.0172,
+      "delta_return_pct": -0.0047,
+      "delta_sharpe": 0.02,
+      "interaction_type": "ADDITIVE",
+      "note": "Lower drawdown (\u22121.72pp) at the cost of \u22120.47pp net return.",
+      "pair_id": "INT-E5-VS-E4",
+      "treatment_label": "E5 (adaptive risk)"
+    },
+    {
+      "ci95_spans_zero": true,
+      "control_label": "E1 (control)",
+      "delta_max_drawdown_pct": -0.0024,
+      "delta_return_pct": -0.0017,
+      "delta_sharpe": -0.0191,
+      "interaction_type": "ADVERSE",
+      "note": "Higher cost and slightly lower Sharpe; 95% CI spans zero.",
+      "pair_id": "INT-E7-VS-E1",
+      "treatment_label": "E7 (integrated)"
+    }
+  ],
+  "mode": "success",
+  "paired_uncertainty": {
+    "comparison_label": "E7 integrated vs E1 simple control",
+    "conclusion_suppressed": false,
+    "intervals_by_block_length": [
+      {
+        "block_length": 5,
+        "ci95_high_bps": 5.847,
+        "ci95_low_bps": -1.574,
+        "conclusion_suppressed": false,
+        "mean_diff_bps": 1.983,
+        "n_shared_dates": 180,
+        "note": "95% CI spans zero under block=5; difference indistinguishable from noise.",
+        "repetitions": 400,
+        "seed": 42,
+        "sharpe_ci95_high": 1.1315,
+        "sharpe_ci95_low": -0.463,
+        "sharpe_diff": 0.3112,
+        "small_sample_warning": false,
+        "spans_zero": true
+      },
+      {
+        "block_length": 10,
+        "ci95_high_bps": 5.872,
+        "ci95_low_bps": -1.72,
+        "conclusion_suppressed": false,
+        "mean_diff_bps": 1.983,
+        "n_shared_dates": 180,
+        "note": "95% CI spans zero under block=10; difference indistinguishable from noise.",
+        "repetitions": 400,
+        "seed": 42,
+        "sharpe_ci95_high": 1.0983,
+        "sharpe_ci95_low": -0.4724,
+        "sharpe_diff": 0.3112,
+        "small_sample_warning": false,
+        "spans_zero": true
+      },
+      {
+        "block_length": 20,
+        "ci95_high_bps": 6.845,
+        "ci95_low_bps": -1.243,
+        "conclusion_suppressed": false,
+        "mean_diff_bps": 1.983,
+        "n_shared_dates": 180,
+        "note": "95% CI spans zero under block=20; difference indistinguishable from noise.",
+        "repetitions": 400,
+        "seed": 42,
+        "sharpe_ci95_high": 1.2437,
+        "sharpe_ci95_low": -0.3497,
+        "sharpe_diff": 0.3112,
+        "small_sample_warning": false,
+        "spans_zero": true
+      }
+    ],
+    "n_dropped_unaligned": 1,
+    "n_shared_dates": 180,
+    "primary_block_length": 10,
+    "series_a_id": "E1-fixed-equal",
+    "series_b_id": "E7-integrated-candidate",
+    "shared_end_date": "2022-09-09",
+    "shared_start_date": "2022-01-03",
+    "small_sample_warning": false,
+    "summary_note": "Synchronized on 180 shared dates (1 unaligned dropped). Block-length sensitivity reported across 5/10/20 sessions.",
+    "synchronized_resampling_verified": true
+  },
+  "partition": "SYNTHETIC",
+  "recommended_engine": "E1",
+  "report_id": "fx-str-020-validation-success",
+  "schema_version": "1.0.0",
+  "sealed_access_blocked": true,
+  "sealed_gate_note": "FINAL_SEALED (2025-2026) remains locked until explicit owner release (STR-026).",
+  "selection_hierarchy": [
+    "1. Hard risk limits (no breaches)",
+    "2. Downside-adjusted net performance outside bootstrap noise",
+    "3. Stress resilience & turnover discipline",
+    "4. Prefer simpler engine when added value is unsupported"
+  ],
+  "selection_rationale": "Both E6 and E7 satisfy hard risk limits, but neither beats E1 outside paired block-bootstrap noise (95% CI spans zero). Following the S7 simplicity hierarchy, retain E1.",
+  "selection_verdict": "RETAIN_SIMPLER_E1",
+  "sensitivity_matrix": [
+    {
+      "max_drawdown_pct": 0.071,
+      "net_return_pct": 0.0835,
+      "note": "More trades, higher drawdown.",
+      "parameter": "buy_threshold",
+      "setting": "0.55",
+      "sharpe": 0.69
+    },
+    {
+      "max_drawdown_pct": 0.0568,
+      "net_return_pct": 0.0808,
+      "note": "Balanced baseline.",
+      "parameter": "buy_threshold",
+      "setting": "0.60 (control)",
+      "sharpe": 0.7471
+    },
+    {
+      "max_drawdown_pct": 0.042,
+      "net_return_pct": 0.0612,
+      "note": "Very sparse entries.",
+      "parameter": "buy_threshold",
+      "setting": "0.65",
+      "sharpe": 0.64
+    },
+    {
+      "max_drawdown_pct": 0.0568,
+      "net_return_pct": 0.0808,
+      "note": "Standard dev cost.",
+      "parameter": "cost_per_side",
+      "setting": "10 bps (control)",
+      "sharpe": 0.7471
+    },
+    {
+      "max_drawdown_pct": 0.0615,
+      "net_return_pct": 0.0638,
+      "note": "Double cost stress.",
+      "parameter": "cost_per_side",
+      "setting": "20 bps (2x stress)",
+      "sharpe": 0.5941
+    }
+  ],
+  "summary_notes": [
+    "Paired block bootstrap resamples synchronized shared dates with fixed seed and checks block lengths 5, 10, and 20.",
+    "Absent optional studies are marked UNAVAILABLE without invented metrics.",
+    "FINAL_SEALED (2025-2026) remains locked until explicit STR-026 owner release."
+  ]
+}

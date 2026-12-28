@@ -6,6 +6,7 @@ import type {
   ExecutionStressReport,
   ExitSizingComparisonReport,
   ExperimentConfig,
+  ExternalSignalsReport,
   FactorSubstitutionReport,
   ForecastComparisonReport,
   LabelAuditReport,
@@ -24,6 +25,7 @@ import type {
   RunManifest,
   SessionScanResult,
   TradeReceipt,
+  ValidationCentreReport,
 } from "./types";
 
 export class ApiError extends Error {
@@ -397,6 +399,28 @@ export function fetchSubstitutionsFixture(
   const params = new URLSearchParams({ mode });
   return requestJson<FactorSubstitutionReport>(
     `/api/v1/substitutions/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchExternalSignalsFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ExternalSignalsReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ExternalSignalsReport>(
+    `/api/v1/external-signals/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export function fetchValidationFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ValidationCentreReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ValidationCentreReport>(
+    `/api/v1/validation/fixture?${params.toString()}`,
     signal
   );
 }

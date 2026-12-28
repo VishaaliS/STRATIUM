@@ -73,3 +73,27 @@ Honest log of AI assistance, errors caught, verification, and decisions per `SPE
   - Restored `frontend/src/types.ts` after a non-unique `edit_file` target matched 4 interfaces, then re-applied cleanly with a unique anchor.
 - **Verification**:
   - See `docs/handoffs/STR-016.md`.
+
+## 2026-12-28 · STR-019 · Evaluate point-in-time external signals
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/research/external_signals.py` with one shared as-of adapter (`select_as_of_vintages`) covering rights checks, UTC publication cutoffs, news deduplication, restatement/revision vintage selection, and safe fallback without inventing coverage.
+  - Wired `stratium external-signals fixture` CLI, `GET /api/v1/external-signals/fixture` FastAPI endpoint, persisted `data/external_signals/*.json` fixtures, and built `ExternalSignalsSection.tsx` inside `ResearchLabPanel.tsx`.
+  - Added `tests/test_external_signals.py` (4 tests) and a Vitest case in `frontend/src/App.test.tsx`.
+- **Errors & Corrections**:
+  - None encountered during STR-019 verification; all 9 pytest tests, `tsc --noEmit`, 15 Vitest tests, and Vite build passed on the first run.
+- **Verification**:
+  - See `docs/handoffs/STR-019.md`.
+
+## 2026-12-28 · STR-020 · Review integrated evidence and uncertainty
+
+- **Model/Tool**: Antigravity coding assistant.
+- **Assistance**:
+  - Built `stratium/research/validation_centre.py` with synchronized seeded moving-block bootstrap across block lengths 5/10/20, tiny-sample suppression, E6/E7 interaction & sensitivity matrix, study availability registry reading real on-disk artifacts, and `FINAL_SEALED` owner-release lock gate.
+  - Wired `stratium validation fixture` CLI, `GET /api/v1/validation/fixture` + `GET /api/v1/validation/sealed` (403) endpoints, persisted `data/validation_centre/*.json` fixtures, and built `ValidationCentrePanel.tsx` as a top-level `Validation` tab in `FloatingNav.tsx` / `App.tsx`.
+  - Added `tests/test_validation_centre.py` (4 tests) and a Vitest case in `frontend/src/App.test.tsx`.
+- **Errors & Corrections**:
+  - None encountered during STR-020 verification; all 10 pytest tests, `tsc --noEmit`, 16 Vitest tests, and Vite build passed on the first run.
+- **Verification**:
+  - See `docs/handoffs/STR-020.md`.
