@@ -61,7 +61,7 @@ export function ExecutionStressSection() {
     <section className="card" aria-labelledby="exec-stress-heading">
       <div className="section-head">
         <div>
-          <p className="eyebrow">STR-013 · Q19 &amp; Q20</p>
+          <p className="eyebrow">Research diagnostics</p>
           <h2 id="exec-stress-heading">
             Execution Stress Matrix &amp; Fill Cost Audit
           </h2>

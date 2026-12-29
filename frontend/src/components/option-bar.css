@@ -1,0 +1,105 @@
+/* Keep one moving surface for every mutually exclusive button group. */
+.selection-track {
+  position: relative;
+  isolation: isolate;
+}
+.studio .option-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  gap: 3px;
+  padding: 3px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background: #eeeeed;
+  border-radius: 24px;
+  scrollbar-width: none;
+}
+
+.selection-track::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: var(--pill-width, 0px);
+  height: var(--pill-height, 0px);
+  transform: var(--pill-position, none);
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 2px 6px #1414111c,
+    0 0 0 1px #00000004;
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 280ms,
+    height 280ms,
+    opacity 140ms;
+}
+.selection-track:active::before {
+  opacity: 0.55;
+}
+
+.studio .container .option-bar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  white-space: nowrap;
+  min-width: 0;
+  border: 0;
+  border-radius: 22px;
+  padding: 7px 13px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #414240;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.studio .container .option-bar > button[aria-pressed="true"] {
+  background: transparent;
+  color: #151615;
+  font-weight: 600;
+  box-shadow: none;
+}
+.studio .container .option-bar > button:focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .studio .container .option-bar > button[aria-pressed="false"]:hover {
+    background: #00000009;
+  }
+}
+@media (max-width: 760px) {
+  .studio .container .option-bar > button {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection-track::before {
+    transition: none;
+  }
+}
+
+/* Carry the same motion into multi-line choices, preserving score colors. */
+.option-cards::before {
+  z-index: 1;
+  border-radius: 13px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #798472;
+}
+.workspace .board .option-cards > button[aria-pressed="true"] {
+  border-color: transparent;
+}
+.option-rows::before {
+  background: #f0eee7;
+  border-radius: 9px;
+  box-shadow: none;
+}

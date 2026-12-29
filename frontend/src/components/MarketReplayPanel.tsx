@@ -1,3 +1,6 @@
+import { First, Last, Play, Pause, Restart, ChevronLeft, ChevronRight } from "./Icons";
+import { OptionBar } from "./OptionBar";
+import {Compare} from "./Insights";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, fetchMarketReplayFixture } from "../api";
 import type {
@@ -218,7 +221,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
     );
   }, [selectedDecision]);
 
-  if (loading) {
+  if (loading && !report) {
     return (
       <StatePanel
         kind="loading"
@@ -250,7 +253,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
       aria-labelledby="tab-replay"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="grid-stack"
+      className="grid-stack" aria-busy={loading} inert={loading}
       style={{ outline: "none" }}
       data-reduced-motion={reducedMotion ? "true" : "false"}
     >
@@ -263,7 +266,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
           <div>
             <h2>Market Replay</h2>
             <p className="muted" style={{ margin: "0.2rem 0 0", fontSize: "0.85rem" }}>
-              {report.title} · As-of clock prevents any later fill from appearing.
+              {loading ? "Loading Market Replay…" : report.title + " · As-of clock prevents any later fill from appearing."}
             </p>
           </div>
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -274,24 +277,22 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
             {reducedMotion ? (
               <span className="pill neutral">Reduced motion</span>
             ) : null}
-            <div style={{ display: "flex", gap: "0.25rem" }} role="group" aria-label="Replay fixture mode">
+            <OptionBar aria-label="Replay fixture mode">
               <button
                 type="button"
-                className={`nav-tab ${mode === "success" ? "is-active" : ""}`}
                 aria-pressed={mode === "success"}
                 onClick={() => setMode("success")}
               >
-                Success fixture
+                Standard example
               </button>
               <button
                 type="button"
-                className={`nav-tab ${mode === "failure" ? "is-active" : ""}`}
                 aria-pressed={mode === "failure"}
                 onClick={() => setMode("failure")}
               >
-                Failure fixture
+                Missing data example
               </button>
-            </div>
+            </OptionBar>
           </div>
         </div>
 
@@ -334,7 +335,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
               onClick={() => stepTo(0)}
               disabled={safeIndex === 0}
             >
-              |‹ First
+              <First size={15} /> First
             </button>
             <button
               type="button"
@@ -343,7 +344,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
               onClick={() => stepTo(safeIndex - 1)}
               disabled={safeIndex === 0}
             >
-              ‹ Step
+              <ChevronLeft size={15} /> Step
             </button>
             <button
               type="button"
@@ -352,6 +353,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
               aria-pressed={isPlaying}
               onClick={togglePlay}
             >
+              {isPlaying ? <Pause size={14} /> : atEnd ? <Restart size={14} /> : <Play size={14} />}
               {isPlaying ? "Pause" : atEnd ? "Replay" : "Play"}
             </button>
             <button
@@ -361,7 +363,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
               onClick={() => stepTo(safeIndex + 1)}
               disabled={atEnd}
             >
-              Step ›
+              Step <ChevronRight size={15} />
             </button>
             <button
               type="button"
@@ -370,7 +372,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
               onClick={() => stepTo(maxIndex)}
               disabled={atEnd}
             >
-              Last ›|
+              Last <Last size={15} />
             </button>
 
             <label
@@ -633,7 +635,7 @@ export function MarketReplayPanel({ initialSymbol }: MarketReplayPanelProps) {
           </div>
 
           {/* 5-factor breakdown */}
-          <h4 style={{ margin: "1rem 0 0.4rem" }}>Five-factor contributions</h4>
+          <h4 style={{ margin: "1rem 0 0.4rem" }}>Five-factor contributions</h4><Compare title="Replay signal" labels={selectedDecision.factors.map(f=>f.label)} metrics={[{label:"Weighted",unit:"score",values:selectedDecision.factors.map(f=>f.weighted_contribution)},{label:"Normalized",unit:"score",values:selectedDecision.factors.map(f=>f.normalized_score)}]}/>
           <div style={{ overflowX: "auto" }}>
             <table className="data-table">
               <thead>

@@ -45,7 +45,7 @@ export function LabelAuditSection() {
     <section className="card" aria-labelledby="label-audit-heading">
       <div className="section-head">
         <div>
-          <p className="eyebrow">STR-014 · Q13, Q15 &amp; Q20</p>
+          <p className="eyebrow">Research diagnostics</p>
           <h2 id="label-audit-heading">
             Learning Labels &amp; Purged Rolling-Window Audit
           </h2>

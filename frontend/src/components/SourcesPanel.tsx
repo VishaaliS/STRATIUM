@@ -1,3 +1,4 @@
+import {Stages} from "./Insights";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   ApiError,
@@ -105,7 +106,7 @@ export function SourcesPanel() {
             <h2 id="partitions-heading">Authorized &amp; Sealed Windows</h2>
           </div>
           <span className="meta-pill">Development max: 2022-12-31</span>
-        </div>
+        </div>{exposure.partitions.length>0&&<Stages steps={exposure.partitions.map(p=>[p.name,p.start_date+" → "+p.end_date+" · "+p.permitted_actions,p.permitted_for_dev_read])}/>}
 
         <div className="table-scroll">
           <table className="data-table">

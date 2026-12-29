@@ -1,101 +1,234 @@
+import { useState } from "react";
+import {
+  Home,
+  Command,
+  LayoutGrid,
+  ChartNoAxesCombined,
+  ChevronDown,
+  PanelLeft,
+  PlayCircle,
+  Workflow,
+  Landmark,
+  Target,
+  GitBranch,
+  Microscope,
+  History,
+  Wallet,
+  ChartPie,
+  ShieldCheck,
+  FlaskConical,
+  ScanLine,
+  CalendarDays,
+  SlidersHorizontal,
+  ChartColumn,
+  Scale,
+  CircleCheck,
+  Lock,
+  FileText,
+} from "./Icons";
+import { offline } from "../offline";
 import type { RunManifest } from "../types";
 
-export type NavTab = "overview" | "networth" | "allocation" | "replay" | "challenge" | "factors" | "lab" | "timeline" | "scanner" | "performance" | "ablation" | "research" | "validation" | "risk" | "ledger" | "sources";
+export type NavTab =
+  | "composition"
+  | "worthflow"
+  | "income"
+  | "incomeflow"
+  | "analytics"
+  | "study"
+  | "decisions"
+  | "history"
+  | "overview"
+  | "networth"
+  | "allocation"
+  | "replay"
+  | "challenge"
+  | "factors"
+  | "lab"
+  | "timeline"
+  | "scanner"
+  | "performance"
+  | "ablation"
+  | "research"
+  | "validation"
+  | "risk"
+  | "release"
+  | "ledger"
+  | "sources";
 
 interface FloatingNavProps {
   activeTab: NavTab;
+  menu: boolean;
+  expand: (open: boolean) => void;
+  demo: () => void;
   onSelectTab: (tab: NavTab) => void;
   runs: RunManifest[];
   selectedRunId: string;
   onSelectRun: (runId: string) => void;
 }
 
-const TABS: { id: NavTab; label: string }[] = [
+export const TABS: { id: NavTab; label: string }[] = [
+  { id: "analytics", label: "Portfolio analytics" },
+  { id: "study", label: "Research" },
+  { id: "decisions", label: "Decisions" },
+  { id: "history", label: "Replay" },
   { id: "overview", label: "Overview" },
   { id: "networth", label: "Net Worth" },
   { id: "allocation", label: "Allocation" },
-  { id: "replay", label: "Replay" },
+  { id: "replay", label: "Replay demo" },
   { id: "challenge", label: "Challenge" },
-  { id: "factors", label: "Receipt" },
+  { id: "factors", label: "Sample receipt" },
   { id: "lab", label: "Factor Lab" },
   { id: "timeline", label: "Timeline" },
   { id: "scanner", label: "Scanner" },
   { id: "performance", label: "Performance" },
-  { id: "ablation", label: "Offline Demo" },
+  { id: "ablation", label: "Factor impact" },
   { id: "research", label: "Research Lab" },
   { id: "validation", label: "Validation" },
   { id: "risk", label: "Risk Centre" },
+  { id: "release", label: "Release" },
   { id: "sources", label: "Sources" },
 ];
 
+const primary = [
+  ["overview", "Overview", Home],
+  ["performance", "Performance", ChartNoAxesCombined],
+  ["decisions", "Decisions", Target],
+  ["history", "Market replay", History],
+] as const;
+const groups = [
+  [
+    "Portfolio",
+    Wallet,
+    [
+      ["composition", "Composition", ChartPie],
+      ["analytics", "Analytics", ChartNoAxesCombined],
+      ["worthflow", "Net worth flow", Workflow],
+      ["networth", "Net Worth", Wallet],
+      ["allocation", "Allocation", ChartColumn],
+      ["income", "Income dashboard", Landmark],
+      ["incomeflow", "Income flow", GitBranch],
+    ],
+  ],
+  [
+    "Research",
+    Microscope,
+    [
+      ["study", "Research", Microscope],
+      ["research", "Research Lab", FlaskConical],
+      ["lab", "Factor Lab", SlidersHorizontal],
+      ["ablation", "Factor impact", ChartColumn],
+      ["scanner", "Scanner", ScanLine],
+      ["challenge", "Challenge", Scale],
+      ["timeline", "Timeline", CalendarDays],
+    ],
+  ],
+  [
+    "More tools",
+    LayoutGrid,
+    [
+      ["risk", "Risk Centre", ShieldCheck],
+      ["validation", "Validation", CircleCheck],
+      ["release", "Release", Lock],
+      ["sources", "Sources", FileText],
+      ["factors", "Sample receipt", FileText],
+      ["replay", "Replay demo", History],
+    ],
+  ],
+] as const;
+
 export function FloatingNav({
   activeTab,
+  menu,
+  expand,
+  demo,
   onSelectTab,
   runs,
   selectedRunId,
   onSelectRun,
 }: FloatingNavProps) {
+  const current = groups.find(([, , links]) =>
+    links.some(([id]) => id === activeTab),
+  )?.[0];
+  const [open, setOpen] = useState<string | undefined>(current);
+  function link([id, label, Icon]: readonly [NavTab, string, typeof Wallet]) {
+    return (
+      <button
+        key={id}
+        id={"tab-" + id}
+        title={label}
+        aria-label={label}
+        aria-current={id === activeTab ? "page" : undefined}
+        onClick={() => onSelectTab(id)}
+      >
+        <Icon />
+        <span>{label}</span>
+      </button>
+    );
+  }
   return (
-    <header className="nav-wrap">
-      <nav className="floating-nav" aria-label="Primary">
-        <div className="brand">
-          <svg
-            className="brand-mark"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 17.5 L12 13 L20 17.5"
-              fill="none"
-              stroke="#b08b3e"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M4 14.2 L12 9.7 L20 14.2"
-              fill="none"
-              stroke="#4f7c66"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M4 10.9 L12 6.4 L20 10.9"
-              fill="none"
-              stroke="#526478"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-            />
-            <path
-              d="M6.5 7.6 L12 4.4 L17.5 7.6"
-              fill="none"
-              stroke="#6f658e"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <circle cx="12" cy="19.5" r="1.4" fill="#b86357" />
-          </svg>
-          <span className="wordmark">Stratium</span>
-        </div>
-
-        <div className="nav-tabs" role="tablist" aria-label="Receipt sections">
-          {TABS.map((tab) => (
+    <nav className="frail" aria-label="Primary">
+      <button
+        className="emblem"
+        aria-label="Stratium home"
+        onClick={() => onSelectTab("overview")}
+      >
+        <Command />
+        <span>Stratium</span>
+      </button>
+      <button
+        title={menu ? "Collapse sidebar" : "Expand sidebar"}
+        aria-label="All tools"
+        aria-expanded={menu}
+        onClick={() => {
+          setOpen(current);
+          expand(!menu);
+        }}
+      >
+        <PanelLeft />
+        <span>Collapse sidebar</span>
+      </button>
+      {primary.map(link)}
+      {groups.map(([name, Icon, links]) => {
+        const shown = menu && open === name;
+        return (
+          <div className="rail-group" key={name}>
             <button
-              key={tab.id}
-              id={`tab-${tab.id}`}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab.id}
-              aria-controls="receipt-panel"
-              className={`nav-tab ${activeTab === tab.id ? "is-active" : ""}`}
-              onClick={() => onSelectTab(tab.id)}
+              title={name}
+              aria-label={name + " menu"}
+              aria-expanded={shown}
+              data-current={current === name && !shown}
+              onClick={() => {
+                setOpen(shown ? undefined : name);
+                expand(true);
+              }}
             >
-              {tab.label}
+              <Icon />
+              <span>{name}</span>
+              <ChevronDown />
             </button>
-          ))}
-        </div>
-
+            <div className="rail-children" inert={!shown}>
+              <div>
+                {links.map((item) =>
+                  offline && ["sources", "factors", "replay"].includes(item[0])
+                    ? null
+                    : link(item),
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <button
+        title="Start guided demo"
+        aria-label="Start guided demo"
+        className="tour-start"
+        onClick={demo}
+      >
+        <PlayCircle />
+        <span>Guided demo</span>
+      </button>
+      {menu && activeTab === "factors" && (
         <div className="nav-context">
           <label htmlFor="run-selector" className="sr-only">
             Select run
@@ -119,7 +252,7 @@ export function FloatingNav({
             )}
           </select>
         </div>
-      </nav>
-    </header>
+      )}
+    </nav>
   );
 }

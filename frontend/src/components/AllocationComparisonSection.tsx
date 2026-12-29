@@ -66,7 +66,7 @@ export function AllocationComparisonSection() {
       >
         <div>
           <h2 id="allocation-comparison-heading" style={{ margin: 0 }}>
-            Portfolio Allocation &amp; E5 Risk Isolation (STR-017)
+            Portfolio Allocation &amp; E5 Risk Isolation
           </h2>
           <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
             Compare Equal Weight, Risk Parity, and E4 constrained optimization with shared cash,
@@ -77,7 +77,7 @@ export function AllocationComparisonSection() {
         <label
           style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem" }}
         >
-          <span>Fixture:</span>
+          <span>Example</span>
           <select
             aria-label="Allocation fixture mode"
             value={mode}

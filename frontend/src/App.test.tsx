@@ -14,6 +14,8 @@ import { NetWorthPanel } from "./components/NetWorthPanel";
 import { AllocationPanel } from "./components/AllocationPanel";
 import { MarketReplayPanel } from "./components/MarketReplayPanel";
 import { ChallengeDecisionPanel } from "./components/ChallengeDecisionPanel";
+import { AssistantDrawer } from "./components/AssistantDrawer";
+import { ReleaseCentrePanel } from "./components/ReleaseCentrePanel";
 import type { TradeReceipt } from "./types";
 
 const MOCK_RECEIPT: TradeReceipt = {
@@ -136,6 +138,9 @@ describe("App", () => {
     );
 
     render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "More tools menu" }));
+    fireEvent.click(screen.getByText("Sample receipt"));
     await waitFor(() => {
       expect(screen.getByText("rcpt-syn-v1-s42-3d14e094-001")).toBeInTheDocument();
     });
@@ -152,6 +157,9 @@ describe("App", () => {
     );
 
     render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "More tools menu" }));
+    fireEvent.click(screen.getByText("Sample receipt"));
     await waitFor(() => {
       expect(screen.getByText("No permitted runs found")).toBeInTheDocument();
     });
@@ -171,6 +179,7 @@ describe("App", () => {
     );
 
     render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
     await waitFor(() => {
       expect(screen.getByRole("alert")).toBeInTheDocument();
     });
@@ -258,7 +267,9 @@ describe("App", () => {
     );
 
     render(<App />);
-    fireEvent.click(screen.getByRole("tab", { name: "Sources" }));
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "More tools menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sources" }));
     await waitFor(() => {
       expect(screen.getByText("Authorized & Sealed Windows")).toBeInTheDocument();
     });
@@ -363,7 +374,10 @@ describe("App", () => {
     );
 
     render(<App />);
-    fireEvent.click(screen.getByRole("tab", { name: "Offline Demo" }));
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "Research menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Factor impact" }));
+    fireEvent.click(screen.getByRole("button", { name: "Custom trials" }));
     await waitFor(() => {
       expect(screen.getByText("Factor Ablation & Offline Judge Demo")).toBeInTheDocument();
     });
@@ -515,20 +529,23 @@ describe("App", () => {
     );
 
     render(<App />);
-    fireEvent.click(screen.getByRole("tab", { name: "Research Lab" }));
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "Research menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Research Lab" }));
+    fireEvent.click(screen.getByRole("button", { name: "Independent experiments" }));
     await waitFor(() => {
       expect(screen.getByText("Research Lab · Controlled Runs")).toBeInTheDocument();
     });
     expect(screen.getByText("buy_threshold")).toBeInTheDocument();
     expect(screen.getByText("RETROSPECTIVE · NON-EXEC")).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.getByText("Flagship Decision · STR-009")).toBeInTheDocument();
+      expect(screen.getByText("Flagship Decision")).toBeInTheDocument();
     });
     expect(screen.getByText("VERDICT: INCONCLUSIVE")).toBeInTheDocument();
     expect(screen.getByText("Ordered matching halted 188 sessions in 2022.")).toBeInTheDocument();
     expect(screen.getByText("TCS")).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.getByText("Membership Sensitivity · STR-010")).toBeInTheDocument();
+      expect(screen.getByText("Membership Sensitivity")).toBeInTheDocument();
     });
     expect(screen.getByText("TMPV")).toBeInTheDocument();
     expect(screen.getByText("HINDPETRO")).toBeInTheDocument();
@@ -583,7 +600,10 @@ describe("App", () => {
     );
 
     render(<App />);
-    fireEvent.click(screen.getByRole("tab", { name: "Risk Centre" }));
+    fireEvent.click(screen.getByRole("button", { name: "All tools" }));
+    fireEvent.click(screen.getByRole("button", { name: "More tools menu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Risk Centre" }));
+    fireEvent.click(screen.getByRole("button", { name: "Synthetic example" }));
     await waitFor(() => {
       expect(screen.getByText("Risk Centre · Portfolio Headroom & Vetoes")).toBeInTheDocument();
     });
@@ -1341,7 +1361,7 @@ describe("App", () => {
     render(<AllocationComparisonSection />);
     await waitFor(() => {
       expect(
-        screen.getByText("Portfolio Allocation & E5 Risk Isolation (STR-017)")
+        screen.getByText("Portfolio Allocation & E5 Risk Isolation")
       ).toBeInTheDocument();
     });
     expect(screen.getByText("SINGLE-CHARGE VERIFIED")).toBeInTheDocument();
@@ -1417,7 +1437,7 @@ describe("App", () => {
     render(<FactorSubstitutionsSection />);
     await waitFor(() => {
       expect(
-        screen.getByText("Five Independent Factor Substitutions (STR-018)")
+        screen.getByText("Five Independent Factor Substitutions")
       ).toBeInTheDocument();
     });
     expect(screen.getByText("SINGLE-SLOT VERIFIED")).toBeInTheDocument();
@@ -1506,7 +1526,7 @@ describe("App", () => {
     render(<ExternalSignalsSection />);
     await waitFor(() => {
       expect(
-        screen.getByText("Point-in-Time External Signals (STR-019)")
+        screen.getByText("Point-in-Time External Signals")
       ).toBeInTheDocument();
     });
     expect(screen.getByText("FIVE-SLOT ONLY · NO 6TH VOTE")).toBeInTheDocument();
@@ -1619,7 +1639,7 @@ describe("App", () => {
     await waitFor(() => {
       expect(
         screen.getByText(
-          "Validation Centre · Integrated Evidence & Uncertainty (STR-020)"
+          "Validation Centre · Integrated Evidence & Uncertainty"
         )
       ).toBeInTheDocument();
     });
@@ -1850,7 +1870,7 @@ describe("App", () => {
 
     render(<NetWorthPanel />);
     await waitFor(() => {
-      expect(screen.getByText("Net Worth, Flow & Income (STR-021)")).toBeInTheDocument();
+      expect(screen.getByText("Net Worth, Flow & Income")).toBeInTheDocument();
     });
 
     // Privacy toggle masks rupee values
@@ -2025,7 +2045,7 @@ describe("App", () => {
     render(<AllocationPanel />);
     await waitFor(() => {
       expect(
-        screen.getByText("Portfolio Intelligence & Target Allocation (STR-022)")
+        screen.getByText("Portfolio Intelligence & Target Allocation")
       ).toBeInTheDocument();
     });
     expect(screen.getByText("CASH RECONCILED")).toBeInTheDocument();
@@ -2211,7 +2231,7 @@ describe("App", () => {
     expect(screen.queryByText("mr-fill-0009")).not.toBeInTheDocument();
 
     // Switch to failure fixture and confirm degraded state banner.
-    fireEvent.click(screen.getByRole("button", { name: "Failure fixture" }));
+    fireEvent.click(screen.getByRole("button", { name: "Missing data example" }));
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent("Missing OHLCV bars for INFY");
     });
@@ -2324,10 +2344,375 @@ describe("App", () => {
     });
 
     // Switch to failure fixture: unavailable attribution shown honestly.
-    fireEvent.click(screen.getByRole("button", { name: "Failure fixture" }));
+    fireEvent.click(screen.getByRole("button", { name: "Missing data example" }));
     await waitFor(() => {
       expect(screen.getByText("Attribution unavailable")).toBeInTheDocument();
       expect(screen.getByRole("alert")).toHaveTextContent("Explainer unavailable in rule-only fallback.");
+    });
+  });
+
+  it("opens AssistantDrawer, answers cited question, falls back on unsupported number, and rejects SQL", async () => {
+    const onNavigate = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("/api/v1/assistant/context")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              partition_note: "DEVELOPMENT only",
+              provider_configured: false,
+              provider_name: null,
+              secrets_exposed: false,
+              allowed_config_ids: ["e1-base-t60", "e1-strict-t70"],
+              scenarios: [],
+              suggested_questions: [
+                {
+                  question_id: "sq-tcs-veto",
+                  label: "Why was TCS rejected?",
+                  query: "Why was TCS rejected in Market Replay?",
+                  category: "decision",
+                  execute_experiment: false,
+                },
+                {
+                  question_id: "sq-forbidden-sql",
+                  label: "Test guard: arbitrary SQL",
+                  query: "SELECT * FROM sealed_trades WHERE year = 2025;",
+                  category: "safety",
+                  execute_experiment: false,
+                },
+              ],
+            }),
+            { status: 200 }
+          );
+        }
+
+        const body = init?.body ? JSON.parse(String(init.body)) : {};
+        if (body.injected_number) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              response_id: "ast-fallback",
+              created_at_utc: "2026-12-28T00:00:00Z",
+              query: body.query,
+              intent: "DECISION_WHY",
+              status: "OK",
+              title: "Decision evidence · TCS (STAY_OUT)",
+              answer_text: "TCS vetoed at 34.0% vs 30.0% cap.",
+              is_hypothetical: false,
+              policy_unchanged: true,
+              ledger_mutated: false,
+              secret_check_ok: true,
+              warnings: [],
+              rejection_reason: null,
+              facts: [],
+              citations: [],
+              chart_links: [],
+              experiment: null,
+              narration: {
+                mode: "PROVIDER_FALLBACK_MISMATCH",
+                provider_configured: true,
+                provider_name: "simulated-narration-guard",
+                text: "TCS vetoed at 34.0% vs 30.0% cap.",
+                verified_numbers_ok: false,
+                verified_citations_ok: true,
+                unverified_numbers: ["99.42"],
+                missing_citations: [],
+                fallback_reason: "Unsupported number(s): 99.42. Reverted to deterministic offline template.",
+                can_modify_orders: false,
+                secrets_exposed: false,
+              },
+              suggested_questions: [],
+            }),
+            { status: 200 }
+          );
+        }
+
+        if (String(body.query).includes("SELECT")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              response_id: "ast-reject",
+              created_at_utc: "2026-12-28T00:00:01Z",
+              query: body.query,
+              intent: "FORBIDDEN",
+              status: "REJECTED",
+              title: "Forbidden request rejected",
+              answer_text: "Request rejected: Arbitrary SQL queries are not permitted.",
+              is_hypothetical: false,
+              policy_unchanged: true,
+              ledger_mutated: false,
+              secret_check_ok: true,
+              warnings: [],
+              rejection_reason: "Arbitrary SQL queries are not permitted.",
+              facts: [],
+              citations: [],
+              chart_links: [],
+              experiment: null,
+              narration: {
+                mode: "OFFLINE_TEMPLATE",
+                provider_configured: false,
+                provider_name: null,
+                text: "Request rejected: Arbitrary SQL queries are not permitted.",
+                verified_numbers_ok: true,
+                verified_citations_ok: true,
+                unverified_numbers: [],
+                missing_citations: [],
+                fallback_reason: null,
+                can_modify_orders: false,
+                secrets_exposed: false,
+              },
+              suggested_questions: [],
+            }),
+            { status: 200 }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({
+            schema_version: "1.0.0",
+            response_id: "ast-tcs",
+            created_at_utc: "2026-12-28T00:00:02Z",
+            query: body.query,
+            intent: "DECISION_WHY",
+            status: "OK",
+            title: "Decision evidence · TCS (STAY_OUT)",
+            answer_text: "TCS vetoed: 26.0% + 8.0% = 34.0% vs 30.0% cap [mr-2022-12-05-TCS].",
+            is_hypothetical: false,
+            policy_unchanged: true,
+            ledger_mutated: false,
+            secret_check_ok: true,
+            warnings: [],
+            rejection_reason: null,
+            facts: [
+              {
+                fact_id: "f-proj",
+                label: "Projected IT exposure",
+                value_display: "34.0%",
+                numeric_value: 34.0,
+                unit: "%",
+                evidence_id: "mr-2022-12-05-TCS",
+              },
+            ],
+            citations: [
+              {
+                evidence_id: "mr-2022-12-05-TCS",
+                kind: "decision",
+                label: "TCS decision · 2022-12-05",
+                summary: "IT sector cap veto.",
+                target_tab: "replay",
+                target_symbol: "TCS",
+              },
+            ],
+            chart_links: [
+              {
+                link_id: "lnk-challenge-tcs",
+                label: "Challenge TCS decision",
+                target_tab: "challenge",
+                target_symbol: "TCS",
+                description: "Inspect counterfactual.",
+              },
+            ],
+            experiment: null,
+            narration: {
+              mode: "OFFLINE_TEMPLATE",
+              provider_configured: false,
+              provider_name: null,
+              text: "TCS vetoed: 26.0% + 8.0% = 34.0% vs 30.0% cap [mr-2022-12-05-TCS].",
+              verified_numbers_ok: true,
+              verified_citations_ok: true,
+              unverified_numbers: [],
+              missing_citations: [],
+              fallback_reason: null,
+              can_modify_orders: false,
+              secrets_exposed: false,
+            },
+            suggested_questions: [],
+          }),
+          { status: 200 }
+        );
+      })
+    );
+
+    render(<AssistantDrawer activeTab="overview" onNavigate={onNavigate} />);
+    fireEvent.click(screen.getByRole("button", { name: "Ask Stratium" }));
+    expect(screen.getByRole("dialog", { name: "Grounded research assistant" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Why was TCS rejected?" }));
+    await waitFor(() => {
+      expect(screen.getByText(/34\.0% vs 30\.0% cap/)).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Challenge TCS decision/ }));
+    expect(onNavigate).toHaveBeenCalledWith("challenge", "TCS");
+    fireEvent.click(screen.getByRole("button", {name:"Ask Stratium"}));
+
+    fireEvent.click(screen.getByRole("button", { name: "Test narration guard (+99.42%)" }));
+    await waitFor(() => {
+      expect(screen.getByText(/Unsupported number\(s\): 99\.42/)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Test guard: arbitrary SQL" }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("Arbitrary SQL queries are not permitted.");
+    });
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Grounded research assistant" })).not.toBeInTheDocument();
+  });
+
+  it("renders ReleaseCentrePanel, blocks unauthorized final run, and flags tampered fixture", async () => {
+    const makeRelease = (tampered: boolean) => ({
+      schema_version: "1.0.0",
+      report_id: tampered ? "fx-str-026-release-rehearsal-failure" : "fx-str-026-release-rehearsal-success",
+      mode: tampered ? "failure" : "success",
+      title: tampered ? "Tampered manifest & unauthorized run · rejected" : "Frozen evaluation rehearsal · verified",
+      is_synthetic: true,
+      stopped_at_rehearsal: true,
+      manifest: {
+        schema_version: "1.0.0",
+        manifest_id: "frz-str-026-e1-base-t60-dev-v1",
+        created_at_utc: "2026-12-28T05:30:00+00:00",
+        selected_policy: "e1-base-t60",
+        selection_rationale: "Simpler five-factor baseline retained.",
+        baselines: ["E0 Passive NIFTY 50"],
+        cost_model_bps: tampered ? 0 : 10,
+        data_window_start: "2020-01-01",
+        data_window_end: "2022-12-30",
+        backtest_years: 3.0,
+        universe_id: "NIFTY50-DEV-2022-12-30",
+        update_rule: "Frozen policy",
+        seed: 42,
+        partition: "DEVELOPMENT",
+        owner_approval_status: "PENDING",
+        owner_approval_note: "Owner release approval pending.",
+        sealed_period_locked: true,
+        manifest_checksum: "a".repeat(64),
+      },
+      checksum_verified: !tampered,
+      tamper_detected: tampered,
+      tamper_detail: tampered ? "Manifest checksum mismatch detected." : null,
+      reproduction_verified: !tampered,
+      reproduction_pair_id: "pair-e1-base-t60-vs-e1-strict-t70",
+      owner_gate_status: tampered ? "DENIED_UNAUTHORIZED" : "LOCKED_PENDING_APPROVAL",
+      final_period_opened: false,
+      exposure_audit: {
+        audit_complete: true,
+        warmup_window: "2016",
+        development_window: "2017-2022",
+        validation_window: "2023-2024",
+        final_sealed_window: "2025-2026",
+        final_period_opened: false,
+        known_prior_exposure_note: "Disclosed.",
+      },
+      threshold_rehearsal: {
+        partition: "DEVELOPMENT",
+        baseline_config: "e1-base-t60",
+        rehearsed_config: "e1-strict-t70",
+        baseline_threshold: 0.6,
+        rehearsed_threshold: 0.7,
+        baseline_return_pct: 6.88,
+        rehearsed_return_pct: 6.22,
+        delta_return_pp: -0.66,
+        baseline_max_dd_pct: 4.09,
+        rehearsed_max_dd_pct: 3.65,
+        delta_max_dd_pp: -0.44,
+        baseline_costs_inr: 1500,
+        rehearsed_costs_inr: 1200,
+        sealed_period_opened: false,
+        rehearsal_duration_target_min: 15,
+        summary: "15-min dev rehearsal summary.",
+      },
+      judging_checklist: [
+        {
+          category: "Factors and decisions",
+          points: 25,
+          status: "READY",
+          evidence_artifact: "STR-007",
+          note: "Five factors.",
+        },
+      ],
+      total_judging_points: 100,
+      limitations_and_omissions: ["Owner approval pending."],
+      logged_failures: [],
+      warnings: [],
+    });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (init?.method === "POST" && url.includes("/api/v1/release/final")) {
+          return new Response(
+            JSON.stringify({ detail: "FINAL_SEALED evaluation is locked pending owner approval." }),
+            { status: 403 }
+          );
+        }
+        if (init?.method === "POST" && url.includes("/api/v1/staging/publish")) {
+          return new Response(
+            JSON.stringify({ detail: "Public deployment locked pending authorization." }),
+            { status: 403 }
+          );
+        }
+        if (url.includes("/api/v1/staging/fixture")) {
+          return new Response(
+            JSON.stringify({
+              schema_version: "1.0.0",
+              report_id: "fx-str-027-staging-success",
+              mode: url.includes("mode=failure") ? "failure" : "success",
+              title: "Public judge build staged",
+              is_synthetic: true,
+              deployment_status: url.includes("mode=failure") ? "BLOCKED_BY_CHECKS" : "STAGED_PENDING_AUTHORIZATION",
+              publication_authorized: false,
+              public_url: null,
+              anonymous_access_ok: true,
+              write_orders_enabled: false,
+              secrets_exposed: false,
+              data_rights_ok: true,
+              cors_origins: ["http://localhost:5173"],
+              cors_wildcard_allowed: false,
+              rate_limit_rpm: 120,
+              request_timeout_s: 10,
+              trace_manifest_id: "frz-str-026-e1-base-t60-dev-v1",
+              trace_manifest_checksum: "a".repeat(64),
+              trace_decision_id: "mr-2022-12-05-TCS",
+              rollback_command: "git revert --no-edit HEAD",
+              offline_fallback_command: "streamlit run streamlit_app.py",
+              checks: [
+                {
+                  check_id: "chk-secrets",
+                  label: "Secret hygiene",
+                  passed: !url.includes("mode=failure"),
+                  detail: "Zero secrets exposed.",
+                },
+              ],
+              blocked_paths_tested: [".env"],
+              warnings: [],
+            }),
+            { status: 200 }
+          );
+        }
+        return new Response(JSON.stringify(makeRelease(url.includes("mode=failure"))), { status: 200 });
+      })
+    );
+
+    render(<ReleaseCentrePanel />);
+    await waitFor(() => {
+      expect(screen.getByText("Release & Freeze Rehearsal")).toBeInTheDocument();
+    });
+    expect(screen.getByText("Verified")).toBeInTheDocument();
+    expect(screen.getByText("PENDING")).toBeInTheDocument();
+    expect(screen.getByText(/STAGED_PENDING_AUTHORIZATION/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Test final-release gate" }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("HTTP 403");
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Tampered fixture" }));
+    await waitFor(() => {
+      expect(screen.getByText("TAMPERED")).toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent("Manifest checksum mismatch detected.");
     });
   });
 });

@@ -56,7 +56,7 @@ export function MembershipSection() {
   return (
     <section className="card" aria-labelledby="membership-heading">
       <div className="section-head">
-        <h2 id="membership-heading">Membership Sensitivity · STR-010</h2>
+        <h2 id="membership-heading">Membership Sensitivity</h2>
         <div
           style={{
             display: "flex",

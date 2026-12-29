@@ -1,3 +1,4 @@
+import { OptionBar } from "./OptionBar";
 import { useEffect, useMemo, useState } from "react";
 import { fetchTargetAllocationFixture } from "../api";
 import type { AllocationGauge, AllocationHolding, TargetAllocationReport } from "../types";
@@ -190,7 +191,7 @@ export function AllocationPanel() {
         >
           <div>
             <h2 id="allocation-heading" style={{ margin: 0 }}>
-              Portfolio Intelligence &amp; Target Allocation (STR-022)
+              Portfolio Intelligence &amp; Target Allocation
             </h2>
             <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
               Summary strip, four genuine NSE single-account gauges, proportional treemap,
@@ -199,7 +200,7 @@ export function AllocationPanel() {
           </div>
 
           <label style={{ display: "flex", alignItems: "center", gap: "0.45rem", fontSize: "0.875rem" }}>
-            <span>Fixture:</span>
+            <span>Example</span>
             <select
               aria-label="Target allocation fixture mode"
               value={mode}
@@ -336,7 +337,7 @@ export function AllocationPanel() {
                   }}
                 >
                   <h3 style={{ margin: 0 }}>Composition Treemap</h3>
-                  <div role="group" aria-label="Treemap metric mode" style={{ display: "flex", gap: "0.3rem" }}>
+                  <OptionBar aria-label="Treemap metric mode">
                     {([
                       { id: "move", label: "Daily Move" },
                       { id: "profit", label: "Profit / Loss" },
@@ -345,14 +346,13 @@ export function AllocationPanel() {
                       <button
                         key={m.id}
                         type="button"
-                        className={`nav-tab ${metric === m.id ? "is-active" : ""}`}
                         aria-pressed={metric === m.id}
                         onClick={() => setMetric(m.id)}
                       >
                         {m.label}
                       </button>
                     ))}
-                  </div>
+                  </OptionBar>
                 </div>
 
                 {/* Proportional area flex treemap (holdings + cash = 100%) */}

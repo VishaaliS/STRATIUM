@@ -70,7 +70,7 @@ export function ExitsSizingSection() {
     <section className="card" aria-labelledby="exits-sizing-heading">
       <div className="section-head">
         <div>
-          <p className="eyebrow">STR-012 · Q05 &amp; Q17</p>
+          <p className="eyebrow">Research diagnostics</p>
           <h2 id="exits-sizing-heading">
             Adaptive Exits &amp; Volatility Sizing Attribution
           </h2>

@@ -2,6 +2,10 @@ import type {
   AblationReport,
   AdaptationReplayReport,
   AllocationComparisonReport,
+  AssistantContextResponse,
+  AssistantFixtureBundle,
+  AssistantQueryRequest,
+  AssistantResponse,
   ChallengeDecisionReport,
   CounterfactualPolicyMode,
   CoverageReport,
@@ -25,7 +29,9 @@ import type {
   PermittedRangeResponse,
   PortfolioFixtureResponse,
   PositionTimeline,
+  PublicStagingReport,
   ReconciliationReport,
+  ReleaseRehearsalReport,
   RunManifest,
   SessionScanResult,
   TargetAllocationReport,
@@ -213,6 +219,7 @@ export function fetchAblationReport(
 ): Promise<AblationReport> {
   const params = new URLSearchParams({
     threshold: String(threshold),
+    recompute: "true",
     after_threshold: String(afterThreshold),
   });
   return requestJson<AblationReport>(
@@ -246,6 +253,7 @@ export function fetchLabFixture(
   return requestJson<PairedComparisonReport>("/api/v1/lab/fixture", signal);
 }
 
+const comparisons = new Map<string, PairedComparisonReport>();
 export function fetchLabCompare(
   configA: string,
   configB: string,
@@ -259,10 +267,13 @@ export function fetchLabCompare(
     start,
     end,
   });
-  return requestJson<PairedComparisonReport>(
-    `/api/v1/lab/compare?${params.toString()}`,
-    signal
-  );
+  const path = `/api/v1/lab/compare?${params.toString()}`;
+  const cached = comparisons.get(path);
+  if (cached) return Promise.resolve(cached);
+  return requestJson<PairedComparisonReport>(path,signal).then(result=>{
+    if (!signal?.aborted) comparisons.set(path,result);
+    return result;
+  });
 }
 
 export function fetchFlagshipFixture(
@@ -490,4 +501,112 @@ export function fetchCounterfactualFixture(
     `/api/v1/counterfactual/fixture?${query.toString()}`,
     signal
   );
+}
+
+export function fetchAssistantContext(
+  signal?: AbortSignal
+): Promise<AssistantContextResponse> {
+  return requestJson<AssistantContextResponse>("/api/v1/assistant/context", signal);
+}
+
+export function fetchAssistantFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<AssistantFixtureBundle> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<AssistantFixtureBundle>(
+    `/api/v1/assistant/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export async function queryAssistant(
+  payload: AssistantQueryRequest,
+  signal?: AbortSignal
+): Promise<AssistantResponse> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/api/v1/assistant/query`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw err;
+    }
+    throw new ApiError(
+      0,
+      "Unable to reach the Stratium API. Ensure the local backend is running."
+    );
+  }
+  if (!response.ok) {
+    let detail = `Request failed (${response.status}).`;
+    try {
+      const body = await response.json();
+      if (body?.detail) detail = String(body.detail);
+    } catch {
+      // keep default detail
+    }
+    throw new ApiError(response.status, detail);
+  }
+  return (await response.json()) as AssistantResponse;
+}
+
+export function fetchReleaseFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<ReleaseRehearsalReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<ReleaseRehearsalReport>(
+    `/api/v1/release/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export async function attemptFinalRelease(signal?: AbortSignal): Promise<never> {
+  const response = await fetch(`${API_BASE}/api/v1/release/final`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  let detail = `Final evaluation blocked (${response.status}).`;
+  try {
+    const body = await response.json();
+    if (body?.detail) detail = String(body.detail);
+  } catch {
+    // keep default
+  }
+  throw new ApiError(response.status, detail);
+}
+
+export function fetchStagingFixture(
+  mode: "success" | "failure" = "success",
+  signal?: AbortSignal
+): Promise<PublicStagingReport> {
+  const params = new URLSearchParams({ mode });
+  return requestJson<PublicStagingReport>(
+    `/api/v1/staging/fixture?${params.toString()}`,
+    signal
+  );
+}
+
+export async function attemptPublicPublish(signal?: AbortSignal): Promise<never> {
+  const response = await fetch(`${API_BASE}/api/v1/staging/publish`, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+    signal,
+  });
+  let detail = `Publication blocked (${response.status}).`;
+  try {
+    const body = await response.json();
+    if (body?.detail) detail = String(body.detail);
+  } catch {
+    // keep default
+  }
+  throw new ApiError(response.status, detail);
 }

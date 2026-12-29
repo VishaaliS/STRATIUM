@@ -59,7 +59,7 @@ export function FactorSubstitutionsSection() {
       >
         <div>
           <h2 id="factor-substitutions-heading" style={{ margin: 0 }}>
-            Five Independent Factor Substitutions (STR-018)
+            Five Independent Factor Substitutions
           </h2>
           <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
             Replace one S3 factor slot at a time against the same five-slot equal-weight control,
@@ -70,7 +70,7 @@ export function FactorSubstitutionsSection() {
         <label
           style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem" }}
         >
-          <span>Fixture:</span>
+          <span>Example</span>
           <select
             aria-label="Factor substitutions fixture mode"
             value={mode}

@@ -85,6 +85,10 @@ from stratium.research import (
     DEFAULT_FLAGSHIP_DIR,
     DEFAULT_LAB_DIR,
     AdaptationReplayReport,
+    AssistantContextResponse,
+    AssistantFixtureBundle,
+    AssistantQueryRequest,
+    AssistantResponse,
     ChallengeDecisionReport,
     ExperimentConfig,
     ExternalSignalsReport,
@@ -93,10 +97,18 @@ from stratium.research import (
     ForecastComparisonReport,
     LabelAuditReport,
     PairedComparisonReport,
+    PublicStagingReport,
+    ReleaseRehearsalReport,
     ValidationCentreReport,
+    answer_research_question,
+    assert_public_path_permitted,
     assert_sealed_report_locked,
+    attempt_final_evaluation_release,
+    attempt_public_publish,
     build_adaptation_failure_fixture,
     build_adaptation_success_fixture,
+    build_assistant_context,
+    build_assistant_fixture_bundle,
     build_challenge_decision_report,
     build_external_signals_failure_fixture,
     build_external_signals_success_fixture,
@@ -104,9 +116,12 @@ from stratium.research import (
     build_flagship_zero_change_fixture,
     build_forecast_failure_fixture,
     build_forecast_success_fixture,
+    build_frozen_manifest,
     build_lab_comparison_fixture,
     build_label_audit_failure_fixture,
     build_label_audit_success_fixture,
+    build_public_staging_report,
+    build_release_rehearsal_report,
     build_substitutions_failure_fixture,
     build_substitutions_success_fixture,
     build_validation_failure_fixture,
@@ -156,8 +171,8 @@ def create_app(
         CORSMiddleware,
         allow_origins=list(ALLOWED_ORIGINS),
         allow_credentials=False,
-        allow_methods=["GET"],
-        allow_headers=["Accept"],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Accept", "Content-Type"],
     )
 
     @service.get("/health")
@@ -639,6 +654,64 @@ def create_app(
             )
         except InvalidConfigError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from None
+
+    @service.get("/api/v1/assistant/context", response_model=AssistantContextResponse)
+    def get_assistant_context() -> AssistantContextResponse:
+        return build_assistant_context()
+
+    @service.get("/api/v1/assistant/fixture", response_model=AssistantFixtureBundle)
+    def get_assistant_fixture(mode: str = "success") -> AssistantFixtureBundle:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        return build_assistant_fixture_bundle(mode)  # type: ignore[arg-type]
+
+    @service.post("/api/v1/assistant/query", response_model=AssistantResponse)
+    def post_assistant_query(request: AssistantQueryRequest) -> AssistantResponse:
+        try:
+            return answer_research_question(request, lab_dir=resolved_lab_dir)
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+
+    @service.get("/api/v1/release/fixture", response_model=ReleaseRehearsalReport)
+    def get_release_fixture(mode: str = "success") -> ReleaseRehearsalReport:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        return build_release_rehearsal_report(mode)  # type: ignore[arg-type]
+
+    @service.post("/api/v1/release/final")
+    def post_release_final() -> dict[str, str]:
+        manifest = build_frozen_manifest(owner_approval_status="PENDING")
+        try:
+            attempt_final_evaluation_release(manifest, owner_approved=False)
+        except InvalidConfigError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return {"status": "released"}
+
+    @service.get("/api/v1/staging/fixture", response_model=PublicStagingReport)
+    def get_staging_fixture(mode: str = "success") -> PublicStagingReport:
+        if mode not in ("success", "failure"):
+            raise HTTPException(status_code=400, detail=f"Unsupported mode: {mode!r}")
+        return build_public_staging_report(mode, allowed_origins=ALLOWED_ORIGINS)  # type: ignore[arg-type]
+
+    @service.post("/api/v1/staging/publish")
+    def post_staging_publish() -> dict[str, str]:
+        try:
+            attempt_public_publish(authorized=False)
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return {"status": "published"}
+
+    @service.get("/api/v1/staging/private-check")
+    def get_staging_private_check(path: str = "final_sealed/2025.json") -> dict[str, object]:
+        try:
+            assert_public_path_permitted(path)
+        except PartitionDeniedError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from None
+        return {"path": path, "permitted": True}
 
     @service.get("/api/v1/validation/sealed")
     def get_validation_sealed() -> dict[str, str]:

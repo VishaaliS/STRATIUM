@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ApiError, fetchPortfolioFixture, fetchPortfolioScan } from "../api";
-import type { PortfolioFixtureResponse, SessionScanResult } from "../types";
+import { ApiError, fetchPortfolioScan } from "../api";
+import type { SessionScanResult } from "../types";
 import { StatePanel } from "./StatePanel";
 
 type SortKey = "rank" | "votes" | "score" | "decision" | "symbol";
@@ -21,7 +21,7 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
   const [asOfDate, setAsOfDate] = useState("2022-12-30");
   const [sortBy, setSortBy] = useState<SortKey>("rank");
   const [scan, setScan] = useState<SessionScanResult | null>(null);
-  const [fixture, setFixture] = useState<PortfolioFixtureResponse | null>(null);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,13 +30,9 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
     setLoading(true);
     setError(null);
 
-    Promise.all([
-      fetchPortfolioScan(targetDate, controller.signal),
-      fetchPortfolioFixture(controller.signal),
-    ])
-      .then(([scanRes, fxRes]) => {
+    fetchPortfolioScan(targetDate, controller.signal)
+      .then((scanRes) => {
         setScan(scanRes);
-        setFixture(fxRes);
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
@@ -44,7 +40,7 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
         setError(
           err instanceof ApiError
             ? err.message
-            : "Could not load historical portfolio scan."
+            : "Could not load historical portfolio scan.",
         );
       })
       .finally(() => {
@@ -92,11 +88,23 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
   }
 
   return (
-    <div id="receipt-panel" role="tabpanel" aria-labelledby="tab-scanner" className="grid-stack">
+    <div
+      id="receipt-panel"
+      role="tabpanel"
+      aria-labelledby="tab-scanner"
+      className="grid-stack"
+    >
       <section className="card">
         <div className="section-head">
           <h2>Historical Market Scanner</h2>
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "0.75rem",
+              flexWrap: "wrap",
+              alignItems: "center",
+            }}
+          >
             <label htmlFor="scan-date" className="eyebrow">
               As-of date
             </label>
@@ -183,7 +191,9 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
                         <strong>{row.symbol}</strong>
                       </td>
                       <td>
-                        <span className={`pill ${row.signal === "BUY" ? "ok" : "warn"}`}>
+                        <span
+                          className={`pill ${row.signal === "BUY" ? "ok" : "warn"}`}
+                        >
                           {row.signal}
                         </span>
                       </td>
@@ -196,16 +206,24 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
                         {row.positive_votes}/{row.total_votes}
                       </td>
                       <td className="num">
-                        {row.close_inr !== null ? formatInr(row.close_inr) : "—"}
+                        {row.close_inr !== null
+                          ? formatInr(row.close_inr)
+                          : "—"}
                       </td>
                       <td className="num">{row.existing_qty}</td>
                       <td className="muted">
-                        {row.skipped_reason ? row.skipped_reason : row.decision_id}
+                        {row.skipped_reason
+                          ? row.skipped_reason
+                          : row.decision_id}
                         {onInspectInReplay ? (
                           <button
                             type="button"
                             className="nav-tab"
-                            style={{ marginLeft: "0.5rem", fontSize: "0.72rem", padding: "0.15rem 0.45rem" }}
+                            style={{
+                              marginLeft: "0.5rem",
+                              fontSize: "0.72rem",
+                              padding: "0.15rem 0.45rem",
+                            }}
                             onClick={() => onInspectInReplay(row.symbol)}
                           >
                             Replay
@@ -220,50 +238,6 @@ export function ScannerPanel({ onInspectInReplay }: ScannerPanelProps = {}) {
           </>
         ) : null}
       </section>
-
-      {fixture ? (
-        <section className="card">
-          <div className="section-head">
-            <h2>{fixture.name}</h2>
-            <span className="muted num">
-              Shared cash {formatInr(fixture.starting_cash_inr)} → remaining{" "}
-              {formatInr(fixture.remaining_cash_inr)}
-            </span>
-          </div>
-          <div style={{ overflowX: "auto" }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Rank</th>
-                  <th>Symbol</th>
-                  <th>Status</th>
-                  <th>Target</th>
-                  <th>Qty</th>
-                  <th>Notional + Cost</th>
-                  <th>Cash After</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fixture.allocations.map((a) => (
-                  <tr key={a.decision_id}>
-                    <td className="num">#{a.rank}</td>
-                    <td>
-                      <strong>{a.symbol}</strong>
-                    </td>
-                    <td>{a.status}</td>
-                    <td className="num">{formatInr(a.target_budget_inr)}</td>
-                    <td className="num">{a.planned_qty}</td>
-                    <td className="num">
-                      {formatInr(a.estimated_notional_inr + a.estimated_cost_inr)}
-                    </td>
-                    <td className="num">{formatInr(a.remaining_cash_after_inr)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

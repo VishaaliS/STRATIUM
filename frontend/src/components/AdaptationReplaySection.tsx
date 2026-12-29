@@ -56,7 +56,7 @@ export function AdaptationReplaySection() {
     <section className="card" aria-labelledby="adaptation-replay-heading">
       <div className="section-head">
         <div>
-          <p className="eyebrow">STR-016 · Q11, Q12 &amp; Q13</p>
+          <p className="eyebrow">Research diagnostics</p>
           <h2 id="adaptation-replay-heading">
             Model Adaptation, E2/E3 Fusion &amp; Drift Fallback
           </h2>

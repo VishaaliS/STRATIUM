@@ -1,3 +1,4 @@
+import { OptionBar } from "./OptionBar";
 import { useEffect, useState } from "react";
 import { ApiError, fetchSimFixtures, fetchSimReplay } from "../api";
 import type { PositionTimeline } from "../types";
@@ -20,7 +21,7 @@ const SCENARIOS: { key: ScenarioKey; label: string }[] = [
 ];
 
 export function TimelinePanel() {
-  const [selected, setSelected] = useState<ScenarioKey>("round_trip");
+  const [selected, setSelected] = useState<ScenarioKey>("infy_dev");
   const [fixtures, setFixtures] = useState<Record<string, PositionTimeline>>({});
   const [infyReplay, setInfyReplay] = useState<PositionTimeline | null>(null);
   const [loading, setLoading] = useState(true);
@@ -92,19 +93,18 @@ export function TimelinePanel() {
   return (
     <div id="receipt-panel" role="tabpanel" aria-labelledby="tab-timeline" className="receipt-grid">
       <section className="panel context-banner" aria-label="Scenario selector">
-        <div className="nav-tabs" role="group" aria-label="Simulation scenarios">
+        <OptionBar aria-label="Simulation scenarios">
           {SCENARIOS.map((s) => (
             <button
               key={s.key}
               type="button"
-              className={`nav-tab ${selected === s.key ? "is-active" : ""}`}
               aria-pressed={selected === s.key}
               onClick={() => setSelected(s.key)}
             >
               {s.label}
             </button>
           ))}
-        </div>
+        </OptionBar>
         <span className={`badge ${active.halted ? "badge-block" : "badge-pass"}`}>
           {active.halted ? "HALTED" : "ACTIVE"}
         </span>

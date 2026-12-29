@@ -67,7 +67,7 @@ export function ExternalSignalsSection() {
       >
         <div>
           <h2 id="external-signals-heading" style={{ margin: 0 }}>
-            Point-in-Time External Signals (STR-019)
+            Point-in-Time External Signals
           </h2>
           <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
             Shared as-of adapter evaluating dated filings, macro releases, and deduplicated news
@@ -78,7 +78,7 @@ export function ExternalSignalsSection() {
         <label
           style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem" }}
         >
-          <span>Fixture:</span>
+          <span>Example</span>
           <select
             aria-label="External signals fixture mode"
             value={mode}

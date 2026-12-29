@@ -1,3 +1,4 @@
+import {Compare} from "./Insights";
 import type { NavTab } from "./FloatingNav";
 import type { TradeReceipt } from "../types";
 
@@ -169,6 +170,7 @@ export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
             <span className="meta-pill tabular">Cutoff {factors.cutoff}</span>
           </div>
 
+          <Compare title="Sample decision" labels={factors.votes.map(f=>f.label+" · "+f.index)} metrics={[{label:"Votes",unit:"score",values:factors.votes.map(f=>f.score)},{label:"Weighted",unit:"score",values:factors.votes.map(f=>f.score*f.weight)}]}/>
           <div className="table-scroll">
             <table className="data-table">
               <thead>
@@ -205,7 +207,7 @@ export function ReceiptView({ receipt, activeTab }: ReceiptViewProps) {
         </section>
       )}
 
-      {(activeTab === "overview" || activeTab === "ledger") && (
+      {(activeTab === "overview" || activeTab === "ledger" || activeTab === "factors") && (
         <section className="panel ledger-card" aria-labelledby="ledger-heading">
           <div className="section-head">
             <div>

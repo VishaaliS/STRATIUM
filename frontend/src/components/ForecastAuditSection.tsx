@@ -45,7 +45,7 @@ export function ForecastAuditSection() {
     <section className="card" aria-labelledby="forecast-audit-heading">
       <div className="section-head">
         <div>
-          <p className="eyebrow">STR-015 · Q14, Q16 &amp; Q20</p>
+          <p className="eyebrow">Research diagnostics</p>
           <h2 id="forecast-audit-heading">
             Forecasts vs Observed Outcomes &amp; Calibration
           </h2>

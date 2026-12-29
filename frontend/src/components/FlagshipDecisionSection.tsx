@@ -68,7 +68,7 @@ export function FlagshipDecisionSection() {
   return (
     <section className="card" aria-labelledby="flagship-heading">
       <div className="section-head">
-        <h2 id="flagship-heading">Flagship Decision · STR-009</h2>
+        <h2 id="flagship-heading">Flagship Decision</h2>
         <div
           style={{
             display: "flex",

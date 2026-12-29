@@ -1,3 +1,4 @@
+import { OptionBar } from "./OptionBar";
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, fetchCounterfactualFixture } from "../api";
 import type { ChallengeDecisionReport, CounterfactualPolicyMode } from "../types";
@@ -107,24 +108,22 @@ export function ChallengeDecisionPanel() {
             <span className={`pill ${report.model_output_separate_from_risk_veto ? "ok" : "bad"}`}>
               Risk veto separate
             </span>
-            <div style={{ display: "flex", gap: "0.25rem" }} role="group" aria-label="Counterfactual fixture mode">
+            <OptionBar aria-label="Counterfactual fixture mode">
               <button
                 type="button"
-                className={`nav-tab ${mode === "success" ? "is-active" : ""}`}
                 aria-pressed={mode === "success"}
                 onClick={() => setMode("success")}
               >
-                Success fixture
+                Standard example
               </button>
               <button
                 type="button"
-                className={`nav-tab ${mode === "failure" ? "is-active" : ""}`}
                 aria-pressed={mode === "failure"}
                 onClick={() => setMode("failure")}
               >
-                Failure fixture
+                Missing data example
               </button>
-            </div>
+            </OptionBar>
           </div>
         </div>
 

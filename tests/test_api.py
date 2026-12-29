@@ -136,3 +136,32 @@ def test_api_data_exposure_coverage_and_boundary_rejection(tmp_path: Path) -> No
 
     short_rep = client.get("/api/v1/reports/e0e1?start=2022-01-03&end=2022-12-30")
     assert short_rep.status_code == 400
+
+    ast_ctx = client.get("/api/v1/assistant/context")
+    assert ast_ctx.status_code == 200
+    assert ast_ctx.json()["secrets_exposed"] is False
+
+    ast_q = client.post(
+        "/api/v1/assistant/query",
+        json={"query": "SELECT * FROM sealed_trades WHERE year = 2025;"},
+    )
+    assert ast_q.status_code == 200
+    assert ast_q.json()["status"] == "REJECTED"
+    assert ast_q.json()["policy_unchanged"] is True
+
+    rel_ok = client.get("/api/v1/release/fixture?mode=success")
+    assert rel_ok.status_code == 200
+    assert rel_ok.json()["final_period_opened"] is False
+
+    rel_gate = client.post("/api/v1/release/final")
+    assert rel_gate.status_code == 403
+
+    stg_ok = client.get("/api/v1/staging/fixture?mode=success")
+    assert stg_ok.status_code == 200
+    assert stg_ok.json()["publication_authorized"] is False
+
+    stg_pub = client.post("/api/v1/staging/publish")
+    assert stg_pub.status_code == 403
+
+    stg_priv = client.get("/api/v1/staging/private-check?path=.env")
+    assert stg_priv.status_code == 403

@@ -1,0 +1,54 @@
+{
+  "lock": "89b23cac348aaa431114f1b79fe43a64d50e12c75bc085da40cd9945da6d6415",
+  "checked": "2026-12-28",
+  "windowComplete": false,
+  "approval": "APPROVED",
+  "publication": false,
+  "checksum": "4c7b390934fbbc086cdb003df31b8aaefd10541b90c7389faa08983c2b98d013",
+  "policy": "e1-base-t60",
+  "sealed": true,
+  "start": "2025-01-01",
+  "end": "2026-12-31",
+  "missing": [
+    "INDEX.json",
+    "INFY.json",
+    "TCS.json",
+    "RELIANCE.json",
+    "HDFCBANK.json",
+    "ICICIBANK.json"
+  ],
+  "exposureRecords": 4,
+  "recordedNet": 8.08,
+  "configurations": [
+    {
+      "name": "Research Lab",
+      "cash": 100000.0,
+      "cap": 0.25,
+      "hold": 20
+    },
+    {
+      "name": "Command Centre",
+      "cash": 100000.0,
+      "cap": 0.25,
+      "hold": 20
+    }
+  ],
+  "sessions": 491,
+  "validation": [
+    {
+      "name": "Baseline",
+      "net": -7.53,
+      "drawdown": 7.9
+    },
+    {
+      "name": "Strict threshold",
+      "net": -3.73,
+      "drawdown": 4.54
+    },
+    {
+      "name": "NIFTY 50",
+      "net": 29.93,
+      "drawdown": 10.93
+    }
+  ]
+}

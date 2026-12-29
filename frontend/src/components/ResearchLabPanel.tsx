@@ -32,6 +32,7 @@ function fmtInr(v: number): string {
 }
 
 export function ResearchLabPanel() {
+  const [showExamples, setShowExamples] = useState(false);
   const [configs, setConfigs] = useState<ExperimentConfig[]>([]);
   const [mode, setMode] = useState<"live" | "fixture">("live");
   const [configA, setConfigA] = useState("e1-base-t60");
@@ -58,7 +59,13 @@ export function ResearchLabPanel() {
       const req =
         selectedMode === "fixture"
           ? fetchLabFixture(controller.signal)
-          : fetchLabCompare(a, b, "2020-01-01", "2022-12-30", controller.signal);
+          : fetchLabCompare(
+              a,
+              b,
+              "2020-01-01",
+              "2022-12-30",
+              controller.signal,
+            );
 
       req
         .then((res) => setReport(res))
@@ -68,7 +75,7 @@ export function ResearchLabPanel() {
           setError(
             err instanceof ApiError
               ? err.message
-              : "Could not load Research Lab comparison."
+              : "Could not load Research Lab comparison.",
           );
         })
         .finally(() => {
@@ -77,7 +84,7 @@ export function ResearchLabPanel() {
 
       return () => controller.abort();
     },
-    []
+    [],
   );
 
   useEffect(() => {
@@ -101,6 +108,10 @@ export function ResearchLabPanel() {
       aria-labelledby="tab-research"
       className="grid-stack"
     >
+      <p>
+        Shared Command Centre baseline · ₹1,00,000 starting capital · 25% stock
+        cap · 20-session expiry.
+      </p>
       <section className="card">
         <div className="section-head">
           <h2>Research Lab · Controlled Runs</h2>
@@ -137,7 +148,12 @@ export function ResearchLabPanel() {
             >
               {(configs.length > 0
                 ? configs
-                : [{ config_id: "e1-base-t60", label: "E1 Baseline (thr 0.60)" }]
+                : [
+                    {
+                      config_id: "e1-base-t60",
+                      label: "E1 Baseline (thr 0.60)",
+                    },
+                  ]
               ).map((c) => (
                 <option key={c.config_id} value={c.config_id}>
                   {c.config_id}
@@ -157,7 +173,12 @@ export function ResearchLabPanel() {
             >
               {(configs.length > 0
                 ? configs
-                : [{ config_id: "e1-strict-t70", label: "E1 Strict (thr 0.70)" }]
+                : [
+                    {
+                      config_id: "e1-strict-t70",
+                      label: "E1 Strict (thr 0.70)",
+                    },
+                  ]
               ).map((c) => (
                 <option key={c.config_id} value={c.config_id}>
                   {c.config_id}
@@ -183,10 +204,13 @@ export function ResearchLabPanel() {
               {report.partition} · sha256: {report.checksum.slice(0, 12)})
             </p>
 
-            <h3 style={{ marginBottom: "0.5rem" }}>Configuration Differences</h3>
+            <h3 style={{ marginBottom: "0.5rem" }}>
+              Configuration Differences
+            </h3>
             {report.config_diff.length === 0 ? (
               <p className="muted" style={{ marginBottom: "1rem" }}>
-                No configuration parameter differences between Config A and Config B.
+                No configuration parameter differences between Config A and
+                Config B.
               </p>
             ) : (
               <div style={{ overflowX: "auto", marginBottom: "1.25rem" }}>
@@ -229,13 +253,17 @@ export function ResearchLabPanel() {
                     <td>Total Return</td>
                     <td className="num">{fmtPct(report.run_a.total_return)}</td>
                     <td className="num">{fmtPct(report.run_b.total_return)}</td>
-                    <td className="num">{fmtPct(report.metric_deltas.total_return)}</td>
+                    <td className="num">
+                      {fmtPct(report.metric_deltas.total_return)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Max Drawdown</td>
                     <td className="num">{fmtPct(report.run_a.max_drawdown)}</td>
                     <td className="num">{fmtPct(report.run_b.max_drawdown)}</td>
-                    <td className="num">{fmtPct(report.metric_deltas.max_drawdown)}</td>
+                    <td className="num">
+                      {fmtPct(report.metric_deltas.max_drawdown)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Turnover (× capital)</td>
@@ -249,12 +277,18 @@ export function ResearchLabPanel() {
                     <td>Avg Exposure</td>
                     <td className="num">{fmtPct(report.run_a.avg_exposure)}</td>
                     <td className="num">{fmtPct(report.run_b.avg_exposure)}</td>
-                    <td className="num">{fmtPct(report.metric_deltas.avg_exposure)}</td>
+                    <td className="num">
+                      {fmtPct(report.metric_deltas.avg_exposure)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Transaction Costs</td>
-                    <td className="num">{fmtInr(report.run_a.total_costs_inr)}</td>
-                    <td className="num">{fmtInr(report.run_b.total_costs_inr)}</td>
+                    <td className="num">
+                      {fmtInr(report.run_a.total_costs_inr)}
+                    </td>
+                    <td className="num">
+                      {fmtInr(report.run_b.total_costs_inr)}
+                    </td>
                     <td className="num">
                       {fmtInr(report.metric_deltas.total_costs_inr ?? 0)}
                     </td>
@@ -263,7 +297,9 @@ export function ResearchLabPanel() {
                     <td>Total Fills</td>
                     <td className="num">{report.run_a.total_fills}</td>
                     <td className="num">{report.run_b.total_fills}</td>
-                    <td className="num">{report.metric_deltas.total_fills ?? 0}</td>
+                    <td className="num">
+                      {report.metric_deltas.total_fills ?? 0}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -297,8 +333,12 @@ export function ResearchLabPanel() {
                         ) : null}
                       </td>
                       <td>
-                        <span className={`pill ${c.retrospective ? "warn" : "ok"}`}>
-                          {c.retrospective ? "RETROSPECTIVE · NON-EXEC" : "EXECUTABLE"}
+                        <span
+                          className={`pill ${c.retrospective ? "warn" : "ok"}`}
+                        >
+                          {c.retrospective
+                            ? "RETROSPECTIVE · NON-EXEC"
+                            : "EXECUTABLE"}
                         </span>
                       </td>
                       <td className="num">{fmtPct(c.total_return)}</td>
@@ -316,14 +356,29 @@ export function ResearchLabPanel() {
       </section>
       <FlagshipDecisionSection />
       <MembershipSection />
-      <ExitsSizingSection />
-      <ExecutionStressSection />
-      <LabelAuditSection />
-      <ForecastAuditSection />
-      <AdaptationReplaySection />
-      <AllocationComparisonSection />
-      <FactorSubstitutionsSection />
-      <ExternalSignalsSection />
+      <button
+        className="nav-tab"
+        aria-expanded={showExamples}
+        onClick={() => setShowExamples(!showExamples)}
+      >
+        Synthetic diagnostics {showExamples ? "−" : "+"}
+      </button>
+      {showExamples && (
+        <>
+          <p>
+            Independent synthetic scenarios. These examples do not measure
+            portfolio performance.
+          </p>
+          <ExitsSizingSection />
+          <ExecutionStressSection />
+          <LabelAuditSection />
+          <ForecastAuditSection />
+          <AdaptationReplaySection />
+          <AllocationComparisonSection />
+          <FactorSubstitutionsSection />
+          <ExternalSignalsSection />
+        </>
+      )}
     </div>
   );
 }

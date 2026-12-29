@@ -2138,3 +2138,286 @@ export interface ChallengeDecisionReport {
   model_output_separate_from_risk_veto: boolean;
   warnings: string[];
 }
+
+export type AssistantIntent =
+  | "DECISION_WHY"
+  | "PORTFOLIO_SUMMARY"
+  | "CONTROLLED_EXPERIMENT"
+  | "MISSING_EVIDENCE"
+  | "UNSUPPORTED"
+  | "FORBIDDEN";
+
+export type AssistantStatus =
+  | "OK"
+  | "HYPOTHETICAL_PREVIEW"
+  | "HYPOTHETICAL_EXECUTED"
+  | "MISSING_EVIDENCE"
+  | "UNSUPPORTED"
+  | "REJECTED";
+
+export type AssistantNarrationMode =
+  | "OFFLINE_TEMPLATE"
+  | "PROVIDER_VERIFIED"
+  | "PROVIDER_FALLBACK_MISMATCH"
+  | "PROVIDER_FALLBACK_ERROR";
+
+export interface AssistantCitation {
+  evidence_id: string;
+  kind: "decision" | "event" | "fill" | "run" | "comparison" | "control" | "receipt";
+  label: string;
+  summary: string;
+  target_tab: string;
+  target_symbol: string | null;
+}
+
+export interface AssistantChartLink {
+  link_id: string;
+  label: string;
+  target_tab: string;
+  target_symbol: string | null;
+  description: string;
+}
+
+export interface AssistantMetricFact {
+  fact_id: string;
+  label: string;
+  value_display: string;
+  numeric_value: number;
+  unit: string;
+  evidence_id: string;
+}
+
+export interface AssistantExperimentPreview {
+  scenario_id: string;
+  label: string;
+  config_a: string;
+  config_b: string;
+  start_date: string;
+  end_date: string;
+  partition: string;
+  is_hypothetical: true;
+  executed: boolean;
+  ledger_mutated: false;
+  pair_id: string | null;
+  run_a_id: string | null;
+  run_b_id: string | null;
+  run_a_return_pct: number | null;
+  run_b_return_pct: number | null;
+  delta_return_pp: number | null;
+  run_a_max_dd_pct: number | null;
+  run_b_max_dd_pct: number | null;
+  summary: string;
+  warning: string;
+}
+
+export interface AssistantNarrationResult {
+  mode: AssistantNarrationMode;
+  provider_configured: boolean;
+  provider_name: string | null;
+  text: string;
+  verified_numbers_ok: boolean;
+  verified_citations_ok: boolean;
+  unverified_numbers: string[];
+  missing_citations: string[];
+  fallback_reason: string | null;
+  can_modify_orders: false;
+  secrets_exposed: false;
+}
+
+export interface AssistantSuggestedQuestion {
+  question_id: string;
+  label: string;
+  query: string;
+  category: string;
+  execute_experiment: boolean;
+}
+
+export interface AssistantScenarioSummary {
+  scenario_id: string;
+  label: string;
+  config_a: string;
+  config_b: string;
+  start_date: string;
+  end_date: string;
+  partition: string;
+}
+
+export interface AssistantQueryRequest {
+  query: string;
+  execute_experiment?: boolean;
+  scenario_id?: string | null;
+  mode?: "success" | "failure";
+  symbol?: string | null;
+  use_provider?: boolean;
+  injected_number?: number | null;
+}
+
+export interface AssistantResponse {
+  schema_version: string;
+  response_id: string;
+  created_at_utc: string;
+  query: string;
+  intent: AssistantIntent;
+  status: AssistantStatus;
+  title: string;
+  answer_text: string;
+  is_hypothetical: boolean;
+  policy_unchanged: true;
+  ledger_mutated: false;
+  secret_check_ok: true;
+  warnings: string[];
+  rejection_reason: string | null;
+  facts: AssistantMetricFact[];
+  citations: AssistantCitation[];
+  chart_links: AssistantChartLink[];
+  experiment: AssistantExperimentPreview | null;
+  narration: AssistantNarrationResult;
+  suggested_questions: AssistantSuggestedQuestion[];
+}
+
+export interface AssistantContextResponse {
+  schema_version: string;
+  partition_note: string;
+  provider_configured: boolean;
+  provider_name: string | null;
+  secrets_exposed: false;
+  allowed_config_ids: string[];
+  scenarios: AssistantScenarioSummary[];
+  suggested_questions: AssistantSuggestedQuestion[];
+}
+
+export interface AssistantFixtureBundle {
+  schema_version: string;
+  bundle_id: string;
+  mode: "success" | "failure";
+  title: string;
+  is_synthetic: true;
+  provider_enabled: boolean;
+  secrets_exposed: false;
+  policy_unchanged: true;
+  responses: AssistantResponse[];
+}
+
+export interface JudgingCriterionItem {
+  category: string;
+  points: number;
+  status: "READY" | "PARTIAL" | "PENDING_OWNER_APPROVAL";
+  evidence_artifact: string;
+  note: string;
+}
+
+export interface ThresholdRehearsalDiff {
+  partition: "DEVELOPMENT";
+  baseline_config: string;
+  rehearsed_config: string;
+  baseline_threshold: number;
+  rehearsed_threshold: number;
+  baseline_return_pct: number;
+  rehearsed_return_pct: number;
+  delta_return_pp: number;
+  baseline_max_dd_pct: number;
+  rehearsed_max_dd_pct: number;
+  delta_max_dd_pp: number;
+  baseline_costs_inr: number;
+  rehearsed_costs_inr: number;
+  sealed_period_opened: false;
+  rehearsal_duration_target_min: number;
+  summary: string;
+}
+
+export interface ExposureAuditRecord {
+  audit_complete: boolean;
+  warmup_window: string;
+  development_window: string;
+  validation_window: string;
+  final_sealed_window: string;
+  final_period_opened: false;
+  known_prior_exposure_note: string;
+}
+
+export interface LoggedFailureRecord {
+  event_id: string;
+  stage: string;
+  severity: "BLOCKED" | "WARNING" | "REJECTED";
+  message: string;
+  action_taken: string;
+}
+
+export interface FrozenEvaluationManifest {
+  schema_version: string;
+  manifest_id: string;
+  created_at_utc: string;
+  selected_policy: string;
+  selection_rationale: string;
+  baselines: string[];
+  cost_model_bps: number;
+  data_window_start: string;
+  data_window_end: string;
+  backtest_years: number;
+  universe_id: string;
+  update_rule: string;
+  seed: number;
+  partition: "DEVELOPMENT";
+  owner_approval_status: "PENDING" | "APPROVED";
+  owner_approval_note: string;
+  sealed_period_locked: true;
+  manifest_checksum: string;
+}
+
+export interface ReleaseRehearsalReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  title: string;
+  is_synthetic: boolean;
+  stopped_at_rehearsal: boolean;
+  manifest: FrozenEvaluationManifest;
+  checksum_verified: boolean;
+  tamper_detected: boolean;
+  tamper_detail: string | null;
+  reproduction_verified: boolean;
+  reproduction_pair_id: string;
+  owner_gate_status: "LOCKED_PENDING_APPROVAL" | "DENIED_UNAUTHORIZED";
+  final_period_opened: false;
+  exposure_audit: ExposureAuditRecord;
+  threshold_rehearsal: ThresholdRehearsalDiff;
+  judging_checklist: JudgingCriterionItem[];
+  total_judging_points: number;
+  limitations_and_omissions: string[];
+  logged_failures: LoggedFailureRecord[];
+  warnings: string[];
+}
+
+export interface StagingCheckItem {
+  check_id: string;
+  label: string;
+  passed: boolean;
+  detail: string;
+}
+
+export interface PublicStagingReport {
+  schema_version: string;
+  report_id: string;
+  mode: "success" | "failure";
+  title: string;
+  is_synthetic: boolean;
+  deployment_status: "STAGED_PENDING_AUTHORIZATION" | "BLOCKED_BY_CHECKS";
+  publication_authorized: false;
+  public_url: string | null;
+  anonymous_access_ok: boolean;
+  write_orders_enabled: false;
+  secrets_exposed: false;
+  data_rights_ok: boolean;
+  cors_origins: string[];
+  cors_wildcard_allowed: false;
+  rate_limit_rpm: number;
+  request_timeout_s: number;
+  trace_manifest_id: string;
+  trace_manifest_checksum: string;
+  trace_decision_id: string;
+  rollback_command: string;
+  offline_fallback_command: string;
+  checks: StagingCheckItem[];
+  blocked_paths_tested: string[];
+  warnings: string[];
+}

@@ -54,7 +54,7 @@ export function ValidationCentrePanel() {
         >
           <div>
             <h2 id="validation-centre-heading" style={{ margin: 0 }}>
-              Validation Centre · Integrated Evidence &amp; Uncertainty (STR-020)
+              Validation Centre · Integrated Evidence &amp; Uncertainty
             </h2>
             <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
               Paired block-bootstrap intervals, E6/E7 interaction checks, selection rationale, and
@@ -63,7 +63,7 @@ export function ValidationCentrePanel() {
           </div>
 
           <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.875rem" }}>
-            <span>Fixture:</span>
+            <span>Example</span>
             <select
               aria-label="Validation Centre fixture mode"
               value={mode}

@@ -1,3 +1,5 @@
+import { Eye, EyeOff, ChevronDown } from "./Icons";
+import { OptionBar } from "./OptionBar";
 import { useEffect, useMemo, useState } from "react";
 import { fetchNetWorthFixture } from "../api";
 import type { FlowRibbon, IncomeRowStatus, NetWorthReport } from "../types";
@@ -257,7 +259,7 @@ export function NetWorthPanel() {
         >
           <div>
             <h2 id="networth-heading" style={{ margin: 0 }}>
-              Net Worth, Flow &amp; Income (STR-021)
+              Net Worth, Flow &amp; Income
             </h2>
             <p className="muted" style={{ margin: "0.25rem 0 0", fontSize: "0.9rem" }}>
               Causally sliced equity history, expandable holding-to-sector-to-net-worth Sankey,
@@ -267,7 +269,7 @@ export function NetWorthPanel() {
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
             <label style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.875rem" }}>
-              <span>Fixture:</span>
+              <span>Example</span>
               <select
                 aria-label="Net worth fixture mode"
                 value={mode}
@@ -284,6 +286,7 @@ export function NetWorthPanel() {
               aria-pressed={privateMode}
               onClick={() => setPrivateMode((prev) => !prev)}
             >
+              {privateMode ? <Eye size={16} /> : <EyeOff size={16} />}
               {privateMode ? "Show amounts" : "Hide amounts"}
             </button>
           </div>
@@ -304,19 +307,18 @@ export function NetWorthPanel() {
               marginBottom: "1rem",
             }}
           >
-            <div role="group" aria-label="Date range presets" style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}>
+            <OptionBar aria-label="Date range presets">
               {report.available_range_presets.map((preset) => (
                 <button
                   key={preset}
                   type="button"
-                  className={`nav-tab ${activePreset === preset ? "is-active" : ""}`}
                   aria-pressed={activePreset === preset}
                   onClick={() => handlePreset(preset)}
                 >
                   {preset}
                 </button>
               ))}
-            </div>
+            </OptionBar>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center", fontSize: "0.85rem" }}>
               <label style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
@@ -602,7 +604,7 @@ export function NetWorthPanel() {
                 }}
               >
                 <span>
-                  {flowExpanded ? "Hide proportional Sankey flow ▲" : "Expand proportional Sankey flow ▼"}
+                  {flowExpanded ? "Hide proportional Sankey flow" : "Expand proportional Sankey flow"} <ChevronDown size={15} className="disclosure-arrow" />
                 </span>
                 <span style={{ fontVariantNumeric: "tabular-nums" }}>
                   Total Assets = Net Worth: {fmtInr(report.flow.net_worth_inr, privateMode)}
